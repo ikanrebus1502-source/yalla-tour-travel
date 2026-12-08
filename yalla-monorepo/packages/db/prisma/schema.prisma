@@ -1,0 +1,291 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================================================
+// ENUMS (Sesuai PRD Yalla Tour & Travel v1.0)
+// ============================================================================
+
+enum UserRole {
+  JEMAAH
+  AGEN
+  CS
+  ADMIN
+}
+
+enum PackageCategory {
+  UMROH
+  WISATA_HALAL
+}
+
+enum PackageStatus {
+  AKTIF
+  ARSIP
+}
+
+enum DepartureStatus {
+  AKTIF
+  PENUH
+  BERANGKAT
+  SELESAI
+  ARSIP
+}
+
+enum RoomType {
+  QUAD
+  TRIPLE
+  DOUBLE
+}
+
+enum BookingStatus {
+  MENUNGGU_DP
+  SEAT_TERKUNCI
+  LUNAS
+  SELESAI
+  KEDALUWARSA
+  BATAL
+}
+
+enum VisaStatus {
+  BELUM
+  DIAJUKAN
+  TERBIT
+}
+
+enum GearStatus {
+  BELUM_DIAMBIL
+  DIKIRIM
+  DITERIMA
+}
+
+enum PaymentType {
+  DP
+  CICILAN
+  PELUNASAN
+}
+
+enum PaymentStatus {
+  MENUNGGU
+  DITERIMA
+  DITOLAK
+}
+
+enum DocumentType {
+  KTP
+  KK
+  PASPOR
+  PAS_FOTO
+  VAKSIN
+}
+
+enum DocumentStatus {
+  BELUM_UPLOAD
+  MENUNGGU_CEK
+  VALID
+  PERLU_REVISI
+}
+
+enum CommissionStatus {
+  TERTUNDA
+  TERSEDIA
+  DICAIRKAN
+  DIBATALKAN
+}
+
+enum PayoutStatus {
+  MENUNGGU
+  SELESAI
+  DITOLAK
+}
+
+// ============================================================================
+// 9 TABEL INTI PRD BAGIAN 8
+// ============================================================================
+
+model User {
+  id           String    @id @default(cuid())
+  nama         String
+  email        String    @unique
+  noWa         String    @map("no_wa")
+  passwordHash String    @map("password_hash")
+  role         UserRole  @default(JEMAAH)
+  refCode      String?   @unique @map("ref_code") // Khusus AGEN (mis. RINA01)
+  infoRekening String?   @map("info_rekening")    // Rekening pencairan komisi AGEN
+  statusAktif  Boolean   @default(true) @map("status_aktif")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  bookingsAsCustomer Booking[]    @relation("CustomerBookings")
+  bookingsAsAgent    Booking[]    @relation("AgentBookings")
+  verifiedPayments   Payment[]    @relation("VerifiedByStaff")
+  commissions        Commission[]
+  payouts            Payout[]
+
+  @@map("users")
+}
+
+model Package {
+  id           String          @id @default(cuid())
+  slug         String          @unique
+  judul        String
+  program      String          // Mis. Umroh Keluarga, Umroh Ramadhan
+  kategori     PackageCategory @default(UMROH)
+  durasiHari   Int             @map("durasi_hari")
+  deskripsi    String
+  itinerary    Json            // Array<{ hari: string; judul: string; detail: string }>
+  hotelMakkah  String          @map("hotel_makkah")
+  hotelMadinah String          @map("hotel_madinah")
+  maskapai     String
+  hargaQuad    Int             @map("harga_quad")
+  hargaTriple  Int?            @map("harga_triple")
+  hargaDouble  Int?            @map("harga_double")
+  komisiAgen   Int             @default(1000000) @map("komisi_agen")
+  gambarUrl    String?         @map("gambar_url")
+  status       PackageStatus   @default(AKTIF)
+  unggulan     Boolean         @default(false)
+  createdAt    DateTime        @default(now()) @map("created_at")
+  updatedAt    DateTime        @updatedAt @map("updated_at")
+
+  departures Departure[]
+
+  @@map("packages")
+}
+
+model Departure {
+  id               String          @id @default(cuid())
+  packageId        String          @map("package_id")
+  labelBulan       String          @map("label_bulan") // JULI, SEP, DES AWAL, FEB, dll.
+  tanggalBerangkat DateTime        @map("tanggal_berangkat")
+  kuotaTotal       Int             @default(45) @map("kuota_total")
+  kuotaTerisi      Int             @default(0) @map("kuota_terisi")
+  jadwalManasik    String?         @map("jadwal_manasik")
+  status           DepartureStatus @default(AKTIF)
+  createdAt        DateTime        @default(now()) @map("created_at")
+  updatedAt        DateTime        @updatedAt @map("updated_at")
+
+  package  Package   @relation(fields: [packageId], references: [id], onDelete: Restrict)
+  bookings Booking[]
+
+  @@index([packageId, tanggalBerangkat])
+  @@map("departures")
+}
+
+model Booking {
+  id            String        @id @default(cuid())
+  kodeBooking   String        @unique @map("kode_booking") // Mis. YLL-2612-001
+  userId        String        @map("user_id")
+  departureId   String        @map("departure_id")
+  agentId       String?       @map("agent_id")
+  tipeKamar     RoomType      @default(QUAD) @map("tipe_kamar")
+  jumlahJemaah  Int           @map("jumlah_jemaah")
+  totalHarga    Int           @map("total_harga")
+  statusBooking BookingStatus @default(MENUNGGU_DP) @map("status_booking")
+  batasDp       DateTime      @map("batas_dp") // created_at + 48 jam
+  createdAt     DateTime      @default(now()) @map("created_at")
+  updatedAt     DateTime      @updatedAt @map("updated_at")
+
+  user       User        @relation("CustomerBookings", fields: [userId], references: [id])
+  departure  Departure   @relation(fields: [departureId], references: [id], onDelete: Restrict)
+  agent      User?       @relation("AgentBookings", fields: [agentId], references: [id])
+  pilgrims   Pilgrim[]
+  payments   Payment[]
+  commission Commission?
+
+  @@index([statusBooking, batasDp])
+  @@map("bookings")
+}
+
+model Pilgrim {
+  id                 String     @id @default(cuid())
+  bookingId          String     @map("booking_id")
+  namaLengkap        String     @map("nama_lengkap")
+  nik                String
+  noPaspor           String?    @map("no_paspor")
+  statusVisa         VisaStatus @default(BELUM) @map("status_visa")
+  statusPerlengkapan GearStatus @default(BELUM_DIAMBIL) @map("status_perlengkapan")
+  createdAt          DateTime   @default(now()) @map("created_at")
+  updatedAt          DateTime   @updatedAt @map("updated_at")
+
+  booking   Booking    @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  documents Document[]
+
+  @@index([bookingId])
+  @@map("pilgrims")
+}
+
+model Payment {
+  id               String        @id @default(cuid())
+  bookingId        String        @map("booking_id")
+  jenisBayar       PaymentType   @map("jenis_bayar")
+  nominal          Int
+  rekeningTujuan   String        @map("rekening_tujuan")
+  buktiUrl         String        @map("bukti_url") // Private storage key
+  statusVerifikasi PaymentStatus @default(MENUNGGU) @map("status_verifikasi")
+  catatan          String?
+  auditLog         String?       @map("audit_log") // Khusus koreksi Admin (PRD 5.3)
+  verifiedById     String?       @map("verified_by")
+  verifiedAt       DateTime?     @map("verified_at")
+  createdAt        DateTime      @default(now()) @map("created_at")
+
+  booking    Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  verifiedBy User?   @relation("VerifiedByStaff", fields: [verifiedById], references: [id])
+
+  @@index([bookingId, statusVerifikasi])
+  @@map("payments")
+}
+
+model Document {
+  id             String         @id @default(cuid())
+  pilgrimId      String         @map("pilgrim_id")
+  jenisDokumen   DocumentType   @map("jenis_dokumen")
+  fileUrl        String         @map("file_url") // Private storage key
+  statusValidasi DocumentStatus @default(MENUNGGU_CEK) @map("status_validasi")
+  catatanRevisi  String?        @map("catatan_revisi")
+  updatedAt      DateTime       @updatedAt @map("updated_at")
+
+  pilgrim Pilgrim @relation(fields: [pilgrimId], references: [id], onDelete: Cascade)
+
+  @@unique([pilgrimId, jenisDokumen])
+  @@map("documents")
+}
+
+model Commission {
+  id           String           @id @default(cuid())
+  agentId      String           @map("agent_id")
+  bookingId    String           @unique @map("booking_id")
+  nominal      Int
+  statusKomisi CommissionStatus @default(TERTUNDA) @map("status_komisi")
+  payoutId     String?          @map("payout_id")
+  createdAt    DateTime         @default(now()) @map("created_at")
+  updatedAt    DateTime         @updatedAt @map("updated_at")
+
+  agent   User    @relation(fields: [agentId], references: [id])
+  booking Booking @relation(fields: [bookingId], references: [id])
+  payout  Payout? @relation(fields: [payoutId], references: [id])
+
+  @@index([agentId, statusKomisi])
+  @@map("commissions")
+}
+
+model Payout {
+  id               String       @id @default(cuid())
+  agentId          String       @map("agent_id")
+  nominal          Int
+  infoRekening     String       @map("info_rekening")
+  status           PayoutStatus @default(MENUNGGU)
+  buktiTransferUrl String?      @map("bukti_transfer_url")
+  catatan          String?
+  processedAt      DateTime?    @map("processed_at")
+  createdAt        DateTime     @default(now()) @map("created_at")
+
+  agent       User         @relation(fields: [agentId], references: [id])
+  commissions Commission[]
+
+  @@index([agentId, status])
+  @@map("payouts")
+}

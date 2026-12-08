@@ -1,0 +1,25 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dependencies & Build
+node_modules/
+.next/
+dist/
+build/
+.turbo/
+.vercel/
+
+# Secrets & Environment
+.env
+.env.local
+.env.*.local
+
+# Design / Scratch / Logs
+*.figcraft
+figcraft-preview.png
+*.log
+npm-debug.log*
+pnpm-debug.log*

@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Yalla Tour &amp; Travel — Jadwal Umroh Keluarga Cilegon 2026–2027</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@400;500;600&family=Philosopher:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,300,0,0" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: {
+              bg: '#F7F5EE',
+              card: '#FDFBF7',
+              raised: '#ECE7DC',
+              ink: '#13241B',
+              sec: '#46584E',
+              muted: '#6C7C72'
+            },
+            app: {
+              bg: '#FAFAFA',
+              card: '#FFFFFF',
+              raised: '#F4F4F5',
+              ink: '#171717',
+              sec: '#525252',
+              muted: '#737373'
+            },
+            brand: {
+              DEFAULT: '#094A34',
+              hover: '#146146',
+              deep: '#072E20',
+              tint: '#E7F2EC',
+              gold: '#D9AA34'
+            }
+          },
+          fontFamily: {
+            display: ['"Philosopher"', 'Georgia', 'serif'],
+            sans: ['"Outfit"', 'system-ui', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace']
+          },
+          boxShadow: {
+            subtle: '0 1px 2px rgba(31, 27, 22, 0.05)',
+            float: '0 8px 24px rgba(31, 27, 22, 0.08)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --pad-x: clamp(1rem, 3vw, 2.5rem);
+      --sec-y: clamp(2.5rem, 6vw, 5rem);
+      --fs-hero: clamp(1.85rem, 4.2vw, 3.5rem);
+      --fs-h2: clamp(1.5rem, 2.8vw, 2.35rem);
+      --fs-h3: clamp(1.1rem, 1.6vw, 1.35rem);
+      --fs-body: clamp(0.875rem, 1vw, 1rem);
+    }
+    html, body {
+      overflow-x: clip;
+      max-width: 100%;
+    }
+    body {
+      background-color: #F7F5EE;
+      color: #13241B;
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: var(--fs-body);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .fluid-container {
+      width: 100%;
+      max-width: 1440px;
+      margin-inline: auto;
+      padding-inline: var(--pad-x);
+    }
+    .fluid-hero-title {
+      font-size: var(--fs-hero);
+      line-height: 1.1;
+    }
+    .fluid-h2 {
+      font-size: var(--fs-h2);
+      line-height: 1.18;
+    }
+    .auto-grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+      gap: clamp(1rem, 2vw, 1.5rem);
+    }
+    .auto-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+      gap: clamp(1rem, 2vw, 1.5rem);
+    }
+    /* Touch-friendly minimum tap targets on mobile & iPad */
+    @media (pointer: coarse) {
+      button, a, select, input[type="submit"] {
+        min-height: 44px;
+      }
+      input[type="checkbox"], input[type="radio"] {
+        min-height: auto;
+      }
+    }
+    body.mode-workspace {
+      background-color: #FAFAFA;
+      color: #171717;
+    }
+    .hairline {
+      border-color: rgba(31, 27, 22, 0.08);
+    }
+    .mode-workspace .hairline {
+      border-color: rgba(23, 23, 23, 0.08);
+    }
+    .hero-scrim {
+      background: linear-gradient(90deg, rgba(15, 35, 25, 0.90) 0%, rgba(15, 35, 25, 0.72) 50%, rgba(15, 35, 25, 0.30) 100%);
+    }
+    .hero-bottom-blend {
+      background: linear-gradient(180deg, rgba(247, 244, 238, 0) 0%, #F7F4EE 100%);
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+      font-size: 18px;
+      line-height: 1;
+      vertical-align: middle;
+    }
+    .ui-transition {
+      transition-property: color, background-color, border-color, opacity, transform;
+      transition-duration: 150ms;
+      transition-timing-function: var(--ease-out);
+    }
+    button:active, a.btn-press:active {
+      transform: scale(0.98);
+    }
+    :focus-visible {
+      outline: 2px solid #1B4631;
+      outline-offset: 2px;
+    }
+    @keyframes marquee-right {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0%); }
+    }
+    @keyframes marquee-left {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-wrap {
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee-right 22s linear infinite;
+    }
+    .gal-track-left {
+      display: flex;
+      width: max-content;
+      animation: marquee-left 34s linear infinite;
+    }
+    .gal-track-right {
+      display: flex;
+      width: max-content;
+      animation: marquee-right 38s linear infinite;
+    }
+    .marquee-wrap:hover .marquee-track,
+    .marquee-wrap:hover .gal-track-left,
+    .marquee-wrap:hover .gal-track-right,
+    .gal-mq-paused .gal-track-left,
+    .gal-mq-paused .gal-track-right {
+      animation-play-state: paused;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track, .gal-track-left, .gal-track-right { animation: none; }
+      .stagger-item { animation: none !important; opacity: 1 !important; transform: none !important; }
+    }
+    /* Smooth Sidebar & Page Morph Transitions (Slide-Up + Fade In/Out + Stagger) */
+    @keyframes sv-slide-up-in {
+      0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.992);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .sv-leaving {
+      opacity: 0;
+      transform: translateY(-6px);
+      transition: opacity 130ms cubic-bezier(0.22, 1, 0.36, 1), transform 130ms cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .stagger-item {
+      opacity: 0;
+      animation: sv-slide-up-in 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation-delay: calc(var(--stagger-i, 0) * 55ms);
+      will-change: transform, opacity;
+    }
+    /* Top Progress Bar (Under Browser Address Bar) */
+    #top-progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #094A34 0%, #16A34A 65%, #D9AA34 100%);
+      z-index: 100;
+      opacity: 0;
+      transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+      pointer-events: none;
+    }
+    @keyframes sv-spin {
+      to { transform: rotate(360deg); }
+    }
+    .sv-spinner {
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(9, 74, 52, 0.2);
+      border-top-color: #094A34;
+      border-radius: 9999px;
+      animation: sv-spin 0.65s linear infinite;
+    }
+    .nb-links {
+      position: relative;
+    }
+    .nb-pill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 36px;
+      border-radius: 8px;
+      background-color: #E7F2EC;
+      pointer-events: none;
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), width 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+      opacity: 0;
+      z-index: 0;
+    }
+    .nb-links > button {
+      position: relative;
+      z-index: 1;
+    }
+    /* Smooth Scroll-Reveal (IntersectionObserver) */
+    .sr-item {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 680ms cubic-bezier(0.22, 1, 0.36, 1), transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .sr-item.sr-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sr-item {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #receipt-printable, #receipt-printable * { visibility: visible; }
+      #receipt-printable { position: fixed; inset: 0; padding: 32px; background: white; }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-brand selection:text-white">
+  <!-- TOP PROGRESS BAR (CRUD & Navigation Loading Indicator) -->
+  <div id="top-progress-bar" aria-hidden="true"></div>
+
+  <!-- CENTER LOADER (Dedicated strictly for Login & Logout / Role Switch) -->
+  <div id="auth-loader" class="hidden fixed inset-0 z-[90] bg-white/85 backdrop-blur-sm flex flex-col items-center justify-center gap-3">
+    <div class="sv-spinner" style="width: 32px; height: 32px; border-width: 3px;"></div>
+    <div id="auth-loader-text" class="text-sm font-medium text-paper-ink">Memproses autentikasi...</div>
+  </div>
+
+  <!-- TOP NAVIGATION BAR (White, Clean Multi-Page Structure matching reference video) -->
+  <header id="main-navbar" class="fixed top-0 inset-x-0 z-40 bg-white/95 backdrop-blur-sm border-b hairline">
+    <div class="max-w-[1440px] mx-auto px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Wordmark + Official Yalla Logo -->
+      <button onclick="App.navigate('home')" class="flex items-center gap-2.5 text-left ui-transition shrink-0">
+        <img src="assets/logo-yalla-transparent.png" alt="Yalla Tour & Travel" class="w-9 h-9 object-contain shrink-0" />
+        <div class="leading-tight">
+          <div class="font-display font-bold text-base text-brand">Yalla Tour &amp; Travel</div>
+          <div class="text-xs text-paper-muted">Umrohnya Orang Banten</div>
+        </div>
+      </button>
+
+      <!-- Multi-Page Navigation Links with Sliding Active Pill -->
+      <nav id="desktop-nav" class="nb-links hidden lg:flex items-center gap-1 text-sm text-paper-sec">
+        <span id="nav-pill" class="nb-pill" aria-hidden="true"></span>
+        <button data-nav="home" onclick="App.navigate('home')" class="h-9 px-3 rounded-lg hover:text-brand ui-transition">Beranda</button>
+        <button data-nav="catalog" onclick="App.openCatalog('Semua')" class="h-9 px-3 rounded-lg hover:text-brand ui-transition">Paket Umroh</button>
+        <button data-nav="sosial" onclick="App.navigate('sosial')" class="h-9 px-3 rounded-lg hover:text-brand ui-transition">Sosial Media</button>
+        <button data-nav="artikel" onclick="App.navigate('artikel')" class="h-9 px-3 rounded-lg hover:text-brand ui-transition">Artikel</button>
+        <button data-nav="tentang" onclick="App.navigate('tentang')" class="h-9 px-3 rounded-lg hover:text-brand ui-transition">Tentang Kami</button>
+        <button data-nav="faq" onclick="App.navigate('faq')" class="h-9 px-3 rounded-lg hover:text-brand ui-transition">FAQ</button>
+      </nav>
+
+      <!-- Right Controls: Public CTA (Admin hidden via #admin URL) -->
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="https://wa.me/6285716201997?text=Assalamualaikum%20Admin%20Yalla%20Tour%20%26%20Travel%2C%20saya%20ingin%20konsultasi%20jadwal%20umroh%202026-2027" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg bg-brand hover:bg-brand-hover text-white text-xs font-medium ui-transition">
+          <span class="material-symbols-outlined text-[16px]">chat</span>
+          <span>Konsultasi WA</span>
+        </a>
+
+        <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="lg:hidden w-9 h-9 rounded-lg border hairline text-paper-sec hover:bg-paper-raised flex items-center justify-center ui-transition" aria-label="Buka menu">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t hairline px-6 py-4 space-y-1 text-sm text-paper-sec">
+      <button onclick="App.navigate('home'); document.getElementById('mobile-menu').classList.add('hidden')" class="block w-full text-left h-9 px-3 rounded-lg hover:bg-brand-tint hover:text-brand">Beranda</button>
+      <button onclick="App.openCatalog('Semua'); document.getElementById('mobile-menu').classList.add('hidden')" class="block w-full text-left h-9 px-3 rounded-lg hover:bg-brand-tint hover:text-brand">Paket Umroh</button>
+      <button onclick="App.navigate('sosial'); document.getElementById('mobile-menu').classList.add('hidden')" class="block w-full text-left h-9 px-3 rounded-lg hover:bg-brand-tint hover:text-brand">Sosial Media</button>
+      <button onclick="App.navigate('artikel'); document.getElementById('mobile-menu').classList.add('hidden')" class="block w-full text-left h-9 px-3 rounded-lg hover:bg-brand-tint hover:text-brand">Artikel</button>
+      <button onclick="App.navigate('tentang'); document.getElementById('mobile-menu').classList.add('hidden')" class="block w-full text-left h-9 px-3 rounded-lg hover:bg-brand-tint hover:text-brand">Tentang Kami</button>
+      <button onclick="App.navigate('faq'); document.getElementById('mobile-menu').classList.add('hidden')" class="block w-full text-left h-9 px-3 rounded-lg hover:bg-brand-tint hover:text-brand">FAQ</button>
+      <div class="pt-3 mt-2 border-t hairline">
+        <a href="https://wa.me/6285716201997?text=Assalamualaikum%20Admin%20Yalla%20Tour%20%26%20Travel%2C%20saya%20ingin%20konsultasi%20jadwal%20umroh%202026-2027" target="_blank" rel="noopener" onclick="document.getElementById('mobile-menu').classList.add('hidden')" class="w-full h-10 rounded-lg bg-brand text-white text-xs font-medium flex items-center justify-center gap-1.5">Konsultasi WA</a>
+      </div>
+    </div>
+
+    <!-- Referral Notice Bar -->
+    <div id="referral-banner" class="hidden bg-brand-tint border-t hairline text-brand text-xs font-medium text-center py-2 px-6"></div>
+  </header>
+
+  <!-- MAIN VIEW CONTAINER -->
+  <main id="app-root" class="pt-16"></main>
+
+  <!-- RIGHT-EDGE FLOATING STACK (Safe-area aware, compact on Mobile, full on Tablet/Desktop) -->
+  <div class="fixed right-3 sm:right-5 z-40 flex flex-col items-end gap-2 print:hidden" style="bottom: calc(1rem + env(safe-area-inset-bottom, 0px));">
+    <a
+      href="https://www.instagram.com/yalla.tourtravel/"
+      target="_blank"
+      rel="noopener"
+      aria-label="Instagram Yalla Tour & Travel"
+      class="btn-press w-11 h-11 rounded-full bg-brand-deep hover:bg-brand text-white shadow-float border border-white/15 flex items-center justify-center ui-transition"
+    >
+      <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a
+      href="https://wa.me/6285716201997?text=Assalamualaikum%20Admin%20Yalla%20Tour%20%26%20Travel%2C%20saya%20ingin%20konsultasi%20jadwal%20umroh%202026-2027"
+      target="_blank"
+      rel="noopener"
+      aria-label="Konsultasi WhatsApp Yalla Tour & Travel"
+      class="btn-press w-11 h-11 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white shadow-float border border-white/20 flex items-center justify-center ui-transition"
+    >
+      <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+      </svg>
+    </a>
+    <button
+      onclick="App.openCatalog('Semua')"
+      class="hidden sm:flex h-10 px-4 rounded-lg bg-brand-deep hover:bg-brand text-white shadow-float border border-white/15 items-center gap-2 text-xs font-medium ui-transition"
+    >
+      <span class="w-1.5 h-1.5 rounded-full bg-brand-gold"></span>
+      <span>Pilih Paket Umroh</span>
+    </button>
+  </div>
+
+  <!-- FOOTER (Quiet Warm Dark Surface, Monochrome Icons, Exact Facts) -->
+  <footer id="site-footer" class="bg-brand-deep text-[#EFE9DE] border-t border-white/[0.08] mt-20">
+    <div class="max-w-[1440px] mx-auto px-6 lg:px-8 py-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+        <!-- Brand Column -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-white p-1 flex items-center justify-center shrink-0">
+              <img src="assets/logo-yalla-transparent.png" alt="Logo Yalla" class="w-full h-full object-contain" />
+            </div>
+            <div>
+              <div class="font-medium text-base text-white">Yalla Tour &amp; Travel</div>
+              <div class="text-xs text-[#AAA398]">Umrohnya Orang Banten</div>
+            </div>
+          </div>
+          <p class="text-sm text-[#AAA398] leading-relaxed max-w-sm">
+            Penyelenggara perjalanan ibadah umroh keluarga di Kota Cilegon, Banten. Terdaftar resmi di Kementerian Agama RI dan sistem pengawasan SISKOPATUH.
+          </p>
+          <div class="inline-flex items-center gap-2 font-mono text-xs text-[#EFE9DE] bg-white/[0.06] border border-white/[0.08] px-3 py-1.5 rounded-md">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#4CC38A]"></span>
+            <span>PPIU PT.DPW : SK 912015012055</span>
+          </div>
+        </div>
+
+        <!-- Navigasi -->
+        <div class="lg:col-span-3">
+          <h4 class="text-sm font-medium text-white mb-4">Navigasi</h4>
+          <ul class="space-y-2.5 text-sm text-[#AAA398]">
+            <li><button onclick="App.navigate('home')" class="hover:text-white ui-transition">Beranda</button></li>
+            <li><button onclick="App.goSection('jadwal')" class="hover:text-white ui-transition">Jadwal keberangkatan 2026–2027</button></li>
+            <li><button onclick="App.openCatalog('Semua')" class="hover:text-white ui-transition">Katalog paket umroh</button></li>
+            <li><button onclick="App.goSection('galeri')" class="hover:text-white ui-transition">Galeri &amp; dokumentasi</button></li>
+            <li><button onclick="App.switchRole('jemaah')" class="hover:text-white ui-transition">Portal jemaah</button></li>
+            <li><button onclick="App.switchRole('agen')" class="hover:text-white ui-transition">Kemitraan agen</button></li>
+            <li><button onclick="App.switchRole('admin')" class="hover:text-white ui-transition">Panel admin</button></li>
+          </ul>
+        </div>
+
+        <!-- Kontak & Alamat Cilegon -->
+        <div class="lg:col-span-5 space-y-3">
+          <h4 class="text-sm font-medium text-white mb-4">Kantor &amp; kontak resmi</h4>
+          <div class="space-y-3 text-sm text-[#AAA398]">
+            <div class="flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-[#8A847A] mt-0.5">location_on</span>
+              <span>Link. Curug Sekolah, RT.02/RW.01, Bagendung, Kec. Cilegon, Kota Cilegon, Banten 42419</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[#8A847A]">call</span>
+              <span class="font-mono text-white tabular-nums">0857-1620-1997</span>
+              <span class="text-xs text-[#8A847A]">Admin Yalla Tour &amp; Travel</span>
+            </div>
+          </div>
+
+          <!-- Quiet Monochrome Social Links -->
+          <div class="pt-3 flex flex-wrap items-center gap-2">
+            <a href="https://www.instagram.com/yalla.tourtravel/" target="_blank" rel="noopener" class="h-9 px-3 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.08] text-xs text-[#EFE9DE] inline-flex items-center gap-2 ui-transition">
+              <svg viewBox="0 0 24 24" class="w-4 h-4 text-[#AAA398]" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+              <span>Instagram</span>
+            </a>
+            <a href="https://www.tiktok.com/@yalla.tourtravel" target="_blank" rel="noopener" class="h-9 px-3 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.08] text-xs text-[#EFE9DE] inline-flex items-center gap-2 ui-transition">
+              <svg viewBox="0 0 24 24" class="w-4 h-4 text-[#AAA398]" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+              <span>TikTok</span>
+            </a>
+            <a href="https://www.facebook.com/search/top?q=yalla.tourtravel" target="_blank" rel="noopener" class="h-9 px-3 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.08] text-xs text-[#EFE9DE] inline-flex items-center gap-2 ui-transition">
+              <svg viewBox="0 0 24 24" class="w-4 h-4 text-[#AAA398]" fill="currentColor"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>
+              <span>Facebook</span>
+            </a>
+            <a href="https://www.google.com/maps/search/?api=1&query=Link.+Curug+Sekolah+Bagendung+Cilegon+Banten+42419" target="_blank" rel="noopener" class="h-9 px-3 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.08] text-xs text-[#EFE9DE] inline-flex items-center gap-1.5 ui-transition">
+              <span class="material-symbols-outlined text-[16px] text-[#AAA398]">map</span>
+              <span>Peta lokasi</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-white/[0.08] mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#8A847A]">
+        <div>&copy; 2026–2027 Yalla Tour &amp; Travel, Kota Cilegon, Banten</div>
+        <div class="flex items-center gap-6">
+          <button onclick="App.resetDemoData()" class="hover:text-white ui-transition">Reset data demo</button>
+          <span class="font-mono">@yalla.tourtravel</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL CONTAINER (Bottom-sheet on Mobile -> Centered Dialog on Tablet/Desktop) -->
+  <div id="modal-root" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-6 overflow-y-auto"></div>
+
+  <!-- TOAST -->
+  <div id="toast-root" class="fixed bottom-20 right-6 z-50 pointer-events-none space-y-2"></div>
+
+  <script src="store.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "yalla-tour-monorepo",
+  "private": true,
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "db:generate": "pnpm --filter @yalla/db db:generate",
+    "db:push": "pnpm --filter @yalla/db db:push",
+    "db:migrate": "pnpm --filter @yalla/db db:migrate",
+    "db:seed": "pnpm --filter @yalla/db db:seed"
+  },
+  "devDependencies": {
+    "turbo": "^2.4.0",
+    "typescript": "^5.7.0"
+  }
+}

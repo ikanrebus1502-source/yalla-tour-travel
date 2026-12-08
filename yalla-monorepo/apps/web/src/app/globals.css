@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #094A34;
+  --color-brand-hover: #146146;
+  --color-brand-deep: #072E20;
+  --color-brand-tint: #E7F2EC;
+  --color-brand-gold: #D9AA34;
+  --color-paper-bg: #F7F5EE;
+  --color-paper-card: #FDFBF7;
+  --color-paper-ink: #13241B;
+}
+
+body {
+  background-color: #F7F5EE;
+  color: #13241B;
+}
