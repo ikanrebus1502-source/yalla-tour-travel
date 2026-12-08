@@ -1,8 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "installCommand": "echo 'Skip install for static root'",
-  "buildCommand": "",
-  "outputDirectory": ".",
+  "framework": null,
+  "installCommand": "echo skip-install",
+  "buildCommand": "rm -rf dist && mkdir -p dist && cp -R index.html app.js store.js assets dist/",
+  "outputDirectory": "dist",
   "cleanUrls": true,
   "headers": [
     {
