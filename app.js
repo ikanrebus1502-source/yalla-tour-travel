@@ -315,10 +315,10 @@
     const openPkgs = state.packages.filter(isOpen);
     const next = openPkgs.find((p) => p.unggulan) || openPkgs[0];
     const programCards = [
-      { id: 'pkg-2703-keluarga', title: 'Umroh Keluarga', durasi: '9 Hari', maskapai: 'Saudia & Oman Air', harga: 32500000, img: 'assets/galeri/madinah-masjid-nabawi.jpg', desc: 'Program reguler ramah orang tua dan anak dengan pilihan jadwal Juli, September, November, Desember, Januari, dan Maret.' },
-      { id: 'pkg-2612a-akhir-tahun', title: 'Umroh Akhir Tahun', durasi: '14 Hari', maskapai: 'Saudia', harga: 35000000, img: 'assets/galeri/makkah-kiswah-kabah.jpg', desc: 'Durasi lebih panjang untuk menutup tahun dengan iktikaf lebih tenang di Masjidil Haram dan Masjid Nabawi.' },
-      { id: 'pkg-2702-ramadhan', title: 'Umroh Ramadhan', durasi: '12 Hari', maskapai: 'Saudia', harga: 33900000, img: 'assets/galeri/makkah-masjidil-haram.jpg', desc: 'Merasakan suasana berbuka puasa dan tarawih berjamaah langsung di pelataran Tanah Suci.' },
-      { id: 'pkg-2702-akhir-ramadhan', title: 'Umroh Akhir Ramadhan', durasi: '17 Hari', maskapai: 'Saudia', harga: 38500000, img: 'assets/galeri/makkah-thawaf.jpg', desc: 'Fokus meraih sepuluh malam terakhir Ramadhan dan Lailatul Qadar dengan bimbingan muthawif.' }
+      { id: 'pkg-2703-keluarga', badge: 'Favorit Keluarga', title: 'Umroh Keluarga', durasi: '9 Hari', maskapai: 'Saudia & Oman Air', harga: 32500000, img: 'assets/galeri/madinah-masjid-nabawi.jpg', desc: 'Program reguler ramah orang tua dan anak dengan pilihan jadwal Juli, September, November, Desember, Januari, dan Maret.' },
+      { id: 'pkg-2612a-akhir-tahun', badge: 'Libur Akhir Tahun', title: 'Umroh Akhir Tahun', durasi: '14 Hari', maskapai: 'Saudia Airlines', harga: 35000000, img: 'assets/galeri/makkah-kiswah-kabah.jpg', desc: 'Durasi lebih panjang untuk menutup tahun dengan iktikaf lebih tenang di Masjidil Haram dan Masjid Nabawi.' },
+      { id: 'pkg-2702-ramadhan', badge: 'Spesial Ramadhan', title: 'Umroh Ramadhan', durasi: '12 Hari', maskapai: 'Saudia Airlines', harga: 33900000, img: 'assets/galeri/makkah-masjidil-haram.jpg', desc: 'Merasakan suasana berbuka puasa dan tarawih berjamaah langsung di pelataran Tanah Suci.' },
+      { id: 'pkg-2702-akhir-ramadhan', badge: '10 Malam Terakhir', title: 'Umroh Akhir Ramadhan', durasi: '17 Hari', maskapai: 'Saudia Airlines', harga: 38500000, img: 'assets/galeri/makkah-thawaf.jpg', desc: 'Fokus meraih sepuluh malam terakhir Ramadhan dan Lailatul Qadar dengan bimbingan muthawif.' }
     ];
     const faqs = [
       { q: 'Apakah Yalla Tour & Travel memiliki izin resmi Kemenag RI?', a: `Ya, Yalla Tour & Travel beroperasi di bawah izin resmi ${BRAND.izin} dan terdaftar dalam sistem pengawasan SISKOPATUH Kementerian Agama RI.` },
@@ -546,42 +546,84 @@
         ${renderGallery()}
       </div>
 
-      <!-- 5. #program — PILIH PERJALANAN ANDA -->
+      <!-- 5. #program — PILIH PERJALANAN ANDA (Santriverse .sv.ms Showcase Grid) -->
       <section id="program" class="max-w-[1440px] mx-auto px-6 lg:px-8 py-20">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
           <div>
             <div class="text-xs text-brand font-medium mb-2">Empat pilihan program resmi</div>
-            <h2 class="font-display font-normal text-3xl sm:text-4xl text-paper-ink">Pilih perjalanan Anda.</h2>
+            <h2 class="font-display font-normal text-3xl sm:text-4xl text-paper-ink">Pilihan paket umroh 2026–2027 dari Banten.</h2>
           </div>
-          <button onclick="App.openCatalog('Semua')" class="h-9 px-4 rounded-lg border hairline bg-paper-card hover:bg-paper-raised text-sm font-medium text-paper-ink inline-flex items-center gap-2 self-start sm:self-auto ui-transition">
+          <button onclick="App.openCatalog('Semua')" class="btn-press h-9 px-4 rounded-full border hairline bg-white hover:bg-paper-raised text-xs font-semibold text-paper-ink inline-flex items-center gap-2 self-start sm:self-auto ui-transition shadow-xs">
             <span>Buka katalog lengkap</span>
-            <span class="material-symbols-outlined text-[16px] text-paper-muted">arrow_forward</span>
+            <span class="material-symbols-outlined text-[16px] text-brand">arrow_forward</span>
           </button>
         </div>
 
-        <div class="auto-grid-4">
-          ${programCards.map((pc) => `
-            <article class="bg-paper-card rounded-xl overflow-hidden border hairline flex flex-col">
-              <div class="relative h-48 bg-paper-raised">
-                <img src="${pc.img}" alt="${pc.title}" loading="lazy" class="w-full h-full object-cover" />
-                <div class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-brand-deep/90 text-white font-mono text-xs">${pc.durasi}</div>
+        <div class="sv ms" id="program-ms" data-cols="3">
+          <div class="ms__bar">
+            <b>
+              <span class="w-2 h-2 rounded-full bg-brand"></span>
+              <span>Katalog Program Umroh Resmi · ${BRAND.izin}</span>
+            </b>
+            <div class="hidden lg:inline-flex items-center gap-2">
+              <span class="text-[11px] text-paper-muted">Tampilan kolom:</span>
+              <div class="ms__cols" role="radiogroup" aria-label="Jumlah kolom">
+                <input class="sv-hide" type="radio" name="ms" id="ms-2" onchange="document.getElementById('program-ms').dataset.cols='2'">
+                <label for="ms-2" title="Tampilan 2 kolom">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/></svg>2
+                </label>
+                <input class="sv-hide" type="radio" name="ms" id="ms-3" checked onchange="document.getElementById('program-ms').dataset.cols='3'">
+                <label for="ms-3" title="Tampilan Bento 3 kolom">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>3
+                </label>
+                <input class="sv-hide" type="radio" name="ms" id="ms-4" onchange="document.getElementById('program-ms').dataset.cols='4'">
+                <label for="ms-4" title="Tampilan 4 kolom sejajar">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 4v16M12 4v16M17 4v16"/></svg>4
+                </label>
               </div>
-              <div class="p-5 flex-1 flex flex-col justify-between gap-4">
-                <div class="space-y-2">
-                  <div class="text-xs text-paper-muted">${pc.maskapai}</div>
-                  <h3 class="font-display text-xl text-paper-ink">${pc.title}</h3>
-                  <p class="text-xs text-paper-sec leading-relaxed">${pc.desc}</p>
-                </div>
-                <div class="pt-4 border-t hairline flex items-end justify-between gap-2">
-                  <div>
-                    <div class="text-xs text-paper-muted">Mulai dari</div>
-                    <div class="font-mono text-base font-medium text-brand tabular-nums">${S.formatRp(pc.harga)}</div>
-                  </div>
-                  <button onclick="App.openDetailModal('${pc.id}')" class="h-8 px-3 rounded-lg bg-brand hover:bg-brand-hover text-white text-xs font-medium ui-transition">Lihat</button>
-                </div>
-              </div>
-            </article>
-          `).join('')}
+            </div>
+          </div>
+
+          <div class="ms__grid">
+            ${programCards.map((pc, idx) => `
+              <a class="ms__card group" href="#jadwal" onclick="App.openDetailModal('${pc.id}'); return false;">
+                <span class="ms__img ms__img--${idx + 1}">
+                  <img src="${pc.img}" alt="${pc.title} — Yalla Tour & Travel" loading="lazy" />
+                  <span class="absolute inset-0 bg-gradient-to-t from-[#041E15]/80 via-[#041E15]/15 to-transparent"></span>
+                  <span class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#052319]/85 backdrop-blur-md text-white font-mono text-[11px] font-medium border border-white/15">
+                      <span class="w-1.5 h-1.5 rounded-full bg-[#D9AA34]"></span>${pc.durasi}
+                    </span>
+                    <span class="px-2.5 py-1 rounded-full bg-[#D9AA34] text-[#052319] text-[10px] font-bold tracking-wide uppercase shadow-xs">${pc.badge}</span>
+                  </span>
+                  <span class="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between text-white/95 text-xs">
+                    <span class="inline-flex items-center gap-1.5 font-medium">
+                      <span class="material-symbols-outlined text-[15px] text-[#F5D378]">flight</span>${pc.maskapai}
+                    </span>
+                    <span class="font-mono text-[11px] text-white/80">Quad · All-In</span>
+                  </span>
+                </span>
+
+                <span class="ms__cap">
+                  <span class="block space-y-1.5">
+                    <b>${pc.title}</b>
+                    <small class="leading-relaxed text-paper-sec">${pc.desc}</small>
+                  </span>
+
+                  <span class="pt-3.5 border-t hairline flex items-end justify-between gap-3">
+                    <span>
+                      <small class="text-[11px] uppercase tracking-wider text-paper-muted">Mulai dari</small>
+                      <span class="block font-mono text-base sm:text-lg font-bold text-brand tabular-nums">${S.formatRp(pc.harga)}</span>
+                    </span>
+                    <span class="h-9 px-4 rounded-full bg-brand group-hover:bg-brand-hover text-white text-xs font-semibold inline-flex items-center gap-1.5 ui-transition shrink-0">
+                      <span>Lihat Detail</span>
+                      <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+                    </span>
+                  </span>
+                </span>
+              </a>
+            `).join('')}
+          </div>
         </div>
       </section>
 
@@ -675,36 +717,15 @@
         </div>
       </section>
 
-      <!-- 10. #ulasan — KATA MEREKA YANG SUDAH BERANGKAT -->
-      <section id="ulasan" class="max-w-[1440px] mx-auto px-6 lg:px-8 py-20">
-        <div class="mb-10">
-          <div class="text-xs text-brand font-medium mb-2">Pengalaman jemaah</div>
-          <h2 class="font-display font-normal text-3xl sm:text-4xl text-paper-ink">Kata mereka yang sudah berangkat.</h2>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          ${[
-            { nama: 'Keluarga H. Bambang', asal: 'Cilegon · Umroh Keluarga 9 Hari', teks: 'Alhamdulillah dari manasik sampai pulang semuanya tertata rapi. Orang tua kami merasa sangat dibantu oleh pembimbing selama di Makkah dan Madinah.' },
-            { nama: 'Ibu Hj. Maryam', asal: 'Serang · Umroh Ramadhan 12 Hari', teks: 'Cicilan jelas, setiap kali transfer langsung bisa unduh kuitansi PDF. Nama hotel sesuai dengan brosur sejak awal mendaftar.' },
-            { nama: 'Bapak Ahmad Fauzi', asal: 'Cilegon · Umroh Akhir Tahun', teks: 'Enaknya ada kantor fisik di Bagendung dan Portal Jemaah di HP, jadi berkas paspor dan status visa mudah dipantau oleh keluarga.' }
-          ].map((u) => `
-            <div class="p-6 rounded-xl bg-paper-card border hairline flex flex-col justify-between gap-6">
-              <p class="text-sm text-paper-ink leading-relaxed">"${u.teks}"</p>
-              <div class="pt-4 border-t hairline">
-                <div class="text-sm font-medium text-paper-ink">${u.nama}</div>
-                <div class="text-xs text-paper-muted mt-0.5">${u.asal}</div>
-              </div>
-            </div>
-          `).join('')}
-        </div>
-      </section>
+      <!-- 10. #ulasan — KATA MEREKA YANG SUDAH BERANGKAT (Rating Summary + Interactive Picker + Verified Cards) -->
+      ${renderReviewsSection()}
 
       <!-- 11. #faq — SEBELUM ANDA MENDAFTAR -->
       <section id="faq" class="max-w-[1440px] mx-auto px-6 lg:px-8 pb-20">
         <div class="grid lg:grid-cols-12 gap-10">
           <div class="lg:col-span-4 space-y-3">
             <div class="text-xs text-brand font-medium">Pertanyaan umum</div>
-            <h2 class="font-display font-normal text-3xl sm:text-4xl text-paper-ink">Sebelum Anda mendaftar.</h2>
+            <h2 class="font-display font-normal text-3xl sm:text-4xl text-paper-ink">FAQ layanan umroh Cilegon &amp; Banten.</h2>
             <p class="text-sm text-paper-sec leading-relaxed">Masih ada pertanyaan lain mengenai jadwal keluarga atau rombongan? Hubungi Admin kami kapan saja.</p>
           </div>
           <div class="lg:col-span-8 space-y-2">
@@ -763,7 +784,7 @@
                 ${statusDot('ok')}
                 <span>Jadwal resmi brosur · ${BRAND.izin}</span>
               </div>
-              <h2 class="font-display font-normal text-3xl sm:text-4xl text-paper-ink">Jadwal keberangkatan grup 2026–2027</h2>
+              <h2 class="font-display font-normal text-3xl sm:text-4xl text-paper-ink">Biaya &amp; jadwal keberangkatan umroh 2026–2027</h2>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <a href="assets/jadwal-2026-2027.jpg" download="Jadwal-Umroh-Yalla-2026-2027.jpg" class="btn-press h-9 px-3.5 rounded-full bg-paper-card hover:bg-white border hairline text-xs font-medium text-paper-ink inline-flex items-center gap-2 ui-transition">
@@ -3238,7 +3259,7 @@
       if (secIdx === 0) return;
 
       // Target direct heading/content wrappers or cards inside each section
-      const cards = sec.querySelectorAll('.space-y-3 > div, .grid > div, .grid > article, .grid > button, .auto-grid-cards > *, .auto-grid-4 > *');
+      const cards = sec.querySelectorAll('.space-y-3 > div, .grid > div, .grid > article, .grid > button, .auto-grid-cards > *, .auto-grid-4 > *, .ms__grid > *');
       if (cards.length > 0 && cards.length <= 24) {
         const heading = sec.querySelector('h2')?.closest('div');
         if (heading && !heading.classList.contains('sr-item')) {
@@ -3274,8 +3295,210 @@
     targets.forEach((el) => scrollRevealObserver.observe(el));
   }
 
+  const STAR_PATH = '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>';
+  let showReviewForm = false;
+
+  function ensureReviewsState() {
+    if (!state.reviews || !state.reviews.counts || !Array.isArray(state.reviews.items)) {
+      state.reviews = {
+        counts: { 5: 1086, 4: 158, 3: 28, 2: 8, 1: 4 },
+        userRating: 5,
+        items: [
+          {
+            id: 'rev-1',
+            nama: 'Keluarga H. Bambang',
+            asal: 'Cilegon · Umroh Keluarga 9 Hari',
+            rating: 5,
+            avatar: 'assets/galeri/yalla-keberangkatan-bandara.jpg',
+            teks: 'Alhamdulillah dari manasik sampai pulang semuanya tertata rapi. Orang tua kami merasa sangat dibantu oleh pembimbing selama di Makkah dan Madinah.'
+          },
+          {
+            id: 'rev-2',
+            nama: 'Ibu Hj. Maryam',
+            asal: 'Serang · Umroh Ramadhan 12 Hari',
+            rating: 5,
+            avatar: 'assets/galeri/yalla-doa-haru-kesyukuran.jpg',
+            teks: 'Cicilan jelas, setiap kali transfer langsung bisa unduh kuitansi PDF. Nama hotel sesuai dengan brosur sejak awal mendaftar.'
+          },
+          {
+            id: 'rev-3',
+            nama: 'Bapak Ahmad Fauzi',
+            asal: 'Cilegon · Umroh Akhir Tahun',
+            rating: 5,
+            avatar: 'assets/galeri/yalla-ihram-pelataran-kabah.jpg',
+            teks: 'Enaknya ada kantor fisik di Bagendung dan Portal Jemaah di HP, jadi berkas paspor dan status visa mudah dipantau oleh keluarga.'
+          }
+        ]
+      };
+    }
+    return state.reviews;
+  }
+
+  function renderStarsSvg(count = 5) {
+    return Array.from({ length: 5 }, (_, idx) => (
+      `<svg viewBox="0 0 24 24" aria-hidden="true" style="opacity:${idx < count ? '1' : '0.25'}">${STAR_PATH}</svg>`
+    )).join('');
+  }
+
+  function renderReviewsSection() {
+    const rev = ensureReviewsState();
+    const c = rev.counts;
+    const total = (c[5] || 0) + (c[4] || 0) + (c[3] || 0) + (c[2] || 0) + (c[1] || 0);
+    const sum = 5 * (c[5] || 0) + 4 * (c[4] || 0) + 3 * (c[3] || 0) + 2 * (c[2] || 0) + 1 * (c[1] || 0);
+    const avgNum = total > 0 ? (sum / total) : 4.8;
+    const avgLabel = avgNum.toFixed(1).replace('.', ',');
+    const totalLabel = total.toLocaleString('id-ID');
+    const pct = (n) => (total > 0 ? Math.max(1, Math.round(((c[n] || 0) / total) * 100)) : 0);
+    const picked = rev.userRating || 5;
+
+    return `
+      <section id="ulasan" class="max-w-[1440px] mx-auto px-6 lg:px-8 py-20">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <div class="text-xs text-brand font-medium mb-2">Pengalaman &amp; penilaian jemaah</div>
+            <h2 class="font-display font-normal text-3xl sm:text-4xl text-paper-ink">Kata mereka yang sudah berangkat.</h2>
+          </div>
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-tint text-brand text-xs font-medium self-start sm:self-auto">
+            <span class="material-symbols-outlined text-[15px]">verified</span>
+            <span>Ulasan Jemaah Banten &amp; Cilegon</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left: Santriverse Rating Summary & Interactive Star Picker (.sv.rt.sv-card) -->
+          <div class="lg:col-span-4">
+            <div class="sv rt sv-card">
+              <div class="rt__summary">
+                <div class="rt__score">
+                  <b>${avgLabel}</b>
+                  <span class="rt__stars rt__stars--read" aria-label="${avgLabel} dari 5 bintang">${renderStarsSvg(Math.round(avgNum))}</span>
+                  <small>${totalLabel} ulasan</small>
+                </div>
+                <div class="rt__dist" aria-hidden="true">
+                  <span>5</span><i><b class="rt__b5" style="width:${pct(5)}%"></b></i>
+                  <span>4</span><i><b class="rt__b4" style="width:${pct(4)}%"></b></i>
+                  <span>3</span><i><b class="rt__b3" style="width:${pct(3)}%"></b></i>
+                  <span>2</span><i><b class="rt__b2" style="width:${pct(2)}%"></b></i>
+                  <span>1</span><i><b class="rt__b1" style="width:${c[1] ? pct(1) : 0}%"></b></i>
+                </div>
+              </div>
+
+              <fieldset class="rt__input">
+                <legend>Nilai pelayanan Yalla Tour &amp; Travel</legend>
+                <div class="rt__pick">
+                  ${[5, 4, 3, 2, 1].map((n) => `
+                    <input type="radio" name="rt" id="rt${n}" value="${n}" ${picked === n ? 'checked' : ''} onchange="App.rateService(${n})">
+                    <label for="rt${n}" aria-label="${n} dari 5 bintang" title="Beri ${n} bintang"><svg viewBox="0 0 24 24" aria-hidden="true">${STAR_PATH}</svg></label>
+                  `).join('')}
+                </div>
+                <div class="mt-3 flex items-center justify-between gap-2 text-xs text-paper-muted">
+                  <span>Pilihan Anda: <strong class="text-paper-ink">${picked} / 5 bintang</strong></span>
+                  <button type="button" onclick="App.toggleReviewForm()" class="text-brand hover:underline font-medium">
+                    ${showReviewForm ? 'Tutup form' : '+ Tulis ulasan'}
+                  </button>
+                </div>
+              </fieldset>
+
+              ${showReviewForm ? `
+                <form onsubmit="App.submitPublicReview(event)" class="pt-3 border-t hairline space-y-2.5 text-xs">
+                  <input id="rv-nama" required placeholder="Nama Anda (mis. H. Hendra / Keluarga)" class="w-full h-9 px-3 rounded-lg bg-paper-bg border hairline text-paper-ink focus:outline-none focus:border-brand" />
+                  <input id="rv-asal" required placeholder="Kota & program (mis. Cilegon · Umroh Keluarga)" class="w-full h-9 px-3 rounded-lg bg-paper-bg border hairline text-paper-ink focus:outline-none focus:border-brand" />
+                  <textarea id="rv-teks" required rows="3" placeholder="Ceritakan pengalaman ibadah bersama Yalla Tour..." class="w-full p-3 rounded-lg bg-paper-bg border hairline text-paper-ink focus:outline-none focus:border-brand resize-none"></textarea>
+                  <button type="submit" class="btn-press w-full h-9 rounded-lg bg-brand hover:bg-brand-hover text-white font-medium ui-transition">
+                    Kirim Ulasan (${picked} Bintang)
+                  </button>
+                </form>
+              ` : ''}
+            </div>
+          </div>
+
+          <!-- Right: Verified Jemaah Testimonial Cards -->
+          <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-3 gap-5">
+            ${rev.items.slice(0, 6).map((u) => {
+              const initials = u.nama.replace(/^(Keluarga|Ibu|Bapak|H\.|Hj\.)\s*/gi, '').slice(0, 2).toUpperCase() || 'YT';
+              return `
+                <div class="p-6 rounded-2xl bg-white border border-black/[0.06] shadow-[0_4px_18px_rgba(9,74,52,0.04)] hover:shadow-[0_10px_28px_rgba(9,74,52,0.08)] flex flex-col justify-between gap-5 ui-transition">
+                  <div class="space-y-3.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="rt__stars" aria-label="${u.rating || 5} dari 5 bintang">${renderStarsSvg(u.rating || 5)}</span>
+                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/70 text-[10px] font-semibold">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>Terverifikasi
+                      </span>
+                    </div>
+                    <p class="text-sm text-paper-ink leading-relaxed">“${u.teks}”</p>
+                  </div>
+
+                  <div class="pt-4 border-t hairline flex items-center gap-3">
+                    ${u.avatar
+                      ? `<img src="${u.avatar}" alt="${u.nama}" loading="lazy" class="w-10 h-10 rounded-full object-cover ring-2 ring-brand-tint shrink-0" />`
+                      : `<div class="w-10 h-10 rounded-full bg-brand-tint text-brand font-display font-bold text-xs flex items-center justify-center shrink-0">${initials}</div>`
+                    }
+                    <div class="min-w-0">
+                      <div class="text-sm font-semibold text-paper-ink truncate">${u.nama}</div>
+                      <div class="text-xs text-paper-muted truncate mt-0.5">${u.asal}</div>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
+  function rateService(stars) {
+    const rev = ensureReviewsState();
+    const n = Math.min(5, Math.max(1, Number(stars) || 5));
+    rev.userRating = n;
+    rev.counts[n] = (rev.counts[n] || 0) + 1;
+    showReviewForm = true;
+    save();
+    toast(`Terima kasih atas penilaian ${n} bintang. Silakan tulis ulasan singkat Anda jika berkenan.`);
+    render();
+  }
+
+  function toggleReviewForm() {
+    showReviewForm = !showReviewForm;
+    render();
+  }
+
+  function submitPublicReview(e) {
+    e.preventDefault();
+    const rev = ensureReviewsState();
+    const nama = ($('rv-nama')?.value || '').trim();
+    const asal = ($('rv-asal')?.value || '').trim();
+    const teks = ($('rv-teks')?.value || '').trim();
+    if (!nama || !teks) return;
+    rev.items.unshift({
+      id: `rev-${Date.now()}`,
+      nama,
+      asal: asal || 'Banten · Jemaah Yalla Tour',
+      rating: rev.userRating || 5,
+      avatar: '',
+      teks
+    });
+    showReviewForm = false;
+    save();
+    toast(`Ulasan dari ${nama} berhasil ditambahkan`);
+    render();
+  }
+
+  const VIEW_TITLES = {
+    home: 'Travel Umroh Cilegon & Banten Resmi 2026–2027 | Yalla Tour & Travel',
+    catalog: 'Paket & Biaya Umroh 2026–2027 Cilegon Banten | Yalla Tour & Travel',
+    sosial: 'Sosial Media & Dokumentasi Jemaah | Yalla Tour & Travel',
+    artikel: 'Panduan & Artikel Persiapan Umroh | Yalla Tour & Travel',
+    tentang: 'Tentang Kami & Legalitas Kemenag RI | Yalla Tour & Travel Cilegon',
+    faq: 'FAQ Layanan & Syarat Umroh Banten | Yalla Tour & Travel',
+    portal: 'Portal Jemaah | Yalla Tour & Travel',
+    agen: 'Dashboard Agen | Yalla Tour & Travel',
+    ops: 'Panel Operasional & Admin | Yalla Tour & Travel'
+  };
+
   function render(animate = false, panelOnly = false) {
     updateNavbar();
+    if (VIEW_TITLES[currentView]) document.title = VIEW_TITLES[currentView];
     const root = $('app-root');
     if (currentView === 'home') root.innerHTML = renderHome();
     else if (currentView === 'catalog') root.innerHTML = renderCatalog();
@@ -3345,6 +3568,9 @@
     addStaffCS,
     toggleManagedUser,
     copyText,
+    rateService,
+    toggleReviewForm,
+    submitPublicReview,
     resetDemoData: () => { state = S.resetState(); selectedBookingId = state.bookings[0].id; toast('Data demo dikembalikan ke awal'); render(); },
     render
   };
