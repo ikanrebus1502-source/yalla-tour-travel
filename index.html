@@ -760,6 +760,178 @@
       font-size: 0.75rem;
       color: #6C7C72;
     }
+    /* Mobile Curved-Notch Bottom Navigation Bar (< 1024px) */
+    .floating-cta-stack {
+      bottom: calc(6.25rem + env(safe-area-inset-bottom, 0px));
+    }
+    @media (min-width: 1024px) {
+      .floating-cta-stack {
+        bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+      }
+    }
+    .mode-workspace #mobile-bottom-nav {
+      display: none !important;
+    }
+    .mode-workspace .floating-cta-stack {
+      bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+    }
+    .mnav {
+      --mnav-idx: 0;
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+      max-width: 500px;
+      height: 68px;
+      margin: 0 auto;
+      z-index: 45;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    @media (min-width: 1024px) {
+      .mnav {
+        display: none !important;
+      }
+    }
+    .mnav__surface {
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      overflow: hidden;
+      pointer-events: none;
+      filter: drop-shadow(0 -5px 18px rgba(9, 74, 52, 0.13)) drop-shadow(0 6px 16px rgba(19, 36, 27, 0.1));
+    }
+    .mnav__track {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: calc((var(--mnav-idx, 0) + 0.5) * 20%);
+      width: 2200px;
+      transform: translateX(-50%);
+      transition: left 380ms cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      align-items: stretch;
+      will-change: left;
+    }
+    .mnav__wing {
+      flex: 1;
+      background: #FFFFFF;
+      border-top: 1px solid rgba(9, 74, 52, 0.08);
+    }
+    .mnav__wing--l { margin-right: -1px; }
+    .mnav__wing--r { margin-left: -1px; }
+    .mnav__notch {
+      width: 94px;
+      height: 100%;
+      flex-shrink: 0;
+      display: block;
+    }
+    .mnav__orb {
+      position: absolute;
+      top: -22px;
+      left: calc((var(--mnav-idx, 0) + 0.5) * 20%);
+      width: 52px;
+      height: 52px;
+      transform: translateX(-50%);
+      border-radius: 9999px;
+      background: #FFFFFF;
+      border: 4px solid #094A34;
+      box-shadow: 0 8px 20px rgba(9, 74, 52, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #094A34;
+      transition: left 380ms cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      z-index: 3;
+      will-change: left;
+    }
+    .mnav__orb svg {
+      width: 24px;
+      height: 24px;
+    }
+    @keyframes mnav-pop {
+      0% { transform: scale(0.72); opacity: 0.5; }
+      65% { transform: scale(1.08); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .mnav__orb.is-pop svg {
+      animation: mnav-pop 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .mnav__list {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      height: 100%;
+      padding: 0 0 8px;
+    }
+    .mnav__btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 3px;
+      padding-bottom: 4px;
+      background: transparent;
+      border: 0;
+      color: #6C7C72;
+      cursor: pointer;
+    }
+    .mnav__ico {
+      width: 22px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease, color 200ms ease;
+    }
+    .mnav__ico svg {
+      width: 21px;
+      height: 21px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .mnav__lbl {
+      font-size: 0.68rem;
+      line-height: 1.1;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: #6C7C72;
+      transition: color 200ms ease, font-weight 200ms ease, transform 200ms ease;
+      white-space: nowrap;
+    }
+    .mnav__btn.is-active .mnav__ico {
+      opacity: 0;
+      transform: translateY(-16px) scale(0.6);
+      pointer-events: none;
+    }
+    .mnav__btn.is-active .mnav__lbl {
+      color: #094A34;
+      font-weight: 700;
+    }
+    .mnav__bar-indicator {
+      position: absolute;
+      bottom: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 96px;
+      height: 3.5px;
+      border-radius: 999px;
+      background: rgba(19, 36, 27, 0.14);
+      z-index: 2;
+      pointer-events: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .mnav__track, .mnav__orb, .mnav__ico {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
     @media print {
       body * { visibility: hidden; }
       #receipt-printable, #receipt-printable * { visibility: visible; }
@@ -849,8 +1021,8 @@
     </article>
   </main>
 
-  <!-- RIGHT-EDGE FLOATING STACK (Safe-area aware, compact on Mobile, full on Tablet/Desktop) -->
-  <div class="fixed right-3 sm:right-5 z-40 flex flex-col items-end gap-2 print:hidden" style="bottom: calc(1rem + env(safe-area-inset-bottom, 0px));">
+  <!-- RIGHT-EDGE FLOATING STACK (Safe-area & Mobile Bottom-Nav aware) -->
+  <div class="floating-cta-stack fixed right-3 sm:right-5 z-40 flex flex-col items-end gap-2 print:hidden">
     <a
       href="https://www.instagram.com/yalla.tourtravel/"
       target="_blank"
@@ -881,7 +1053,7 @@
   </div>
 
   <!-- FOOTER (Quiet Warm Dark Surface, Monochrome Icons, Exact Facts) -->
-  <footer id="site-footer" class="bg-brand-deep text-[#EFE9DE] border-t border-white/[0.08] mt-20">
+  <footer id="site-footer" class="bg-brand-deep text-[#EFE9DE] border-t border-white/[0.08] mt-20 pb-24 lg:pb-0">
     <div class="max-w-[1440px] mx-auto px-6 lg:px-8 py-16">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
         <!-- Brand Column -->
@@ -965,11 +1137,73 @@
     </div>
   </footer>
 
+  <!-- MOBILE CURVED-NOTCH BOTTOM NAVIGATION BAR (Adapted to Yalla Emerald & Gold) -->
+  <nav id="mobile-bottom-nav" class="mnav print:hidden" aria-label="Navigasi bawah mobile" style="--mnav-idx: 0;">
+    <!-- Sliding Curved-Scoop White Dock Background -->
+    <div class="mnav__surface" aria-hidden="true">
+      <div class="mnav__track">
+        <span class="mnav__wing mnav__wing--l"></span>
+        <svg class="mnav__notch" viewBox="0 0 94 68" preserveAspectRatio="none">
+          <path d="M 0,0 C 14,0 17,36 47,36 C 77,36 80,0 94,0 L 94,68 L 0,68 Z" fill="#FFFFFF"/>
+          <path d="M 0,0.5 C 14,0.5 17,36 47,36 C 77,36 80,0.5 94,0.5" fill="none" stroke="rgba(9,74,52,0.12)" stroke-width="1"/>
+        </svg>
+        <span class="mnav__wing mnav__wing--r"></span>
+      </div>
+    </div>
+
+    <!-- Floating Active Circle Indicator -->
+    <div id="mnav-orb" class="mnav__orb" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-5.5h-5V21H5a1 1 0 0 1-1-1v-9.5Z" fill="#E7F2EC" stroke="#094A34" stroke-width="1.9" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <!-- 5 Navigation Buttons -->
+    <div class="mnav__list">
+      <button type="button" data-mnav="home" data-idx="0" onclick="App.mobileNavGo('home')" class="mnav__btn is-active" aria-current="page">
+        <span class="mnav__ico">
+          <svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-5.5h-5V21H5a1 1 0 0 1-1-1v-9.5Z"/></svg>
+        </span>
+        <span class="mnav__lbl">Beranda</span>
+      </button>
+
+      <button type="button" data-mnav="catalog" data-idx="1" onclick="App.mobileNavGo('catalog')" class="mnav__btn">
+        <span class="mnav__ico">
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M7 15h3"/></svg>
+        </span>
+        <span class="mnav__lbl">Paket</span>
+      </button>
+
+      <button type="button" data-mnav="sosial" data-idx="2" onclick="App.mobileNavGo('sosial')" class="mnav__btn">
+        <span class="mnav__ico">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5.2-4.8a1.5 1.5 0 0 0-2.1.1L7 18"/></svg>
+        </span>
+        <span class="mnav__lbl">Galeri</span>
+      </button>
+
+      <button type="button" data-mnav="artikel" data-idx="3" onclick="App.mobileNavGo('artikel')" class="mnav__btn">
+        <span class="mnav__ico">
+          <svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4Z"/><path d="M8 8h7M8 12h7M8 16h4"/></svg>
+        </span>
+        <span class="mnav__lbl">Artikel</span>
+      </button>
+
+      <button type="button" data-mnav="tentang" data-idx="4" onclick="App.mobileNavGo('tentang')" class="mnav__btn">
+        <span class="mnav__ico">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5.5 19.5a6.5 6.5 0 0 1 13 0"/></svg>
+        </span>
+        <span class="mnav__lbl">Tentang</span>
+      </button>
+    </div>
+
+    <span class="mnav__bar-indicator" aria-hidden="true"></span>
+  </nav>
+
   <!-- MODAL CONTAINER (Bottom-sheet on Mobile -> Centered Dialog on Tablet/Desktop) -->
   <div id="modal-root" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-6 overflow-y-auto"></div>
 
   <!-- TOAST -->
-  <div id="toast-root" class="fixed bottom-20 right-6 z-50 pointer-events-none space-y-2"></div>
+  <div id="toast-root" class="fixed bottom-28 lg:bottom-20 right-4 sm:right-6 z-50 pointer-events-none space-y-2"></div>
 
   <script src="store.js"></script>
   <script src="app.js"></script>

@@ -172,6 +172,7 @@
       });
     }
     requestAnimationFrame(() => moveNavPill(activeBtn));
+    updateMobileBottomNav();
 
     const sel = $('role-switcher');
     if (sel) sel.value = state.currentRole;
@@ -247,6 +248,51 @@
       render(true, panelOnly);
       TopProgress.done();
     }, 125);
+  }
+
+  const MNAV_ORB_ICONS = [
+    // 0: Beranda (House duotone)
+    '<svg viewBox="0 0 24 24" fill="none"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-5.5h-5V21H5a1 1 0 0 1-1-1v-9.5Z" fill="#DCEEE4" stroke="#094A34" stroke-width="1.9" stroke-linejoin="round"/></svg>',
+    // 1: Paket (Card duotone)
+    '<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="#DCEEE4" stroke="#094A34" stroke-width="1.9"/><path d="M3 9.5h18" stroke="#094A34" stroke-width="1.9"/><path d="M7 14.8h4" stroke="#D9AA34" stroke-width="2.2" stroke-linecap="round"/></svg>',
+    // 2: Galeri (Photo duotone)
+    '<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="3" fill="#DCEEE4" stroke="#094A34" stroke-width="1.9"/><circle cx="9" cy="9.5" r="2" fill="#D9AA34" stroke="#094A34" stroke-width="1.5"/><path d="m20.5 16.5-5-4.6a1.5 1.5 0 0 0-2.1.1L7 18.5" stroke="#094A34" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    // 3: Artikel (Book/Guide duotone)
+    '<svg viewBox="0 0 24 24" fill="none"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4Z" fill="#DCEEE4" stroke="#094A34" stroke-width="1.9" stroke-linejoin="round"/><path d="M8.5 8.5h6.5M8.5 12.2h6.5M8.5 15.8h4" stroke="#094A34" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    // 4: Tentang (Profile/Identity duotone)
+    '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8.5" r="3.6" fill="#DCEEE4" stroke="#094A34" stroke-width="1.9"/><path d="M5.5 19.5a6.5 6.5 0 0 1 13 0" fill="#DCEEE4" stroke="#094A34" stroke-width="1.9" stroke-linecap="round"/></svg>'
+  ];
+  let lastMnavIdx = -1;
+
+  function updateMobileBottomNav() {
+    const mnav = $('mobile-bottom-nav');
+    if (!mnav) return;
+    const viewMap = { home: 0, catalog: 1, sosial: 2, artikel: 3, tentang: 4, faq: 4 };
+    const idx = viewMap[currentView] !== undefined ? viewMap[currentView] : 0;
+    mnav.style.setProperty('--mnav-idx', String(idx));
+
+    mnav.querySelectorAll('.mnav__btn').forEach((btn) => {
+      const bIdx = Number(btn.dataset.idx);
+      const active = bIdx === idx;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-current', active ? 'page' : 'false');
+    });
+
+    const orb = $('mnav-orb');
+    if (orb && lastMnavIdx !== idx) {
+      orb.innerHTML = MNAV_ORB_ICONS[idx] || MNAV_ORB_ICONS[0];
+      orb.classList.remove('is-pop');
+      void orb.offsetWidth;
+      orb.classList.add('is-pop');
+      lastMnavIdx = idx;
+    }
+  }
+
+  function mobileNavGo(target) {
+    const mm = $('mobile-menu');
+    if (mm) mm.classList.add('hidden');
+    if (target === 'catalog') openCatalog('Semua');
+    else navigate(target);
   }
 
   function navigate(view) {
@@ -3515,6 +3561,7 @@
 
   global.App = {
     navigate,
+    mobileNavGo,
     goSection,
     setGalleryFilter: (c) => { galleryFilter = c; render(); },
     openLightbox,
