@@ -385,7 +385,7 @@
     return `
       <!-- 1. HERO — Full-Screen Real Video Background (Yalla Tour & Travel) -->
       <section id="hero" class="relative overflow-hidden bg-[#052017]">
-        <div class="relative min-h-[86vh] sm:min-h-[90vh] flex items-center pt-28 pb-20">
+        <div class="relative min-h-[92vh] sm:min-h-[90vh] flex items-center pt-28 pb-44 sm:pb-24">
           <!-- Real Autoplay Looping Hero Video -->
           <div class="absolute inset-0 overflow-hidden bg-[#052017]">
             <video
@@ -404,31 +404,31 @@
           <div class="absolute inset-0 bg-gradient-to-r from-[#052017]/90 via-[#052017]/55 to-[#052017]/25"></div>
           <div class="absolute inset-0 bg-gradient-to-t from-[#052017]/90 via-transparent to-[#052017]/40"></div>
 
-          <!-- Left-Aligned Monumental Copy & Red/White CTA (Exact Rahmah Video Layout) -->
+          <!-- Left-Aligned Monumental Copy & Red/White CTA (Mobile-first crisp rhythm) -->
           <div class="relative z-10 max-w-[1380px] mx-auto w-full px-5 sm:px-8 lg:px-12">
-            <div class="max-w-xl space-y-5">
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/45 backdrop-blur-md border border-[#E5B03B]/35 text-[11px] font-mono text-[#F5D378]">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#E5B03B] animate-pulse"></span>
-                <span>Umrohnya Orang Banten · ${BRAND.izin}</span>
+            <div class="max-w-xl space-y-4 sm:space-y-5">
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/45 backdrop-blur-md border border-[#E5B03B]/35 text-[10px] sm:text-[11px] font-mono text-[#F5D378] max-w-full">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#E5B03B] animate-pulse shrink-0"></span>
+                <span class="truncate">Umrohnya Orang Banten · ${BRAND.izin}</span>
               </div>
 
-              <h1 class="font-display font-bold text-5xl sm:text-6xl lg:text-[66px] text-white leading-[1.04] tracking-tight">
+              <h1 class="font-display font-bold text-[38px] sm:text-6xl lg:text-[66px] text-white leading-[1.06] tracking-tight">
                 Umroh<br />
                 Terpercaya<br />
                 <span class="text-[#E5B03B]">No #1</span><br />
                 di Banten
               </h1>
 
-              <p class="text-sm sm:text-base text-white/85 leading-relaxed max-w-md">
+              <p class="text-[13px] sm:text-base text-white/85 leading-relaxed max-w-md">
                 Paket umroh resmi Kemenag mulai Rp 32,5 jutaan dengan pelayanan profesional, hotel strategis, dan konsultasi cepat untuk keberangkatan yang lebih tenang.
               </p>
 
-              <!-- Exact 2-Button Hero CTA: Crimson Red + Crisp White -->
-              <div class="flex flex-wrap items-center gap-3 pt-2">
-                <a href="${waLink('Assalamualaikum Admin Yalla Tour & Travel, saya ingin konsultasi jadwal umroh 2026-2027')}" target="_blank" rel="noopener" class="btn-press h-12 px-6 rounded-xl bg-[#C81E1E] hover:bg-[#DC2626] text-white text-sm font-bold inline-flex items-center justify-center gap-2 shadow-[0_10px_28px_rgba(200,30,30,0.42)] ui-transition">
+              <!-- Exact 2-Button Hero CTA: Side-by-side on Mobile & Desktop -->
+              <div class="flex items-center gap-2.5 sm:gap-3 pt-1">
+                <a href="${waLink('Assalamualaikum Admin Yalla Tour & Travel, saya ingin konsultasi jadwal umroh 2026-2027')}" target="_blank" rel="noopener" class="btn-press h-11 sm:h-12 px-4 sm:px-6 rounded-xl bg-[#C81E1E] hover:bg-[#DC2626] text-white text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-1.5 shadow-[0_10px_28px_rgba(200,30,30,0.42)] ui-transition whitespace-nowrap">
                   <span>Konsultasi Sekarang</span>
                 </a>
-                <button type="button" onclick="App.goSection('jadwal')" class="btn-press h-12 px-6 rounded-xl bg-white hover:bg-[#F5F7F4] text-[#0D241C] text-sm font-bold inline-flex items-center justify-center gap-2 shadow-lg ui-transition">
+                <button type="button" onclick="App.goSection('jadwal')" class="btn-press h-11 sm:h-12 px-4 sm:px-6 rounded-xl bg-white hover:bg-[#F5F7F4] text-[#0D241C] text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-1.5 shadow-lg ui-transition whitespace-nowrap">
                   <span>Lihat Paket</span>
                 </button>
               </div>
