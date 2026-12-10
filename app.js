@@ -271,26 +271,34 @@
   ];
   let lastMnavIdx = -1;
 
-  function updateMobileBottomNav() {
+  function updateMobileBottomNav(forceView = null) {
     const mnav = $('mobile-bottom-nav');
     if (!mnav) return;
-    const viewMap = { home: 0, catalog: 1, sosial: 2, artikel: 3, tentang: 4, faq: 4 };
-    const idx = viewMap[currentView] !== undefined ? viewMap[currentView] : 0;
-    mnav.style.setProperty('--mnav-idx', String(idx));
+    const v = forceView || currentView;
+    const viewMap = { home: 0, catalog: 1, sosial: 2, artikel: 3, tentang: 4, faq: 4, miles: 1, kerjasama: 4 };
+    const idx = viewMap[v] !== undefined ? viewMap[v] : 0;
 
+    let targetBtn = null;
     mnav.querySelectorAll('.mnav__btn').forEach((btn) => {
       const bIdx = Number(btn.dataset.idx);
       const active = bIdx === idx;
+      if (active) targetBtn = btn;
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-current', active ? 'page' : 'false');
     });
 
+    if (targetBtn) {
+      const x = targetBtn.offsetLeft + targetBtn.offsetWidth / 2;
+      mnav.style.setProperty('--mnav-x', `${x}px`);
+    }
+    if (!mnav.dataset.resizeBound) {
+      mnav.dataset.resizeBound = '1';
+      window.addEventListener('resize', () => updateMobileBottomNav(), { passive: true });
+    }
+
     const orb = $('mnav-orb');
     if (orb && lastMnavIdx !== idx) {
       orb.innerHTML = MNAV_ORB_ICONS[idx] || MNAV_ORB_ICONS[0];
-      orb.classList.remove('is-pop');
-      void orb.offsetWidth;
-      orb.classList.add('is-pop');
       lastMnavIdx = idx;
     }
   }
@@ -298,8 +306,24 @@
   function mobileNavGo(target) {
     const mm = $('mobile-menu');
     if (mm) mm.classList.add('hidden');
-    if (target === 'catalog') openCatalog('Semua');
-    else navigate(target);
+    // 0ms instant GPU glide on the exact millisecond of tap!
+    updateMobileBottomNav(target);
+    if (target === currentView) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    TopProgress.start();
+    if (target === 'catalog') {
+      catalogFilter = { category: 'Semua', month: 'Semua', price: 'Semua', query: '' };
+      currentView = 'catalog';
+    } else {
+      currentView = target;
+    }
+    requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      render(false);
+      TopProgress.done();
+    });
   }
 
   function navigate(view) {
