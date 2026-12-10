@@ -3,7 +3,7 @@
  * Supports: Publik, Jemaah, Agen/Reseller, CS/Ops, Admin
  */
 (function (global) {
-  const STORAGE_KEY = 'yalla_tour_store_v4';
+  const STORAGE_KEY = 'yalla_tour_store_v5';
   const REF_KEY = 'yalla_tour_ref_v1';
 
   // ===== Identitas resmi Yalla Tour & Travel (sumber: brosur 2026-2027) =====
@@ -243,6 +243,13 @@
       { id: 'mu-3', nama: 'Fajar Hidayat (FAJAR02)', email: 'fajar.agen@email.com', no_wa: '081355667788', role: 'agen', ref_code: 'FAJAR02', status_aktif: false }
     ],
     gallery: [
+      { id: 'gy-10', kategori: 'Makkah', caption: 'Foto Bersama Rombongan Besar Yalla Tour di Depan Ka’bah Malam Hari', img: 'assets/galeri/yalla-rombongan-kabah-malam.jpg' },
+      { id: 'gy-11', kategori: 'Jemaah', caption: 'Grup Umroh Yalla Tour & Travel Ziarah di Tanah Suci', img: 'assets/galeri/yalla-grup-umroh-spanduk.jpg' },
+      { id: 'gy-12', kategori: 'Jemaah', caption: 'Kedatangan Rombongan Jemaah Yalla Tour di Bandara King Abdulaziz, Jeddah', img: 'assets/galeri/yalla-bandara-jeddah-aquarium.jpg' },
+      { id: 'gy-13', kategori: 'Madinah', caption: 'Ibu-ibu Jemaah Yalla Tour Menuju Pelataran Masjid Nabawi, Madinah', img: 'assets/galeri/yalla-ibu-jemaah-madinah.jpg' },
+      { id: 'gy-14', kategori: 'Makkah', caption: 'Miqat & Pengambilan Niat Umroh di Masjid Aisyah (Tan’im), Makkah', img: 'assets/galeri/yalla-miqat-masjid-aisyah.jpg' },
+      { id: 'gy-15', kategori: 'Makkah', caption: 'Jemaah Pria Yalla Tour Berihram di Pelataran Ka’bah, Masjidil Haram', img: 'assets/galeri/yalla-ihram-kabah-siang.jpg' },
+      { id: 'gy-16', kategori: 'Jemaah', caption: 'Pendampingan Khusus Jemaah Lansia dengan Kursi Roda di Masjidil Haram', img: 'assets/galeri/yalla-pendampingan-lansia.jpg' },
       { id: 'g-1', kategori: 'Makkah', caption: 'Masjidil Haram & Menara Zamzam, Makkah', img: 'assets/galeri/makkah-masjidil-haram.jpg' },
       { id: 'g-2', kategori: 'Madinah', caption: 'Kubah Hijau Masjid Nabawi, Madinah', img: 'assets/galeri/madinah-masjid-nabawi.jpg' },
       { id: 'g-3', kategori: 'Makkah', caption: 'Kiswah Ka’bah di tengah lautan jemaah', img: 'assets/galeri/makkah-kiswah-kabah.jpg' },

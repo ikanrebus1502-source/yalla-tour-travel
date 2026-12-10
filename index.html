@@ -170,7 +170,7 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@400;500;600&family=Philosopher:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,300,0,0" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -179,10 +179,10 @@
         extend: {
           colors: {
             paper: {
-              bg: '#F7F5EE',
-              card: '#FDFBF7',
-              raised: '#ECE7DC',
-              ink: '#13241B',
+              bg: '#F5F7F4',
+              card: '#FFFFFF',
+              raised: '#EBF1ED',
+              ink: '#0D241C',
               sec: '#46584E',
               muted: '#6C7C72'
             },
@@ -196,15 +196,15 @@
             },
             brand: {
               DEFAULT: '#094A34',
-              hover: '#146146',
-              deep: '#072E20',
+              hover: '#0D6144',
+              deep: '#052017',
               tint: '#E7F2EC',
-              gold: '#D9AA34'
+              gold: '#E5B03B'
             }
           },
           fontFamily: {
-            display: ['"Philosopher"', 'Georgia', 'serif'],
-            sans: ['"Outfit"', 'system-ui', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
             mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace']
           },
           boxShadow: {
@@ -230,9 +230,9 @@
       max-width: 100%;
     }
     body {
-      background-color: #F7F5EE;
-      color: #13241B;
-      font-family: 'Outfit', system-ui, sans-serif;
+      background-color: #F5F7F4;
+      color: #0D241C;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
       font-size: var(--fs-body);
       padding-bottom: env(safe-area-inset-bottom, 0px);
     }
@@ -372,7 +372,7 @@
       left: 0;
       height: 3px;
       width: 0%;
-      background: linear-gradient(90deg, #094A34 0%, #16A34A 65%, #D9AA34 100%);
+      background: linear-gradient(90deg, #094A34 0%, #14805B 55%, #E5B03B 100%);
       z-index: 100;
       opacity: 0;
       transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
@@ -397,8 +397,8 @@
       top: 0;
       left: 0;
       height: 36px;
-      border-radius: 8px;
-      background-color: #E7F2EC;
+      border-radius: 9999px;
+      background-color: rgba(229, 176, 59, 0.22);
       pointer-events: none;
       transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), width 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
       opacity: 0;
@@ -407,6 +407,9 @@
     .nb-links > button {
       position: relative;
       z-index: 1;
+    }
+    #desktop-nav button:focus {
+      outline: none;
     }
     /* Smooth Scroll-Reveal (IntersectionObserver) */
     .sr-item {
@@ -578,7 +581,7 @@
       transform: scale(1.1);
     }
     .rt__pick input:focus-visible + label {
-      outline: 2px solid #094A34;
+      outline: 2px solid #E5B03B;
       outline-offset: 2px;
     }
     /* Santriverse Column-Toggle Showcase Grid (.sv.ms) */
@@ -653,7 +656,7 @@
       box-shadow: 0 2px 6px rgba(9, 74, 52, 0.22);
     }
     .ms__cols input:focus-visible + label {
-      outline: 2px solid #094A34;
+      outline: 2px solid #E5B03B;
       outline-offset: 2px;
     }
     .ms__grid {
@@ -835,12 +838,12 @@
       transform: translateX(-50%);
       border-radius: 9999px;
       background: #FFFFFF;
-      border: 4px solid #094A34;
-      box-shadow: 0 8px 20px rgba(9, 74, 52, 0.28);
+      border: 4px solid #052017;
+      box-shadow: 0 8px 20px rgba(18, 14, 10, 0.3);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #094A34;
+      color: #052017;
       transition: left 380ms cubic-bezier(0.22, 1, 0.36, 1);
       pointer-events: none;
       z-index: 3;
@@ -911,7 +914,7 @@
       pointer-events: none;
     }
     .mnav__btn.is-active .mnav__lbl {
-      color: #094A34;
+      color: #052017;
       font-weight: 700;
     }
     .mnav__bar-indicator {
@@ -932,6 +935,168 @@
         animation: none !important;
       }
     }
+    /* Cinematic Ken Burns Hero Slideshow (Rahmah-style live video feel) */
+    @keyframes ken-burns {
+      0% { transform: scale(1.0); }
+      100% { transform: scale(1.1); }
+    }
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1200ms ease-in-out;
+      animation: ken-burns 14s ease-in-out infinite alternate;
+    }
+    .hero-slide.is-active {
+      opacity: 1;
+    }
+    /* === RAHMAH-INSPIRED LUXURY EDITORIAL SYSTEM (OBSIDIAN × GOLD × CREAM) === */
+    @keyframes ticker-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .promo-ticker-track {
+      display: flex;
+      width: max-content;
+      animation: ticker-scroll 28s linear infinite;
+    }
+    .promo-ticker-track:hover {
+      animation-play-state: paused;
+    }
+    /* Expanding Horizontal Strip Accordion Gallery */
+    .acc-gallery {
+      display: flex;
+      gap: 10px;
+      height: 380px;
+      width: 100%;
+    }
+    @media (max-width: 767px) {
+      .acc-gallery {
+        height: 290px;
+        gap: 6px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 6px;
+      }
+    }
+    .acc-strip {
+      position: relative;
+      flex: 0.55;
+      min-width: 44px;
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: flex 520ms cubic-bezier(0.22, 1, 0.36, 1), border-color 240ms ease;
+      background: #0B2A1F;
+    }
+    .acc-strip.is-open {
+      flex: 5.5;
+      min-width: 240px;
+      border-color: rgba(217, 170, 52, 0.55);
+    }
+    .acc-strip img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1), filter 350ms ease;
+      filter: brightness(0.42) saturate(0.75);
+    }
+    .acc-strip.is-open img {
+      filter: brightness(0.95) saturate(1.05);
+      transform: scale(1.02);
+    }
+    .acc-strip__vert {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.88);
+      padding: 14px 4px;
+      text-align: center;
+      transition: opacity 220ms ease;
+      pointer-events: none;
+    }
+    .acc-strip.is-open .acc-strip__vert {
+      opacity: 0;
+    }
+    .acc-strip__cap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 20px;
+      background: linear-gradient(to top, rgba(4, 24, 17, 0.92), rgba(4, 24, 17, 0.35) 65%, transparent);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 320ms ease 120ms, transform 320ms ease 120ms;
+      pointer-events: none;
+    }
+    .acc-strip.is-open .acc-strip__cap {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* Slide-in Dark Drawer */
+    .dark-drawer-backdrop {
+      transition: opacity 260ms ease;
+    }
+    .dark-drawer-panel {
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    /* Live Booking Social Proof Popup (Positioned cleanly ABOVE Floating Music Button) */
+    .fomo-toast {
+      position: fixed;
+      left: 24px;
+      bottom: 76px;
+      z-index: 42;
+      max-width: 310px;
+      transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease;
+    }
+    @media (max-width: 1023px) {
+      .fomo-toast {
+        left: 12px;
+        right: 68px;
+        bottom: calc(9.1rem + env(safe-area-inset-bottom, 0px));
+        max-width: 290px;
+      }
+    }
+    .fomo-toast.is-hidden {
+      opacity: 0;
+      transform: translateY(18px);
+      pointer-events: none;
+    }
+    .mode-workspace .fomo-toast,
+    .mode-workspace #promo-top-bar {
+      display: none !important;
+    }
+    /* Soundwave bars for Nasheed button */
+    @keyframes eq-bar {
+      0%, 100% { height: 4px; }
+      50% { height: 13px; }
+    }
+    .eq-bars span {
+      display: inline-block;
+      width: 2.5px;
+      height: 5px;
+      border-radius: 2px;
+      background: #D9AA34;
+    }
+    .eq-bars.is-playing span:nth-child(1) { animation: eq-bar 0.7s ease-in-out infinite; }
+    .eq-bars.is-playing span:nth-child(2) { animation: eq-bar 0.55s ease-in-out 0.15s infinite; }
+    .eq-bars.is-playing span:nth-child(3) { animation: eq-bar 0.8s ease-in-out 0.28s infinite; }
     @media print {
       body * { visibility: hidden; }
       #receipt-printable, #receipt-printable * { visibility: visible; }
@@ -949,62 +1114,230 @@
     <div id="auth-loader-text" class="text-sm font-medium text-paper-ink">Memproses autentikasi...</div>
   </div>
 
-  <!-- TOP NAVIGATION BAR (White, Clean Multi-Page Structure matching reference video) -->
-  <header id="main-navbar" class="fixed top-0 inset-x-0 z-40 bg-white/95 backdrop-blur-sm border-b hairline">
-    <div class="max-w-[1440px] mx-auto px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+  <!-- 1. TOP PROMO RUNNING TICKER BAR (Exact Rahmah Orange-Amber Gradient) -->
+  <div id="promo-top-bar" class="fixed top-0 inset-x-0 z-50 h-8 bg-gradient-to-r from-[#094A34] via-[#0F6346] to-[#094A34] text-white border-b border-black/10 flex items-center overflow-hidden print:hidden">
+    <div class="flex-1 overflow-hidden">
+      <div class="promo-ticker-track text-[11px] font-semibold tracking-wide">
+        <span class="px-6 inline-flex items-center gap-2"><span class="px-2 py-0.5 rounded-full bg-white/20 text-white font-bold text-[10px]">PROMO DP Rp 5 JUTA/PAX</span> Free Zamzam 5L · Cicilan Syariah · Resmi Kemenag PPIU SK 912015012055</span>
+        <span class="px-6 inline-flex items-center gap-2"><span class="px-2 py-0.5 rounded-full bg-white/20 text-white font-bold text-[10px]">JADWAL 2026–2027</span> Mulai Rp 32,5 Juta · Saudia &amp; Oman Air · Umrohnya Orang Banten</span>
+        <span class="px-6 inline-flex items-center gap-2"><span class="px-2 py-0.5 rounded-full bg-white/20 text-white font-bold text-[10px]">PROMO DP Rp 5 JUTA/PAX</span> Free Zamzam 5L · Cicilan Syariah · Resmi Kemenag PPIU SK 912015012055</span>
+        <span class="px-6 inline-flex items-center gap-2"><span class="px-2 py-0.5 rounded-full bg-white/20 text-white font-bold text-[10px]">JADWAL 2026–2027</span> Mulai Rp 32,5 Juta · Saudia &amp; Oman Air · Umrohnya Orang Banten</span>
+      </div>
+    </div>
+    <a href="https://wa.me/6285716201997?text=Assalamualaikum%20Admin%20Yalla%20Tour%20%26%20Travel%2C%20saya%20ingin%20klaim%20promo%20DP%205%20juta%20umroh%202026-2027" target="_blank" rel="noopener" class="shrink-0 h-6 mr-2 px-3 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white text-[10px] font-bold inline-flex items-center gap-1 shadow-xs ui-transition">
+      <span class="material-symbols-outlined text-[12px]">chat</span>
+      <span>WhatsApp</span>
+    </a>
+  </div>
+
+  <!-- 2. FLOATING DARK-EMERALD PILL NAVBAR (Rahmah-inspired Glass Pill) -->
+  <header id="main-navbar" class="fixed top-9 inset-x-0 z-40 px-3 sm:px-6 pointer-events-none">
+    <div class="pointer-events-auto max-w-[1380px] mx-auto h-14 px-3.5 sm:px-5 rounded-full bg-[#07291E] backdrop-blur-md border border-[#E5B03B]/35 shadow-[0_10px_32px_rgba(0,0,0,0.42)] flex items-center justify-between gap-3">
       <!-- Brand Wordmark + Official Yalla Logo -->
       <button onclick="App.navigate('home')" class="flex items-center gap-2.5 text-left ui-transition shrink-0">
-        <img src="assets/logo-yalla-transparent.png" alt="Yalla Tour & Travel" class="w-9 h-9 object-contain shrink-0" />
+        <div class="w-9 h-9 rounded-full bg-white p-1 flex items-center justify-center shrink-0 shadow-xs">
+          <img src="assets/logo-yalla-transparent.png" alt="Yalla Tour & Travel" class="w-full h-full object-contain" />
+        </div>
         <div class="leading-tight">
-          <div class="font-display font-bold text-base text-brand">Yalla Tour &amp; Travel</div>
-          <div class="text-xs text-paper-muted">Umrohnya Orang Banten</div>
+          <div class="font-display font-bold text-sm sm:text-base text-white">Yalla Tour &amp; Travel</div>
+          <div class="text-[10px] sm:text-[11px] text-[#F5D378]">Umrohnya Orang Banten</div>
         </div>
       </button>
 
-      <!-- Multi-Page Navigation Links with Sliding Active Pill -->
-      <nav id="desktop-nav" class="nb-links hidden lg:flex items-center gap-1 text-sm text-paper-sec">
-        <span id="nav-pill" class="nb-pill" aria-hidden="true"></span>
-        <button data-nav="home" onclick="App.navigate('home')" class="h-9 px-3 rounded-lg hover:text-brand ui-transition">Beranda</button>
-        <button data-nav="catalog" onclick="App.openCatalog('Semua')" class="h-9 px-3 rounded-lg hover:text-brand ui-transition">Paket Umroh</button>
-        <button data-nav="sosial" onclick="App.navigate('sosial')" class="h-9 px-3 rounded-lg hover:text-brand ui-transition">Sosial Media</button>
-        <button data-nav="artikel" onclick="App.navigate('artikel')" class="h-9 px-3 rounded-lg hover:text-brand ui-transition">Artikel</button>
-        <button data-nav="tentang" onclick="App.navigate('tentang')" class="h-9 px-3 rounded-lg hover:text-brand ui-transition">Tentang Kami</button>
-        <button data-nav="faq" onclick="App.navigate('faq')" class="h-9 px-3 rounded-lg hover:text-brand ui-transition">FAQ</button>
+      <!-- Desktop Navigation Links + Mega-Menu Dropdown on Paket Umroh -->
+      <nav id="desktop-nav" class="nb-links hidden lg:flex items-center gap-1 text-xs font-medium text-white/85">
+        <span id="nav-pill" class="nb-pill" style="background-color: rgba(229, 176, 59, 0.2);" aria-hidden="true"></span>
+        <button data-nav="home" onclick="App.navigate('home')" class="h-9 px-3 rounded-full hover:text-[#F5D378] ui-transition">Beranda</button>
+        <div class="relative group">
+          <button data-nav="catalog" onclick="App.openCatalog('Semua')" class="h-9 px-3 rounded-full hover:text-[#F5D378] ui-transition inline-flex items-center gap-1">
+            <span>Paket Umroh</span>
+            <span class="material-symbols-outlined text-[15px] opacity-75">expand_more</span>
+          </button>
+          <!-- Exact Rahmah-Style Dark Obsidian Mega-Menu Dropdown -->
+          <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-200 absolute left-1/2 -translate-x-1/2 top-full pt-3 z-50 w-[640px]">
+            <div class="rounded-2xl bg-[#083023] backdrop-blur-xl border border-[#E5B03B]/30 shadow-[0_24px_60px_rgba(0,0,0,0.55)] p-5 grid grid-cols-12 gap-4 text-left">
+              <div class="col-span-7 grid grid-cols-2 gap-2">
+                <button type="button" onclick="App.openCatalog('Semua')" class="p-2.5 rounded-xl hover:bg-white/[0.06] flex items-start gap-2.5 text-left ui-transition">
+                  <span class="w-8 h-8 rounded-lg bg-[#E5B03B]/15 text-[#F5D378] flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[17px]">grid_view</span></span>
+                  <span><strong class="block text-xs text-white">Paket Umroh</strong><span class="block text-[10px] text-white/55 mt-0.5">Semua paket, foto &amp; filter</span></span>
+                </button>
+                <button type="button" onclick="App.goSection('jadwal')" class="p-2.5 rounded-xl hover:bg-white/[0.06] flex items-start gap-2.5 text-left ui-transition">
+                  <span class="w-8 h-8 rounded-lg bg-[#E5B03B]/15 text-[#F5D378] flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[17px]">calendar_month</span></span>
+                  <span><strong class="block text-xs text-white">Harga &amp; Jadwal</strong><span class="block text-[10px] text-white/55 mt-0.5">9 kloter resmi 2026–2027</span></span>
+                </button>
+                <button type="button" onclick="App.openDetailModal('pkg-2703-keluarga')" class="p-2.5 rounded-xl hover:bg-white/[0.06] flex items-start gap-2.5 text-left ui-transition">
+                  <span class="w-8 h-8 rounded-lg bg-[#E5B03B]/15 text-[#F5D378] flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[17px]">flight_takeoff</span></span>
+                  <span><strong class="block text-xs text-white">Umroh Keluarga 9H</strong><span class="block text-[10px] text-white/55 mt-0.5">Saudia &amp; Oman Air</span></span>
+                </button>
+                <button type="button" onclick="App.openDetailModal('pkg-2702-ramadhan')" class="p-2.5 rounded-xl hover:bg-white/[0.06] flex items-start gap-2.5 text-left ui-transition">
+                  <span class="w-8 h-8 rounded-lg bg-[#E5B03B]/15 text-[#F5D378] flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[17px]">nights_stay</span></span>
+                  <span><strong class="block text-xs text-white">Umroh Ramadhan <span class="ml-1 px-1.5 py-0.2 rounded bg-[#E5B03B] text-[#052017] text-[9px] font-bold">BARU</span></strong><span class="block text-[10px] text-white/55 mt-0.5">Program 12H &amp; 17H</span></span>
+                </button>
+                <a href="https://wa.me/6285716201997?text=Assalamualaikum%20Admin%20Yalla%2C%20saya%20ingin%20konsultasi%20Paket%20Umroh%20Private" target="_blank" rel="noopener" class="p-2.5 rounded-xl hover:bg-white/[0.06] flex items-start gap-2.5 text-left ui-transition">
+                  <span class="w-8 h-8 rounded-lg bg-[#E5B03B]/15 text-[#F5D378] flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[17px]">groups</span></span>
+                  <span><strong class="block text-xs text-white">Umroh Private</strong><span class="block text-[10px] text-white/55 mt-0.5">Keluarga &amp; jadwal fleksibel</span></span>
+                </a>
+                <a href="https://wa.me/6285716201997?text=Assalamualaikum%20Admin%20Yalla%2C%20saya%20ingin%20info%20kemitraan%20agen" target="_blank" rel="noopener" class="p-2.5 rounded-xl hover:bg-white/[0.06] flex items-start gap-2.5 text-left ui-transition">
+                  <span class="w-8 h-8 rounded-lg bg-[#E5B03B]/15 text-[#F5D378] flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[17px]">handshake</span></span>
+                  <span><strong class="block text-xs text-white">B2B &amp; Agen</strong><span class="block text-[10px] text-white/55 mt-0.5">Kemitraan syiar Banten</span></span>
+                </a>
+              </div>
+              <div class="col-span-5 rounded-xl bg-gradient-to-br from-[#0B422F] to-[#06261B] border border-[#E5B03B]/35 p-4 flex flex-col justify-between gap-3">
+                <div class="space-y-1.5">
+                  <div class="text-[10px] font-mono text-[#F5D378]">● PROMO 2026–2027</div>
+                  <div class="font-display font-extrabold text-xl text-white leading-tight">DP Rp 5 Jt/pax</div>
+                  <p class="text-[11px] text-white/70 leading-relaxed">Mulai Rp 32,5 Juta All-In, Saudia &amp; Oman Air, resmi Kemenag SK 912015012055.</p>
+                </div>
+                <button type="button" onclick="App.goSection('jadwal')" class="text-xs font-bold text-[#F5D378] hover:text-white inline-flex items-center gap-1 ui-transition">
+                  <span>Lihat paket promo →</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button data-nav="sosial" onclick="App.navigate('sosial')" class="h-9 px-3 rounded-full hover:text-[#F5D378] ui-transition">Galeri</button>
+
+        <!-- Pilar Program Dropdown (Exact Screenshot 2) -->
+        <div class="relative group">
+          <button data-nav="miles" onclick="App.navigate('miles')" class="h-9 px-3 rounded-full hover:text-[#F5D378] ui-transition inline-flex items-center gap-1">
+            <span>Pilar Program</span>
+            <span class="material-symbols-outlined text-[15px] opacity-75">expand_more</span>
+          </button>
+          <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-200 absolute left-1/2 -translate-x-1/2 top-full pt-3 z-50 w-[300px]">
+            <div class="rounded-2xl bg-[#083023] border border-[#E5B03B]/30 shadow-[0_24px_60px_rgba(0,0,0,0.55)] p-3 space-y-1 text-left">
+              <a href="https://wa.me/6285716201997?text=Assalamualaikum%20Admin%20Yalla%2C%20saya%20ingin%20konsultasi%20layanan%20Visa%20%26%20Paspor%20Umroh" target="_blank" rel="noopener" class="p-2.5 rounded-xl hover:bg-white/[0.06] flex items-start gap-3 ui-transition">
+                <span class="w-8 h-8 rounded-lg bg-[#E5B03B]/15 text-[#F5D378] flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[17px]">badge</span></span>
+                <span><strong class="block text-xs text-white">Visa &amp; Paspor Umroh</strong><span class="block text-[10px] text-white/55 mt-0.5">Layanan pengurusan visa &amp; paspor, proses jelas dan terpercaya.</span></span>
+              </a>
+              <button type="button" onclick="App.navigate('miles')" class="w-full p-2.5 rounded-xl hover:bg-white/[0.06] flex items-start gap-3 text-left ui-transition">
+                <span class="w-8 h-8 rounded-lg bg-[#E5B03B]/15 text-[#F5D378] flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[17px]">star</span></span>
+                <span><strong class="block text-xs text-white">Yalla Miles &amp; Alumni</strong><span class="block text-[10px] text-white/55 mt-0.5">Benefit komisi &amp; loyalty khusus alumni Yalla Tour &amp; Travel.</span></span>
+              </button>
+              <button type="button" onclick="App.goSection('jadwal')" class="w-full p-2.5 rounded-xl hover:bg-white/[0.06] flex items-start gap-3 text-left ui-transition">
+                <span class="w-8 h-8 rounded-lg bg-[#E5B03B]/15 text-[#F5D378] flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[17px]">calendar_month</span></span>
+                <span><strong class="block text-xs text-white">Jadwal &amp; Seat 2026–2027</strong><span class="block text-[10px] text-white/55 mt-0.5">Pantau ketersediaan kloter &amp; rincian biaya resmi brosur.</span></span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button data-nav="artikel" onclick="App.navigate('artikel')" class="h-9 px-3 rounded-full hover:text-[#F5D378] ui-transition">Artikel</button>
+        <button data-nav="tentang" onclick="App.navigate('tentang')" class="h-9 px-3 rounded-full hover:text-[#F5D378] ui-transition">Tentang Kami</button>
+        <button data-nav="faq" onclick="App.navigate('faq')" class="h-9 px-3 rounded-full hover:text-[#F5D378] ui-transition">FAQ</button>
+
+        <!-- Kerjasama Dropdown (Exact Screenshot 1) -->
+        <div class="relative group">
+          <button data-nav="kerjasama" onclick="App.navigate('kerjasama')" class="h-9 px-3 rounded-full hover:text-[#F5D378] ui-transition inline-flex items-center gap-1">
+            <span>Kerjasama</span>
+            <span class="material-symbols-outlined text-[15px] opacity-75">expand_more</span>
+          </button>
+          <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-200 absolute right-0 top-full pt-3 z-50 w-[300px]">
+            <div class="rounded-2xl bg-[#083023] border border-[#E5B03B]/30 shadow-[0_24px_60px_rgba(0,0,0,0.55)] p-3 space-y-1 text-left">
+              <button type="button" onclick="App.navigate('kerjasama')" class="w-full p-2.5 rounded-xl hover:bg-white/[0.06] flex items-start gap-3 text-left ui-transition">
+                <span class="w-8 h-8 rounded-lg bg-[#E5B03B]/15 text-[#F5D378] flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[17px]">inventory_2</span></span>
+                <span><strong class="block text-xs text-white">Procurement Perlengkapan</strong><span class="block text-[10px] text-white/55 mt-0.5">Ajukan penawaran sebagai vendor perlengkapan jamaah.</span></span>
+              </button>
+              <button type="button" onclick="App.navigate('kerjasama')" class="w-full p-2.5 rounded-xl hover:bg-white/[0.06] flex items-start gap-3 text-left ui-transition">
+                <span class="w-8 h-8 rounded-lg bg-[#E5B03B]/15 text-[#F5D378] flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[17px]">local_shipping</span></span>
+                <span><strong class="block text-xs text-white">Vendor Operasional</strong><span class="block text-[10px] text-white/55 mt-0.5">Tiket, handling bandara, hotel, transportasi &amp; layanan Saudi.</span></span>
+              </button>
+            </div>
+          </div>
+        </div>
       </nav>
 
-      <!-- Right Controls: Public CTA (Admin hidden via #admin URL) -->
+      <!-- Right Controls: WA Gold/Green Button + Slide-in Dark Drawer Button -->
       <div class="flex items-center gap-2 shrink-0">
-        <a href="https://wa.me/6285716201997?text=Assalamualaikum%20Admin%20Yalla%20Tour%20%26%20Travel%2C%20saya%20ingin%20konsultasi%20jadwal%20umroh%202026-2027" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg bg-brand hover:bg-brand-hover text-white text-xs font-medium ui-transition">
+        <a href="https://wa.me/6285716201997?text=Assalamualaikum%20Admin%20Yalla%20Tour%20%26%20Travel%2C%20saya%20ingin%20konsultasi%20jadwal%20umroh%202026-2027" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full bg-[#D9AA34] hover:bg-[#E5BA4A] text-[#052319] text-xs font-bold ui-transition shadow-xs">
           <span class="material-symbols-outlined text-[16px]">chat</span>
-          <span>Konsultasi WA</span>
+          <span class="hidden sm:inline">Konsultasi WA</span>
         </a>
 
-        <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="lg:hidden w-9 h-9 rounded-lg border hairline text-paper-sec hover:bg-paper-raised flex items-center justify-center ui-transition" aria-label="Buka menu">
-          <span class="material-symbols-outlined">menu</span>
+        <button onclick="App.toggleDarkDrawer(true)" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white flex items-center justify-center ui-transition" aria-label="Buka menu navigasi">
+          <span class="material-symbols-outlined text-[20px]">menu</span>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Menu -->
-    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t hairline px-6 py-4 space-y-1 text-sm text-paper-sec">
-      <button onclick="App.navigate('home'); document.getElementById('mobile-menu').classList.add('hidden')" class="block w-full text-left h-9 px-3 rounded-lg hover:bg-brand-tint hover:text-brand">Beranda</button>
-      <button onclick="App.openCatalog('Semua'); document.getElementById('mobile-menu').classList.add('hidden')" class="block w-full text-left h-9 px-3 rounded-lg hover:bg-brand-tint hover:text-brand">Paket Umroh</button>
-      <button onclick="App.navigate('sosial'); document.getElementById('mobile-menu').classList.add('hidden')" class="block w-full text-left h-9 px-3 rounded-lg hover:bg-brand-tint hover:text-brand">Sosial Media</button>
-      <button onclick="App.navigate('artikel'); document.getElementById('mobile-menu').classList.add('hidden')" class="block w-full text-left h-9 px-3 rounded-lg hover:bg-brand-tint hover:text-brand">Artikel</button>
-      <button onclick="App.navigate('tentang'); document.getElementById('mobile-menu').classList.add('hidden')" class="block w-full text-left h-9 px-3 rounded-lg hover:bg-brand-tint hover:text-brand">Tentang Kami</button>
-      <button onclick="App.navigate('faq'); document.getElementById('mobile-menu').classList.add('hidden')" class="block w-full text-left h-9 px-3 rounded-lg hover:bg-brand-tint hover:text-brand">FAQ</button>
-      <div class="pt-3 mt-2 border-t hairline">
-        <a href="https://wa.me/6285716201997?text=Assalamualaikum%20Admin%20Yalla%20Tour%20%26%20Travel%2C%20saya%20ingin%20konsultasi%20jadwal%20umroh%202026-2027" target="_blank" rel="noopener" onclick="document.getElementById('mobile-menu').classList.add('hidden')" class="w-full h-10 rounded-lg bg-brand text-white text-xs font-medium flex items-center justify-center gap-1.5">Konsultasi WA</a>
-      </div>
-    </div>
-
     <!-- Referral Notice Bar -->
-    <div id="referral-banner" class="hidden bg-brand-tint border-t hairline text-brand text-xs font-medium text-center py-2 px-6"></div>
+    <div id="referral-banner" class="hidden pointer-events-auto max-w-xl mx-auto mt-2 rounded-full bg-[#094A34] text-[#F5D378] border border-[#D9AA34]/30 text-xs font-medium text-center py-1.5 px-5 shadow-md"></div>
   </header>
 
-  <!-- MAIN VIEW CONTAINER (Dilengkapi Pre-rendered Semantic HTML untuk Crawler SEO Google) -->
-  <main id="app-root" class="pt-16">
-    <article class="max-w-5xl mx-auto px-6 py-12 text-paper-ink">
+  <!-- SLIDE-IN DARK NAVIGATION DRAWER (Rahmah-inspired Right Drawer) -->
+  <div id="dark-drawer" class="hidden fixed inset-0 z-[70] print:hidden">
+    <div onclick="App.toggleDarkDrawer(false)" class="dark-drawer-backdrop absolute inset-0 bg-black/65 backdrop-blur-xs"></div>
+    <aside class="dark-drawer-panel absolute top-0 right-0 bottom-0 w-80 max-w-[86vw] bg-[#052017] text-white border-l border-[#E5B03B]/20 shadow-2xl flex flex-col justify-between p-6 overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between pb-5 border-b border-white/10">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-full bg-white p-1 flex items-center justify-center">
+              <img src="assets/logo-yalla-transparent.png" alt="Logo Yalla" class="w-full h-full object-contain" />
+            </div>
+            <div>
+              <div class="font-display font-bold text-sm text-white">Yalla Tour &amp; Travel</div>
+              <div class="text-[10px] text-[#F5D378]">PPIU SK 912015012055</div>
+            </div>
+          </div>
+          <button onclick="App.toggleDarkDrawer(false)" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white" aria-label="Tutup menu">
+            <span class="material-symbols-outlined text-[18px]">close</span>
+          </button>
+        </div>
+
+        <nav class="mt-5 space-y-1 text-sm">
+          <button onclick="App.drawerGo('home')" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-[#F5D378] font-medium flex items-center justify-between"><span>Beranda</span><span class="material-symbols-outlined text-[16px]">chevron_right</span></button>
+          <button onclick="App.drawerGo('catalog')" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-white/90 flex items-center justify-between"><span>Semua Paket Umroh</span><span class="material-symbols-outlined text-[16px] text-white/40">chevron_right</span></button>
+          <button onclick="App.drawerSection('jadwal')" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-white/90 flex items-center justify-between"><span>Harga &amp; Jadwal 2026–2027</span><span class="px-2 py-0.5 rounded-full bg-[#D9AA34] text-[#052319] text-[10px] font-bold">BARU</span></button>
+          <button onclick="App.drawerGo('sosial')" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-white/90 flex items-center justify-between"><span>Dokumentasi &amp; Galeri</span><span class="material-symbols-outlined text-[16px] text-white/40">chevron_right</span></button>
+          <button onclick="App.drawerGo('artikel')" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-white/90 flex items-center justify-between"><span>Artikel Panduan Umroh</span><span class="material-symbols-outlined text-[16px] text-white/40">chevron_right</span></button>
+          <button onclick="App.drawerGo('tentang')" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-white/90 flex items-center justify-between"><span>Tentang Kami &amp; Legalitas</span><span class="material-symbols-outlined text-[16px] text-white/40">chevron_right</span></button>
+          <button onclick="App.drawerGo('faq')" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-white/90 flex items-center justify-between"><span>FAQ Pertanyaan Umum</span><span class="material-symbols-outlined text-[16px] text-white/40">chevron_right</span></button>
+          <button onclick="App.drawerGo('miles')" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-white/90 flex items-center justify-between"><span>Yalla Miles &amp; Alumni</span><span class="material-symbols-outlined text-[16px] text-white/40">chevron_right</span></button>
+          <button onclick="App.drawerGo('kerjasama')" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-white/90 flex items-center justify-between"><span>Kerjasama &amp; Procurement</span><span class="material-symbols-outlined text-[16px] text-white/40">chevron_right</span></button>
+        </nav>
+      </div>
+
+      <div class="pt-5 border-t border-white/10 space-y-2.5">
+        <a href="https://wa.me/6285716201997?text=Assalamualaikum%20Admin%20Yalla%20Tour%20%26%20Travel%2C%20saya%20ingin%20konsultasi%20jadwal%20umroh%202026-2027" target="_blank" rel="noopener" class="w-full h-11 rounded-xl bg-[#D9AA34] hover:bg-[#E5BA4A] text-[#052319] text-xs font-bold flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined text-[17px]">chat</span>
+          <span>Konsultasi Gratis via WA</span>
+        </a>
+        <div class="text-[11px] text-white/55 text-center font-mono">Hotline: 0857-1620-1997 · Cilegon, Banten</div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- LIVE SOCIAL PROOF FOMO NOTIFICATION (Rahmah-inspired) -->
+  <div id="fomo-popup" class="fomo-toast is-hidden print:hidden">
+    <div class="bg-white rounded-2xl border border-[#D9AA34]/35 shadow-[0_14px_38px_rgba(4,24,17,0.22)] p-3.5 space-y-2.5">
+      <div class="flex items-start justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-[#FDF6E3] border border-[#D9AA34]/30 text-[#094A34] flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]">verified</span>
+          </div>
+          <div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-[#094A34]">Pesanan Baru · Baru saja</div>
+            <div id="fomo-name" class="text-xs font-bold text-paper-ink">Keluarga H. Rahmat (Cilegon)</div>
+            <div id="fomo-pkg" class="text-[11px] text-paper-muted">Umroh Keluarga 9H · Saudia</div>
+          </div>
+        </div>
+        <button onclick="App.dismissFomo()" class="w-6 h-6 rounded-full hover:bg-paper-raised text-paper-muted flex items-center justify-center" aria-label="Tutup notifikasi">
+          <span class="material-symbols-outlined text-[14px]">close</span>
+        </button>
+      </div>
+      <div class="flex items-center justify-between pt-2 border-t hairline text-xs">
+        <span class="text-paper-muted text-[11px]">Biaya Quad</span>
+        <span id="fomo-price" class="font-mono font-bold text-brand">Rp 32.500.000</span>
+      </div>
+      <button onclick="App.goSection('jadwal')" class="w-full h-8 rounded-lg bg-[#D9AA34] hover:bg-[#E5BA4A] text-[#052319] text-[11px] font-bold flex items-center justify-center gap-1 ui-transition">
+        <span>Lihat Paket Yalla Tour</span>
+        <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN VIEW CONTAINER (Dilengkapi Pre-rendered Semantic HTML untuk Crawler SEO Google tanpa white flash saat reload) -->
+  <main id="app-root" class="pt-8 min-h-[90vh] bg-[#052017]">
+    <article class="sr-only">
       <h1>Umroh Keluarga dari Banten ke Baitullah — Nyaman &amp; Amanah bersama Yalla Tour &amp; Travel</h1>
       <p>Yalla Tour &amp; Travel (Umrohnya Orang Banten) adalah penyelenggara perjalanan ibadah umroh resmi berizin Kemenag RI (PPIU PT.DPW : SK 912015012055) dan terintegrasi SISKOPATUH di Kota Cilegon, melayani jemaah Cilegon, Serang, Pandeglang, Lebak, dan Tangerang.</p>
       <h2>Pilihan Paket Umroh 2026–2027 dari Banten</h2>
@@ -1020,6 +1353,19 @@
       <p>Alamat: Link. Curug Sekolah, RT.02/RW.01, Bagendung, Kec. Cilegon, Kota Cilegon, Banten 42419. Konsultasi WhatsApp: 0857-1620-1997.</p>
     </article>
   </main>
+
+  <!-- PERSISTENT PRELOADED AUDIO (Muted-prewarmed for 0ms instant unmute) + FLOATING MUSIC TOGGLE -->
+  <audio id="bg-music-el" src="assets/bg-music.mp3?v=4" preload="auto" autoplay muted loop playsinline></audio>
+  <button
+    id="floating-music-btn"
+    type="button"
+    onclick="App.toggleNasheed()"
+    class="fixed left-3 sm:left-6 bottom-[5.6rem] lg:bottom-6 z-40 inline-flex items-center gap-2 h-10 px-4 rounded-full bg-[#052017]/95 hover:bg-[#0A3B2B] backdrop-blur-md border border-[#E5B03B]/45 text-xs font-semibold text-white shadow-[0_10px_28px_rgba(0,0,0,0.35)] ui-transition print:hidden"
+    aria-label="Putar atau matikan musik latar"
+  >
+    <span id="nasheed-eq" class="eq-bars flex items-end gap-[2px] h-3.5"><span></span><span></span><span></span></span>
+    <span id="nasheed-lbl">Musik</span>
+  </button>
 
   <!-- RIGHT-EDGE FLOATING STACK (Safe-area & Mobile Bottom-Nav aware) -->
   <div class="floating-cta-stack fixed right-3 sm:right-5 z-40 flex flex-col items-end gap-2 print:hidden">
@@ -1084,9 +1430,10 @@
             <li><button onclick="App.goSection('jadwal')" class="hover:text-white ui-transition">Jadwal keberangkatan 2026–2027</button></li>
             <li><button onclick="App.openCatalog('Semua')" class="hover:text-white ui-transition">Katalog paket umroh</button></li>
             <li><button onclick="App.goSection('galeri')" class="hover:text-white ui-transition">Galeri &amp; dokumentasi</button></li>
-            <li><button onclick="App.switchRole('jemaah')" class="hover:text-white ui-transition">Portal jemaah</button></li>
-            <li><button onclick="App.switchRole('agen')" class="hover:text-white ui-transition">Kemitraan agen</button></li>
-            <li><button onclick="App.switchRole('admin')" class="hover:text-white ui-transition">Panel admin</button></li>
+            <li><button onclick="App.navigate('miles')" class="hover:text-white ui-transition">Yalla Miles &amp; alumni</button></li>
+            <li><button onclick="App.navigate('kerjasama')" class="hover:text-white ui-transition">Kerjasama &amp; procurement</button></li>
+            <li><button onclick="App.navigate('tentang')" class="hover:text-white ui-transition">Tentang kami &amp; legalitas</button></li>
+            <li><button onclick="App.navigate('faq')" class="hover:text-white ui-transition">FAQ pertanyaan umum</button></li>
           </ul>
         </div>
 
@@ -1102,6 +1449,21 @@
               <span class="material-symbols-outlined text-[#8A847A]">call</span>
               <span class="font-mono text-white tabular-nums">0857-1620-1997</span>
               <span class="text-xs text-[#8A847A]">Admin Yalla Tour &amp; Travel</span>
+            </div>
+          </div>
+
+          <!-- Embedded Google Maps Kantor Cilegon (Rahmah-inspired Footer Map) -->
+          <div class="pt-3">
+            <div class="rounded-xl overflow-hidden border border-white/15 h-36 bg-[#041811]">
+              <iframe
+                title="Peta Kantor Resmi Yalla Tour & Travel Cilegon"
+                src="https://maps.google.com/maps?q=Bagendung,+Cilegon,+Banten+42419&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                width="100%"
+                height="100%"
+                style="border:0; filter: grayscale(20%) contrast(1.05);"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
             </div>
           </div>
 
@@ -1130,7 +1492,7 @@
       <div class="border-t border-white/[0.08] mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#8A847A]">
         <div>&copy; 2026–2027 Yalla Tour &amp; Travel, Kota Cilegon, Banten</div>
         <div class="flex items-center gap-6">
-          <button onclick="App.resetDemoData()" class="hover:text-white ui-transition">Reset data demo</button>
+          <span class="font-mono text-[#E5B03B]">PPIU PT.DPW : SK 912015012055</span>
           <span class="font-mono">@yalla.tourtravel</span>
         </div>
       </div>
@@ -1205,7 +1567,7 @@
   <!-- TOAST -->
   <div id="toast-root" class="fixed bottom-28 lg:bottom-20 right-4 sm:right-6 z-50 pointer-events-none space-y-2"></div>
 
-  <script src="store.js"></script>
-  <script src="app.js"></script>
+  <script src="store.js?v=20261210j"></script>
+  <script src="app.js?v=20261210j"></script>
 </body>
 </html>

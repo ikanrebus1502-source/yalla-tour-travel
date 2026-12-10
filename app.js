@@ -13,6 +13,10 @@
   let portalTab = 'progres'; // progres | pembayaran | dokumen | manasik | profil
   let opsTab = 'pembayaran'; // paket | galeri | pengaturan | pembayaran | dokumen | kloter | payout | users
   let galleryFilter = 'Semua';
+  let nasheedPlaying = false;
+  let nasheedCtx = null;
+  let nasheedGain = null;
+  let fomoDismissed = false;
   let lightboxIndex = 0;
   let selectedBookingId = state.bookings[0] ? state.bookings[0].id : null;
 
@@ -130,19 +134,22 @@
     const nav = $('main-navbar');
     if (nav) {
       nav.className = isWorkspace
-        ? 'fixed top-0 inset-x-0 z-40 bg-app-card/95 backdrop-blur-sm border-b hairline'
-        : 'fixed top-0 inset-x-0 z-40 bg-white/95 backdrop-blur-sm border-b hairline';
+        ? 'fixed top-0 inset-x-0 z-40 px-3 sm:px-6 pt-2 pointer-events-none'
+        : 'fixed top-9 inset-x-0 z-40 px-3 sm:px-6 pointer-events-none';
     }
 
     function moveNavPill(targetBtn) {
       const pill = $('nav-pill');
-      if (!pill) return;
+      const navWrap = $('desktop-nav');
+      if (!pill || !navWrap) return;
       if (!targetBtn) {
         pill.style.opacity = '0';
         return;
       }
-      pill.style.width = `${targetBtn.offsetWidth}px`;
-      pill.style.transform = `translateX(${targetBtn.offsetLeft}px)`;
+      const bRect = targetBtn.getBoundingClientRect();
+      const wRect = navWrap.getBoundingClientRect();
+      pill.style.width = `${bRect.width}px`;
+      pill.style.transform = `translateX(${bRect.left - wRect.left}px)`;
       pill.style.opacity = '1';
     }
 
@@ -152,8 +159,8 @@
       if (active) activeBtn = btn;
       btn.setAttribute('aria-current', active ? 'page' : 'false');
       btn.className = active
-        ? 'h-9 px-3 rounded-lg text-brand font-medium ui-transition'
-        : 'h-9 px-3 rounded-lg text-paper-sec hover:text-brand ui-transition';
+        ? 'h-9 px-3 rounded-full text-[#F5D378] font-semibold ui-transition'
+        : 'h-9 px-3 rounded-full text-white/80 hover:text-[#F5D378] ui-transition';
       if (!btn.dataset.pillBound) {
         btn.dataset.pillBound = '1';
         btn.addEventListener('mouseenter', () => moveNavPill(btn));
@@ -376,395 +383,248 @@
     ];
 
     return `
-      <!-- 1. HERO — Luxury Editorial Full-Bleed Atmospheric Hero (UI/UX Pro Max) -->
-      <section id="hero" class="relative overflow-hidden bg-[#052319] border-b hairline">
-        <!-- Background Scenic Masjidil Haram + Cinematic Emerald Gradient -->
-        <div class="relative min-h-[600px] lg:min-h-[640px] flex items-center">
-          <img src="assets/galeri/hero-masjidil-haram.jpg" alt="Masjidil Haram, Makkah" width="1920" height="1080" class="absolute inset-0 w-full h-full object-cover object-center scale-[1.02]" />
-          <div class="absolute inset-0 bg-gradient-to-r from-[#041E15]/95 via-[#073626]/82 to-[#041E15]/68"></div>
-          <div class="absolute inset-0 bg-gradient-to-t from-[#041E15]/90 via-transparent to-[#041E15]/30"></div>
+      <!-- 1. HERO — Full-Screen Real Video Background (Yalla Tour & Travel) -->
+      <section id="hero" class="relative overflow-hidden bg-[#052017]">
+        <div class="relative min-h-[86vh] sm:min-h-[90vh] flex items-center pt-28 pb-20">
+          <!-- Real Autoplay Looping Hero Video -->
+          <div class="absolute inset-0 overflow-hidden bg-[#052017]">
+            <video
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="auto"
+              poster="assets/galeri/hero-masjidil-haram.jpg"
+              class="w-full h-full object-cover object-center"
+            >
+              <source src="assets/hero-video.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <!-- Cinematic Deep Emerald Vignette Overlay -->
+          <div class="absolute inset-0 bg-gradient-to-r from-[#052017]/90 via-[#052017]/55 to-[#052017]/25"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#052017]/90 via-transparent to-[#052017]/40"></div>
 
-          <!-- Decorative Subtle Gold Glow -->
-          <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#D9AA34]/15 blur-3xl"></div>
-
-          <!-- Main 2-Column Editorial Grid -->
-          <div class="relative z-10 max-w-[1440px] mx-auto w-full px-5 sm:px-6 lg:px-8 py-12 lg:py-16 grid lg:grid-cols-12 items-center gap-10 lg:gap-12">
-
-            <!-- Left Column: Authority, Headline, Metrics, CTAs & Real Jemaah Social Proof -->
-            <div class="lg:col-span-7 space-y-6">
-              <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs text-white/95">
-                <span class="w-2 h-2 rounded-full bg-[#D9AA34] animate-pulse"></span>
-                <span class="font-medium text-[#F5D378]">Umrohnya Orang Banten</span>
-                <span class="text-white/40">·</span>
-                <span class="font-mono text-[11px] text-white/85">${BRAND.izin}</span>
+          <!-- Left-Aligned Monumental Copy & Red/White CTA (Exact Rahmah Video Layout) -->
+          <div class="relative z-10 max-w-[1380px] mx-auto w-full px-5 sm:px-8 lg:px-12">
+            <div class="max-w-xl space-y-5">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/45 backdrop-blur-md border border-[#E5B03B]/35 text-[11px] font-mono text-[#F5D378]">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#E5B03B] animate-pulse"></span>
+                <span>Umrohnya Orang Banten · ${BRAND.izin}</span>
               </div>
 
-              <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-[54px] text-white leading-[1.08] tracking-tight max-w-2xl">
-                Umroh Keluarga dari Banten ke <span class="text-[#F5D378]">Baitullah</span> — Nyaman &amp; Amanah.
+              <h1 class="font-display font-bold text-5xl sm:text-6xl lg:text-[66px] text-white leading-[1.04] tracking-tight">
+                Umroh<br />
+                Terpercaya<br />
+                <span class="text-[#E5B03B]">No #1</span><br />
+                di Banten
               </h1>
 
-              <p class="text-sm sm:text-base text-white/80 leading-relaxed max-w-xl">
-                Berangkat langsung bersama pembimbing muthawif berpengalaman, hotel strategis di Makkah &amp; Madinah, jadwal resmi 2026–2027 transparan sejak awal, serta pantau cicilan &amp; visa dari satu akun.
+              <p class="text-sm sm:text-base text-white/85 leading-relaxed max-w-md">
+                Paket umroh resmi Kemenag mulai Rp 32,5 jutaan dengan pelayanan profesional, hotel strategis, dan konsultasi cepat untuk keberangkatan yang lebih tenang.
               </p>
 
-              <!-- 3 Key Proof Metrics -->
-              <div class="grid grid-cols-3 gap-3 max-w-lg pt-1">
-                <div class="rounded-xl bg-white/10 backdrop-blur-md border border-white/15 px-3.5 py-2.5">
-                  <div class="font-mono text-lg sm:text-xl font-bold text-[#F5D378] tabular-nums">32,5 Jt</div>
-                  <div class="text-[11px] text-white/75 leading-tight">Mulai All-In Quad</div>
-                </div>
-                <div class="rounded-xl bg-white/10 backdrop-blur-md border border-white/15 px-3.5 py-2.5">
-                  <div class="font-mono text-lg sm:text-xl font-bold text-white tabular-nums">${state.packages.filter((p) => p.status !== 'arsip').length} Kloter</div>
-                  <div class="text-[11px] text-white/75 leading-tight">Jadwal 2026–2027</div>
-                </div>
-                <div class="rounded-xl bg-white/10 backdrop-blur-md border border-white/15 px-3.5 py-2.5">
-                  <div class="font-mono text-lg sm:text-xl font-bold text-white tabular-nums">100%</div>
-                  <div class="text-[11px] text-white/75 leading-tight">Resmi SISKOPATUH</div>
-                </div>
-              </div>
-
-              <!-- Primary & Secondary CTAs -->
-              <div class="flex flex-wrap items-center gap-3 pt-1">
-                <a href="${waLink('Assalamualaikum Admin Yalla Tour & Travel, saya ingin konsultasi jadwal umroh 2026-2027')}" target="_blank" rel="noopener" class="btn-press h-12 px-6 rounded-full bg-[#D9AA34] hover:bg-[#E5BA4A] text-[#052319] text-sm font-bold inline-flex items-center justify-center gap-2 shadow-[0_8px_24px_rgba(217,170,52,0.35)] ui-transition">
-                  ${icon('wa', 'w-4 h-4')}
-                  <span>Konsultasi Gratis via WA</span>
-                  <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+              <!-- Exact 2-Button Hero CTA: Crimson Red + Crisp White -->
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <a href="${waLink('Assalamualaikum Admin Yalla Tour & Travel, saya ingin konsultasi jadwal umroh 2026-2027')}" target="_blank" rel="noopener" class="btn-press h-12 px-6 rounded-xl bg-[#C81E1E] hover:bg-[#DC2626] text-white text-sm font-bold inline-flex items-center justify-center gap-2 shadow-[0_10px_28px_rgba(200,30,30,0.42)] ui-transition">
+                  <span>Konsultasi Sekarang</span>
                 </a>
-                <button type="button" onclick="App.goSection('jadwal')" class="btn-press h-12 px-6 rounded-full bg-white/12 hover:bg-white/20 backdrop-blur-md border border-white/25 text-white text-sm font-medium inline-flex items-center justify-center gap-2 ui-transition">
-                  <span class="material-symbols-outlined text-[18px]">calendar_month</span>
-                  <span>Lihat Jadwal &amp; Harga</span>
+                <button type="button" onclick="App.goSection('jadwal')" class="btn-press h-12 px-6 rounded-xl bg-white hover:bg-[#F5F7F4] text-[#0D241C] text-sm font-bold inline-flex items-center justify-center gap-2 shadow-lg ui-transition">
+                  <span>Lihat Paket</span>
                 </button>
               </div>
-
-              <!-- Real Jemaah Social Proof Strip -->
-              <div class="flex items-center gap-3.5 pt-2">
-                <div class="flex -space-x-2.5">
-                  <img src="assets/galeri/yalla-keberangkatan-bandara.jpg" alt="Jemaah Yalla" class="w-9 h-9 rounded-full object-cover ring-2 ring-[#073626]" />
-                  <img src="assets/galeri/yalla-ihram-pelataran-kabah.jpg" alt="Jemaah Yalla" class="w-9 h-9 rounded-full object-cover ring-2 ring-[#073626]" />
-                  <img src="assets/galeri/yalla-rombongan-keluarga-tanah-suci.jpg" alt="Jemaah Yalla" class="w-9 h-9 rounded-full object-cover ring-2 ring-[#073626]" />
-                  <img src="assets/galeri/yalla-jemaah-thaif-bab-abbas.jpg" alt="Jemaah Yalla" class="w-9 h-9 rounded-full object-cover ring-2 ring-[#073626]" />
-                </div>
-                <div class="text-xs text-white/85 leading-snug">
-                  <div class="font-semibold text-white">Ratusan Keluarga Jemaah Banten &amp; Cilegon</div>
-                  <div class="text-white/65">Berangkat tenang dengan pendampingan penuh sejak manasik</div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Right Column: Featured Departure & Quick Booking Card -->
-            <div class="lg:col-span-5">
-              <div class="rounded-3xl bg-white border border-white/80 shadow-[0_24px_60px_rgba(0,0,0,0.35)] overflow-hidden max-w-md lg:ml-auto">
-                <!-- Real Jemaah Photo Header (clean photo without baked-in text) -->
-                <div class="relative h-44 w-full overflow-hidden">
-                  <img src="assets/galeri/yalla-keberangkatan-bandara.jpg" alt="Rombongan Jemaah Yalla Tour & Travel" class="w-full h-full object-cover object-center" />
-                  <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
-                  <div class="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#D9AA34] text-[#052319] text-[10px] font-bold tracking-wider uppercase shadow-sm">
-                    <span class="material-symbols-outlined text-[13px]">verified</span>
-                    <span>Kloter Unggulan</span>
-                  </div>
-                  <div class="absolute bottom-3 left-4 right-4 flex items-end justify-between text-white">
-                    <div>
-                      <div class="text-[11px] text-white/80 font-mono">${next ? next.bulan_label : '2026–2027'} · ${next ? next.maskapai : 'Saudia'}</div>
-                      <div class="font-display text-lg font-bold leading-tight">${next ? next.program : 'Umroh Keluarga'} (${next ? next.durasi : '9 Hari'})</div>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Card Body -->
-                <div class="p-5 space-y-4">
-                  <div class="flex items-center justify-between gap-2 pb-3 border-b hairline">
-                    <div>
-                      <div class="text-[11px] uppercase tracking-wider text-paper-muted font-medium">Biaya Mulai Dari</div>
-                      <div class="font-mono text-2xl font-bold text-brand tabular-nums">Rp 32,5 jt <span class="text-xs font-sans font-normal text-paper-muted">/ pax</span></div>
-                    </div>
-                    <div class="text-right">
-                      <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-semibold">
-                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
-                        Seat Tersedia
-                      </span>
-                    </div>
-                  </div>
-
-                  <!-- Quick Highlights -->
-                  <div class="grid grid-cols-2 gap-2 text-xs text-paper-sec">
-                    <div class="flex items-center gap-1.5 bg-paper-bg rounded-lg px-2.5 py-2">
-                      <span class="material-symbols-outlined text-[15px] text-brand">flight</span>
-                      <span class="truncate">${next ? next.maskapai : 'Saudia Airlines'}</span>
-                    </div>
-                    <div class="flex items-center gap-1.5 bg-paper-bg rounded-lg px-2.5 py-2">
-                      <span class="material-symbols-outlined text-[15px] text-brand">hotel</span>
-                      <span class="truncate">${next ? next.hotel_makkah : 'Maysan Maqom'}</span>
-                    </div>
-                  </div>
-
-                  <!-- Action Buttons -->
-                  <div class="space-y-2">
-                    <button type="button" onclick="App.openBookingModal('${next ? next.id : 'pkg-2703-keluarga'}')" class="btn-press w-full h-11 px-4 rounded-xl bg-brand hover:bg-brand-hover text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-sm ui-transition">
-                      <span class="material-symbols-outlined text-[17px]">event_available</span>
-                      <span>Booking Seat Sekarang (DP 5 Jt)</span>
-                    </button>
-                    <button type="button" onclick="App.openCatalog('Semua')" class="w-full h-10 px-4 rounded-xl bg-paper-bg hover:bg-paper-raised border hairline text-paper-ink text-xs font-semibold ui-transition">
-                      Bandingkan Semua 9 Jadwal Paket
-                    </button>
-                  </div>
-
-                  <div class="flex items-center justify-between text-[11px] text-paper-muted pt-1">
-                    <span class="flex items-center gap-1.5">${statusDot('ok')} Izin Resmi Kemenag RI</span>
-                    <span class="font-mono font-medium text-paper-ink">${BRAND.hotline}</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-        <!-- Airline Partners Strip — Seamless Right-Scrolling Marquee -->
-        <div class="border-t border-white/10 bg-[#F7F5EE]">
-          <div class="max-w-[1440px] mx-auto px-6 lg:px-8 py-5">
-            <div class="text-center text-[11px] font-medium uppercase tracking-wider text-paper-muted mb-3.5">Maskapai internasional yang kami gunakan</div>
-            <div class="marquee-wrap">
-              <div class="marquee-track">
-                ${[0, 1].map(() => `
-                  <div class="flex items-center gap-8 sm:gap-12 pr-8 sm:pr-12 shrink-0">
-                    ${[
-                      { name: 'Saudia Airlines', sub: 'Direct · Resmi', accent: true },
-                      { name: 'Oman Air', sub: 'International', accent: false },
-                      { name: 'Garuda Indonesia', sub: 'Flag Carrier', accent: false },
-                      { name: 'Qatar Airways', sub: '5-Star Airline', accent: false },
-                      { name: 'Emirates', sub: 'International', accent: false }
-                    ].map((a) => `
-                      <div class="flex items-center gap-2.5 px-4 py-2 rounded-xl bg-white border hairline shadow-[0_1px_4px_rgba(0,0,0,0.03)] shrink-0">
-                        <span class="material-symbols-outlined text-[18px] ${a.accent ? 'text-brand' : 'text-paper-muted'}">flight</span>
-                        <div>
-                          <div class="font-display font-bold text-base ${a.accent ? 'text-brand' : 'text-paper-ink'} whitespace-nowrap">${a.name}</div>
-                          <div class="text-[11px] text-paper-muted leading-none">${a.sub}</div>
-                        </div>
-                      </div>
-                    `).join('')}
-                  </div>
-                `).join('')}
-              </div>
             </div>
           </div>
+
+          <!-- Bottom spacing inside hero (Music toggle is now fixed floating in index.html) -->
         </div>
       </section>
 
-      <!-- 2. TRUST & LEGALITAS BAR -->
-      <section class="border-b hairline bg-paper-card">
-        <div class="max-w-[1440px] mx-auto px-6 lg:px-8 py-5 flex flex-wrap items-center justify-between gap-4 text-xs text-paper-sec">
-          <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand"></span><span class="font-mono text-paper-ink">${BRAND.izin}</span></div>
-          <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand"></span><span>Terintegrasi SISKOPATUH Kemenag RI</span></div>
-          <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand"></span><span>Maskapai Saudia &amp; Oman Air</span></div>
-          <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand"></span><span>Kantor Resmi Bagendung, Kota Cilegon</span></div>
-        </div>
-      </section>
-
-      <!-- 3. #naungan — FASILITAS LENGKAP & PROFESIONAL -->
-      <section id="naungan" class="max-w-[1440px] mx-auto px-6 lg:px-8 py-20">
-        <div class="max-w-2xl mb-12">
-          <div class="text-xs text-brand font-medium mb-2">Di bawah satu naungan pelayanan</div>
-          <h2 class="font-display font-normal text-3xl sm:text-4xl text-paper-ink leading-tight">Umroh yang nyaman diiringi fasilitas lengkap dan profesional</h2>
-        </div>
-
-        <div class="auto-grid-cards">
-          ${[
-            { icon: 'verified_user', title: 'Legalitas PPIU & SISKOPATUH', desc: 'Terdaftar resmi di Kementerian Agama RI sehingga kepastian keberangkatan dan perlindungan jemaah terjamin.' },
-            { icon: 'hotel', title: 'Hotel Makkah & Madinah Jelas', desc: 'Nama hotel seperti Grand Almassa, Maysan Maqom, Wahat Ajyad, dan Rua Grand Hotel tercantum sejak awal pendaftaran.' },
-            { icon: 'flight', title: 'Penerbangan Terjadwal', desc: 'Menggunakan maskapai Saudia dan Oman Air dengan alur keberangkatan rombongan yang tertata.' },
-            { icon: 'school', title: 'Bimbingan Ibadah & Manasik', desc: 'Dibimbing muthawif berpengalaman mulai dari sesi manasik di Cilegon hingga pelaksanaan thawaf dan sa’i.' },
-            { icon: 'receipt_long', title: 'Cicilan & Kuitansi Transparan', desc: 'Pembayaran DP dan cicilan tercatat rapi di Portal Jemaah lengkap dengan kuitansi PDF resmi.' },
-            { icon: 'support_agent', title: 'Pendampingan Lokal Cilegon', desc: 'Kantor pelayanan fisik yang mudah dikunjungi untuk konsultasi keluarga, berkas paspor, dan perlengkapan.' }
-          ].map((f) => `
-            <div class="p-6 rounded-xl bg-paper-card border hairline space-y-3">
-              <div class="w-9 h-9 rounded-lg bg-brand-tint text-brand flex items-center justify-center">
-                <span class="material-symbols-outlined">${f.icon}</span>
-              </div>
-              <h3 class="text-base font-medium text-paper-ink">${f.title}</h3>
-              <p class="text-sm text-paper-sec leading-relaxed">${f.desc}</p>
+      <!-- 2. SEMUA LAYANAN UMROH DALAM SATU HALAMAN (Rahmah-inspired 6-Card Service Hub) -->
+      <section class="bg-[#FAF7F0] py-16 lg:py-20 border-b hairline">
+        <div class="max-w-[1380px] mx-auto px-5 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-10 space-y-2.5">
+            <div class="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-[#094A34] font-semibold">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#D9AA34]"></span>
+              <span>Jelajahi Layanan Yalla Tour</span>
             </div>
-          `).join('')}
-        </div>
-      </section>
-
-      <!-- 4. #sosial — TERHUBUNG LEBIH DEKAT & GALERI DOKUMENTER -->
-      <div id="sosial">
-        ${renderGallery()}
-      </div>
-
-      <!-- 5. #program — PILIH PERJALANAN ANDA (Santriverse .sv.ms Showcase Grid) -->
-      <section id="program" class="max-w-[1440px] mx-auto px-6 lg:px-8 py-20">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
-          <div>
-            <div class="text-xs text-brand font-medium mb-2">Empat pilihan program resmi</div>
-            <h2 class="font-display font-normal text-3xl sm:text-4xl text-paper-ink">Pilihan paket umroh 2026–2027 dari Banten.</h2>
-          </div>
-          <button onclick="App.openCatalog('Semua')" class="btn-press h-9 px-4 rounded-full border hairline bg-white hover:bg-paper-raised text-xs font-semibold text-paper-ink inline-flex items-center gap-2 self-start sm:self-auto ui-transition shadow-xs">
-            <span>Buka katalog lengkap</span>
-            <span class="material-symbols-outlined text-[16px] text-brand">arrow_forward</span>
-          </button>
-        </div>
-
-        <div class="sv ms" id="program-ms" data-cols="3">
-          <div class="ms__bar">
-            <b>
-              <span class="w-2 h-2 rounded-full bg-brand"></span>
-              <span>Katalog Program Umroh Resmi · ${BRAND.izin}</span>
-            </b>
-            <div class="hidden lg:inline-flex items-center gap-2">
-              <span class="text-[11px] text-paper-muted">Tampilan kolom:</span>
-              <div class="ms__cols" role="radiogroup" aria-label="Jumlah kolom">
-                <input class="sv-hide" type="radio" name="ms" id="ms-2" onchange="document.getElementById('program-ms').dataset.cols='2'">
-                <label for="ms-2" title="Tampilan 2 kolom">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/></svg>2
-                </label>
-                <input class="sv-hide" type="radio" name="ms" id="ms-3" checked onchange="document.getElementById('program-ms').dataset.cols='3'">
-                <label for="ms-3" title="Tampilan Bento 3 kolom">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>3
-                </label>
-                <input class="sv-hide" type="radio" name="ms" id="ms-4" onchange="document.getElementById('program-ms').dataset.cols='4'">
-                <label for="ms-4" title="Tampilan 4 kolom sejajar">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 4v16M12 4v16M17 4v16"/></svg>4
-                </label>
-              </div>
-            </div>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-paper-ink">Semua Layanan Umroh dalam Satu Halaman</h2>
+            <p class="text-sm text-paper-sec">Dari paket reguler keluarga, jadwal 2026–2027, bimbingan paspor, hingga rombongan private — semua tersedia transparan.</p>
           </div>
 
-          <div class="ms__grid">
-            ${programCards.map((pc, idx) => `
-              <a class="ms__card group" href="#jadwal" onclick="App.openDetailModal('${pc.id}'); return false;">
-                <span class="ms__img ms__img--${idx + 1}">
-                  <img src="${pc.img}" alt="${pc.title} — Yalla Tour & Travel" loading="lazy" />
-                  <span class="absolute inset-0 bg-gradient-to-t from-[#041E15]/80 via-[#041E15]/15 to-transparent"></span>
-                  <span class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
-                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#052319]/85 backdrop-blur-md text-white font-mono text-[11px] font-medium border border-white/15">
-                      <span class="w-1.5 h-1.5 rounded-full bg-[#D9AA34]"></span>${pc.durasi}
-                    </span>
-                    <span class="px-2.5 py-1 rounded-full bg-[#D9AA34] text-[#052319] text-[10px] font-bold tracking-wide uppercase shadow-xs">${pc.badge}</span>
-                  </span>
-                  <span class="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between text-white/95 text-xs">
-                    <span class="inline-flex items-center gap-1.5 font-medium">
-                      <span class="material-symbols-outlined text-[15px] text-[#F5D378]">flight</span>${pc.maskapai}
-                    </span>
-                    <span class="font-mono text-[11px] text-white/80">Quad · All-In</span>
-                  </span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            ${[
+              { icon: 'mosque', title: 'Paket Umroh Reguler', desc: 'Semua paket keberangkatan, harga transparan, dan fasilitas lengkap dalam satu halaman.', action: "App.openCatalog('Semua')", dark: false },
+              { icon: 'calendar_month', title: 'Harga Umroh 2026–2027', desc: 'Rincian biaya resmi brosur dan jadwal 9 kloter terbaru dari Cilegon & Banten.', action: "App.goSection('jadwal')", dark: false },
+              { icon: 'auto_awesome', title: 'Umroh Ramadhan', desc: 'Program spesial 12 & 17 hari merasakan buka puasa dan iktikaf langsung di Tanah Suci.', action: "App.openDetailModal('pkg-2702-ramadhan')", dark: false },
+              { icon: 'badge', title: 'Bantuan Paspor & Visa', desc: 'Pendampingan urus paspor baru/perpanjangan serta penerbitan visa resmi tanpa antre ribet.', action: "window.open('" + waLink('Assalamualaikum Admin Yalla, saya ingin konsultasi pengurusan paspor dan visa umroh') + "','_blank')", dark: false },
+              { icon: 'star', title: 'Paket Umroh Private', desc: 'Berangkat privat bersama keluarga besar, instansi, atau majelis taklim sesuai jadwal sendiri.', action: "window.open('" + waLink('Assalamualaikum Admin Yalla, saya ingin konsultasi Paket Umroh Private keluarga/rombongan') + "','_blank')", dark: true },
+              { icon: 'handshake', title: 'Kemitraan & Syiar Agen', desc: 'Program kerjasama syiar Baitullah untuk ustadz, koordinator majelis, dan mitra Banten.', action: "window.open('" + waLink('Assalamualaikum Admin Yalla, saya tertarik info kemitraan agen Yalla Tour & Travel') + "','_blank')", dark: false }
+            ].map((srv) => `
+              <button type="button" onclick="${srv.action}" class="group text-left rounded-2xl p-6 border transition-all duration-300 flex items-start justify-between gap-4 ${srv.dark ? 'bg-[#052017] text-white border-[#E5B03B]/40 shadow-[0_14px_34px_rgba(0,0,0,0.28)] hover:-translate-y-1' : 'bg-white text-paper-ink border-black/[0.06] shadow-[0_4px_16px_rgba(0,0,0,0.04)] hover:border-brand/40 hover:shadow-[0_12px_28px_rgba(0,0,0,0.08)] hover:-translate-y-1'}">
+                <div class="space-y-2.5">
+                  <div class="w-11 h-11 rounded-xl flex items-center justify-center ${srv.dark ? 'bg-[#D9AA34] text-[#052319]' : 'bg-[#FDF6E3] text-[#094A34] border border-[#D9AA34]/25'}">
+                    <span class="material-symbols-outlined text-[22px]">${srv.icon}</span>
+                  </div>
+                  <div class="font-display font-bold text-lg ${srv.dark ? 'text-white' : 'text-paper-ink group-hover:text-brand'}">${srv.title}</div>
+                  <p class="text-xs leading-relaxed ${srv.dark ? 'text-white/75' : 'text-paper-sec'}">${srv.desc}</p>
+                </div>
+                <span class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-1 transition-transform group-hover:translate-x-0.5 ${srv.dark ? 'bg-white/10 text-[#F5D378]' : 'bg-paper-bg text-paper-muted group-hover:bg-brand group-hover:text-white'}">
+                  <span class="material-symbols-outlined text-[17px]">chevron_right</span>
                 </span>
+              </button>
+            `).join('')}
+          </div>
 
-                <span class="ms__cap">
-                  <span class="block space-y-1.5">
-                    <b>${pc.title}</b>
-                    <small class="leading-relaxed text-paper-sec">${pc.desc}</small>
-                  </span>
+          <div class="mt-8 text-center">
+            <a href="${waLink('Assalamualaikum Admin Yalla, saya belum yakin paket mana yang cocok, mohon dibantu konsultasi')}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-[#FDF6E3] border border-[#D9AA34]/35 text-xs font-medium text-paper-ink shadow-xs ui-transition">
+              <span class="text-paper-sec">Belum yakin paket mana yang cocok?</span>
+              <strong class="text-brand">Konsultasi gratis lewat WhatsApp →</strong>
+            </a>
+          </div>
+        </div>
+      </section>
 
-                  <span class="pt-3.5 border-t hairline flex items-end justify-between gap-3">
-                    <span>
-                      <small class="text-[11px] uppercase tracking-wider text-paper-muted">Mulai dari</small>
-                      <span class="block font-mono text-base sm:text-lg font-bold text-brand tabular-nums">${S.formatRp(pc.harga)}</span>
-                    </span>
-                    <span class="h-9 px-4 rounded-full bg-brand group-hover:bg-brand-hover text-white text-xs font-semibold inline-flex items-center gap-1.5 ui-transition shrink-0">
-                      <span>Lihat Detail</span>
-                      <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
-                    </span>
+      <!-- 2B. PROFIL SINGKAT + PARTNER MASKAPAI & AKREDITASI (Rahmah-inspired Dark Obsidian Block) -->
+      <section class="bg-[#052017] text-white py-16 border-b border-white/10">
+        <div class="max-w-[1380px] mx-auto px-5 sm:px-6 lg:px-8 space-y-12">
+          <!-- Top Split: Brand Story + 4 Gold-Accented Stat Cards -->
+          <div class="grid lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-5 space-y-4">
+              <div class="text-[11px] font-mono uppercase tracking-widest text-[#F5D378]">✦ Profil &amp; Legalitas</div>
+              <h2 class="font-display font-bold text-3xl sm:text-4xl text-white leading-tight">Yalla Tour &amp; Travel <span class="text-[#F5D378]">Banten</span></h2>
+              <p class="text-sm text-white/75 leading-relaxed">
+                Penyelenggara Perjalanan Ibadah Umroh resmi yang berpusat di <strong class="text-white">Bagendung, Kota Cilegon, Banten</strong>. Beroperasi di bawah <span class="font-mono text-[#F5D378]">${BRAND.izin}</span> dengan komitmen harga transparan mulai <strong class="text-white">Rp 32,5 juta all-in</strong>.
+              </p>
+              <button type="button" onclick="App.navigate('tentang')" class="btn-press h-10 px-5 rounded-full bg-[#D9AA34] hover:bg-[#E5BA4A] text-[#052319] text-xs font-bold inline-flex items-center gap-1.5 ui-transition">
+                <span>Detail Tentang Kami</span>
+                <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </button>
+            </div>
+            <div class="lg:col-span-7 grid grid-cols-2 gap-3.5 sm:gap-4">
+              ${[
+                { val: '9 Kloter', lbl: 'Jadwal Resmi 2026–2027', sub: 'Juli 2026 s.d. Maret 2027' },
+                { val: 'Rp 32,5 Jt', lbl: 'Biaya All-In Transparan', sub: 'Tanpa biaya tersembunyi' },
+                { val: 'DP 5 Juta', lbl: 'Langsung Kunci Seat', sub: 'Kuitansi resmi & cicilan syariah' },
+                { val: '100% Resmi', lbl: 'PPIU & SISKOPATUH', sub: 'Terdaftar Kemenag RI' }
+              ].map((st) => `
+                <div class="rounded-2xl bg-white/[0.06] border border-white/10 p-5 space-y-1">
+                  <div class="font-display font-bold text-2xl sm:text-3xl text-[#F5D378] tabular-nums">${st.val}</div>
+                  <div class="text-xs sm:text-sm font-semibold text-white">${st.lbl}</div>
+                  <div class="text-[11px] text-white/55">${st.sub}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Partner Maskapai & Legalitas Resmi Grid -->
+          <div class="pt-8 border-t border-white/10 space-y-6">
+            <div class="text-center space-y-1.5">
+              <div class="text-[11px] font-mono uppercase tracking-widest text-[#F5D378]">✦ Serikat &amp; Akreditasi</div>
+              <h3 class="font-display font-bold text-2xl sm:text-3xl text-white">Partner Maskapai Kami &amp; Dipercaya Oleh</h3>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              ${[
+                { name: 'Saudia Airlines', tag: 'Maskapai Direct Resmi', icon: 'flight' },
+                { name: 'Oman Air', tag: 'Maskapai Internasional', icon: 'flight' },
+                { name: 'Garuda Indonesia', tag: 'Flag Carrier RI', icon: 'flight' },
+                { name: 'Qatar & Emirates', tag: '5-Star Airlines', icon: 'flight' },
+                { name: 'Kemenag RI', tag: 'SK 912015012055', icon: 'verified_user' },
+                { name: 'SISKOPATUH', tag: 'Sistem Pengawasan Resmi', icon: 'shield' },
+                { name: 'IATA Accredited', tag: 'Standar Penerbangan', icon: 'public' },
+                { name: 'Kantor Cilegon', tag: 'Bagendung, Banten', icon: 'location_on' }
+              ].map((pt) => `
+                <div class="rounded-xl bg-white text-paper-ink px-4 py-3.5 flex items-center gap-3 shadow-sm">
+                  <span class="w-9 h-9 rounded-lg bg-[#E7F2EC] text-brand flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[18px]">${pt.icon}</span>
                   </span>
-                </span>
-              </a>
+                  <div class="min-w-0">
+                    <div class="font-display font-bold text-sm text-paper-ink truncate">${pt.name}</div>
+                    <div class="text-[10px] text-paper-muted truncate">${pt.tag}</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2C. LEGALITAS RESMI & IZIN PPIU KEMENAG RI (3 Official Proof Cards) -->
+      <section class="bg-[#FAF7F0] py-16 border-b hairline">
+        <div class="max-w-[1380px] mx-auto px-5 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-10 space-y-2">
+            <div class="text-[11px] font-mono uppercase tracking-widest text-[#094A34] font-semibold">✦ Legalitas Terverifikasi</div>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-paper-ink">Legalitas Resmi &amp; Izin PPIU Kemenag RI</h2>
+            <p class="text-xs sm:text-sm text-paper-sec">Pastikan ibadah Anda bersama penyelenggara berizin resmi, berbadan hukum jelas, dan memiliki kantor fisik di Kota Cilegon.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            ${[
+              { badge: 'IZIN PPIU KEMENAG RI', num: 'SK 912015012055', title: 'Penyelenggara Resmi PT.DPW', desc: 'Izin operasional resmi Penyelenggara Perjalanan Ibadah Umroh dari Kementerian Agama Republik Indonesia.', icon: 'workspace_premium' },
+              { badge: 'PENGAWASAN SISKOPATUH', num: 'TERINTEGRASI 5 PASTI', title: 'Pasti Travel, Jadwal & Hotel', desc: 'Seluruh data keberangkatan jemaah terpantau dalam Sistem Komputerisasi Pengelolaan Terpadu Umroh.', icon: 'verified_user' },
+              { badge: 'KANTOR FISIK RESMI', num: 'CILEGON · BANTEN', title: 'Link. Curug Sekolah, Bagendung', desc: 'Kantor pelayanan & ruang manasik tatap muka yang dapat dikunjungi langsung oleh keluarga jemaah.', icon: 'apartment' }
+            ].map((leg) => `
+              <div class="rounded-2xl bg-white border border-[#D9AA34]/30 p-6 shadow-[0_6px_22px_rgba(9,74,52,0.05)] flex flex-col justify-between gap-4">
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="px-2.5 py-1 rounded-md bg-[#FDF6E3] text-[#9A6F14] font-mono text-[10px] font-bold tracking-wider">${leg.badge}</span>
+                    <span class="material-symbols-outlined text-brand text-[22px]">${leg.icon}</span>
+                  </div>
+                  <div class="font-mono text-sm font-bold text-brand">${leg.num}</div>
+                  <h3 class="font-display font-bold text-lg text-paper-ink">${leg.title}</h3>
+                  <p class="text-xs text-paper-sec leading-relaxed">${leg.desc}</p>
+                </div>
+                <div class="pt-3 border-t hairline flex items-center gap-1.5 text-[11px] font-medium text-emerald-700">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                  <span>Aktif &amp; dapat diverifikasi langsung</span>
+                </div>
+              </div>
             `).join('')}
           </div>
         </div>
       </section>
 
-      <!-- 6. #jadwal — PILIH TANGGALNYA, KAMI KUNCI SEAT ANDA -->
+      <!-- 3. #naungan — FASILITAS LENGKAP & PROFESIONAL -->
+      <!-- 3. PENGALAMAN NYATA DARI ALUMNI UMROH (Exact rahmahtravel.id 00:16–00:22 2-Col Split) -->
+      ${renderAlumniShowcase()}
+
+      <!-- 4. DOKUMENTASI PERJALANAN — Dark Obsidian Expanding Strip Accordion (00:22–00:23) -->
+      <div id="sosial">
+        ${renderGallery()}
+      </div>
+
+      <!-- 5. MENGAPA HARUS MEMILIH YALLA TOUR & TRAVEL? (Exact rahmahtravel.id 00:23–00:25 6 Numbered Cards) -->
+      <section id="naungan" class="bg-[#F5F7F4] py-20 border-b hairline">
+        <div class="max-w-[1380px] mx-auto px-5 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-12 space-y-2">
+            <div class="text-[11px] font-mono uppercase tracking-widest text-[#094A34] font-semibold">✦ Keunggulan Kami</div>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-paper-ink">Mengapa harus memilih <span class="text-[#094A34]">Yalla Tour &amp; Travel</span>?</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            ${[
+              { n: '01', icon: 'verified_user', title: 'Terpercaya & Resmi', desc: 'Terdaftar resmi di Kementerian Agama RI (PPIU PT.DPW SK 912015012055) dan terintegrasi SISKOPATUH.' },
+              { n: '02', icon: 'menu_book', title: 'Sesuai Syariat Islam', desc: 'Semua rangkaian ibadah, manasik, dan pembekalan ruhani dilaksanakan sesuai tuntunan Al-Qur’an dan Sunnah.' },
+              { n: '03', icon: 'groups', title: 'Pembimbing Berpengalaman', desc: 'Dipandu muthawif dan tour leader amanah yang sabar mendampingi orang tua, anak, maupun rombongan keluarga.' },
+              { n: '04', icon: 'hotel', title: 'Fasilitas Terbaik', desc: 'Nama hotel Makkah & Madinah tertulis jelas sejak awal (Maysan Maqom, Grand Almassa, Rua Grand) + Saudia & Oman Air.' },
+              { n: '05', icon: 'calendar_month', title: 'Paket Beragam 2026–2027', desc: 'Tersedia 9 jadwal kloter pilihan: Umroh Keluarga 9H, Ramadhan 12H, Akhir Tahun 14H, dan Akhir Ramadhan 17H.' },
+              { n: '06', icon: 'support_agent', title: 'Kantor & Tim Lokal Banten', desc: 'Kantor pelayanan resmi di Bagendung, Kota Cilegon — mudah dikunjungi untuk konsultasi, paspor, dan manasik.' }
+            ].map((f) => `
+              <div class="relative rounded-2xl bg-white border border-black/[0.06] p-6 shadow-[0_4px_18px_rgba(0,0,0,0.03)] hover:shadow-[0_12px_28px_rgba(0,0,0,0.08)] hover:border-[#E5B03B]/45 transition-all duration-300 space-y-3.5">
+                <div class="flex items-start justify-between">
+                  <div class="w-11 h-11 rounded-xl bg-[#FDF6E3] border border-[#E5B03B]/30 text-[#094A34] flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[22px]">${f.icon}</span>
+                  </div>
+                  <span class="font-mono text-sm font-bold text-black/15">${f.n}</span>
+                </div>
+                <h3 class="font-display font-bold text-lg text-paper-ink">${f.title}</h3>
+                <p class="text-xs sm:text-sm text-paper-sec leading-relaxed">${f.desc}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. #jadwal — BIAYA & JADWAL KEBERANGKATAN UMROH 2026–2027 -->
       ${renderPriceTable()}
-
-      <!-- 7. #manasik — PERSIAPANMU DIMULAI DARI SINI -->
-      <section id="manasik" class="max-w-[1440px] mx-auto px-6 lg:px-8 py-20">
-        <div class="rounded-2xl bg-brand-deep text-[#E7F2EC] p-8 lg:p-12 grid lg:grid-cols-12 gap-10 items-center">
-          <div class="lg:col-span-7 space-y-4">
-            <div class="font-mono text-xs text-[#D9AA34]">Bimbingan manasik &amp; perlengkapan</div>
-            <h2 class="font-display font-normal text-3xl sm:text-4xl text-white leading-tight">Persiapanmu dimulai dari sini.</h2>
-            <p class="text-sm sm:text-base text-[#E7F2EC]/80 leading-relaxed max-w-xl">
-              Sebelum hari keberangkatan, seluruh jemaah mengikuti bimbingan manasik agar memahami tata cara ihram, thawaf, sa’i, dan doa harian dengan tenang. Perlengkapan koper bagasi, kabin, kain ihram atau mukena, serta buku doa disiapkan lengkap.
-            </p>
-            <div class="grid sm:grid-cols-2 gap-4 pt-2 text-xs">
-              <div class="p-4 rounded-xl bg-white/[0.06] border border-white/[0.1]">
-                <div class="text-[#D9AA34] font-medium mb-1">Manasik tatap muka</div>
-                <div class="text-white/85">Kantor Yalla Tour &amp; Travel, Bagendung, Kota Cilegon (± 2 minggu sebelum berangkat)</div>
-              </div>
-              <div class="p-4 rounded-xl bg-white/[0.06] border border-white/[0.1]">
-                <div class="text-[#D9AA34] font-medium mb-1">Sesi daring &amp; Portal Jemaah</div>
-                <div class="text-white/85">Tersedia tautan Zoom untuk jemaah luar kota dan pemantauan jadwal langsung di Portal</div>
-              </div>
-            </div>
-          </div>
-          <div class="lg:col-span-5">
-            <div class="rounded-xl overflow-hidden border border-white/10 h-72">
-              <img src="assets/galeri/ibadah-tilawah.jpg" alt="Persiapan manasik umroh" loading="lazy" class="w-full h-full object-cover" />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 8. #cara — EMPAT LANGKAH, SEMUANYA DITEMANI -->
-      <section id="cara" class="max-w-[1440px] mx-auto px-6 lg:px-8 pb-20">
-        <div class="mb-10">
-          <div class="text-xs text-brand font-medium mb-2">Alur pendaftaran sederhana</div>
-          <h2 class="font-display font-normal text-3xl sm:text-4xl text-paper-ink">Empat langkah, semuanya ditemani.</h2>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          ${[
-            { n: '01', title: 'Konsultasi', desc: 'Diskusikan jadwal, jumlah anggota keluarga, dan pilihan kamar bersama Admin kami di Cilegon atau via WhatsApp.' },
-            { n: '02', title: 'Kunci seat', desc: 'Isi formulir pendaftaran untuk mendapatkan kode booking unik dan mengunci kuota seat dengan transfer DP.' },
-            { n: '03', title: 'Manasik & berkas', desc: 'Unggah KTP, KK, dan paspor melalui Portal Jemaah, ikuti bimbingan manasik, dan terima perlengkapan umroh.' },
-            { n: '04', title: 'Berangkat', desc: 'Visa terbit, pelunasan selesai, dan berangkat bersama rombongan didampingi muthawif dari tanah air hingga pulang.' }
-          ].map((s) => `
-            <div class="p-6 rounded-xl bg-paper-card border hairline space-y-3">
-              <div class="font-mono text-sm font-medium text-brand">${s.n}</div>
-              <h3 class="font-display text-xl text-paper-ink">${s.title}</h3>
-              <p class="text-sm text-paper-sec leading-relaxed">${s.desc}</p>
-            </div>
-          `).join('')}
-        </div>
-      </section>
-
-      <!-- 9. #biaya — TIDAK ADA KEJUTAN DI HARI KEBERANGKATAN -->
-      <section id="biaya" class="bg-paper-card border-y hairline py-20">
-        <div class="max-w-[1440px] mx-auto px-6 lg:px-8">
-          <div class="max-w-2xl mb-10">
-            <div class="text-xs text-brand font-medium mb-2">Transparansi biaya paket</div>
-            <h2 class="font-display font-normal text-3xl sm:text-4xl text-paper-ink">Tidak ada kejutan di hari keberangkatan.</h2>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div class="p-6 rounded-xl bg-paper-bg border hairline space-y-4">
-              <div class="flex items-center gap-2 text-sm font-medium text-brand">
-                ${statusDot('ok')}
-                <span>Sudah termasuk dalam biaya paket</span>
-              </div>
-              <ul class="space-y-2.5 text-sm text-paper-ink">
-                ${['Tiket pesawat PP sesuai maskapai program (Saudia / Oman Air)', 'Visa umroh resmi dan asuransi perjalanan', 'Akomodasi hotel Makkah & Madinah sesuai kloter', 'Makan 3 kali sehari menu masakan Indonesia', 'Bimbingan muthawif, tour leader, dan manasik', 'Perlengkapan umroh lengkap & air zamzam sesuai ketentuan maskapai'].map((item) => `
-                  <li class="flex items-start gap-2.5"><span class="material-symbols-outlined text-[16px] text-brand mt-0.5">check</span><span>${item}</span></li>
-                `).join('')}
-              </ul>
-            </div>
-
-            <div class="p-6 rounded-xl bg-paper-bg border hairline space-y-4">
-              <div class="flex items-center gap-2 text-sm font-medium text-paper-sec">
-                ${statusDot('muted')}
-                <span>Belum termasuk dalam biaya paket</span>
-              </div>
-              <ul class="space-y-2.5 text-sm text-paper-sec">
-                ${['Biaya pembuatan atau perpanjangan paspor', 'Vaksinasi meningitis (buku kuning internasional)', 'Pengeluaran pribadi di luar program dan kelebihan bagasi', 'Upgrade tipe kamar ke Triple atau Double (konfirmasi Admin)'].map((item) => `
-                  <li class="flex items-start gap-2.5"><span class="material-symbols-outlined text-[16px] text-paper-muted mt-0.5">remove</span><span>${item}</span></li>
-                `).join('')}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 10. #ulasan — KATA MEREKA YANG SUDAH BERANGKAT (Rating Summary + Interactive Picker + Verified Cards) -->
-      ${renderReviewsSection()}
 
       <!-- 11. #faq — SEBELUM ANDA MENDAFTAR -->
       <section id="faq" class="max-w-[1440px] mx-auto px-6 lg:px-8 pb-20">
@@ -788,33 +648,82 @@
         </div>
       </section>
 
-      <!-- 12. #konsultasi — NIATKAN HARI INI, BERANGKAT DENGAN TENANG + KANTOR CILEGON -->
-      <section id="konsultasi" class="max-w-[1440px] mx-auto px-6 lg:px-8 pb-12 space-y-8">
-        <div class="rounded-2xl bg-brand text-white p-8 lg:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div class="max-w-xl space-y-2">
-            <div class="font-mono text-xs text-[#D9AA34]">${BRAND.izin}</div>
-            <h2 class="font-display font-normal text-3xl sm:text-4xl text-white">Niatkan hari ini, berangkat dengan tenang.</h2>
-            <p class="text-sm text-[#E7F2EC]/85">Konsultasi pemilihan jadwal 2026–2027 dan estimasi biaya keluarga gratis tanpa komitmen.</p>
+      <!-- 11B. ARTIKEL SEPUTAR UMROH (Rahmah-inspired 3-Card Editorial Grid) -->
+      <section class="bg-[#F5F7F4] border-t hairline py-20">
+        <div class="max-w-[1380px] mx-auto px-5 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-10 space-y-2">
+            <div class="text-[11px] font-mono uppercase tracking-widest text-[#094A34] font-semibold">✦ Informasi Terbaru</div>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-paper-ink">Artikel Seputar Umroh</h2>
           </div>
-          <div class="flex flex-wrap gap-3 shrink-0">
-            <a href="${waLink('Assalamualaikum Admin Yalla Tour & Travel, saya ingin konsultasi pendaftaran umroh 2026-2027')}" target="_blank" rel="noopener" class="btn-press h-11 px-5 rounded-lg bg-[#FDFBF7] hover:bg-[#ECE7DC] text-paper-ink text-sm font-medium inline-flex items-center gap-2 ui-transition">
-              ${icon('wa', 'w-4 h-4 text-brand')}
-              <span>Chat WhatsApp (${BRAND.hotline})</span>
-            </a>
-            <button onclick="App.switchRole('jemaah')" class="h-11 px-5 rounded-lg bg-white/10 hover:bg-white/15 border border-white/20 text-white text-sm font-medium ui-transition">
-              Buka Portal Jemaah
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            ${(state.articles || []).slice(0, 3).map((art) => `
+              <article onclick="App.openArticleModal('${art.id}')" class="group cursor-pointer rounded-2xl bg-white border border-black/[0.06] overflow-hidden shadow-[0_4px_18px_rgba(0,0,0,0.04)] hover:shadow-[0_14px_32px_rgba(0,0,0,0.09)] hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                <div class="relative h-44 bg-[#052017] overflow-hidden">
+                  <img src="${art.gambar}" alt="${art.judul}" loading="lazy" class="w-full h-full object-cover opacity-75 group-hover:scale-105 transition-transform duration-500" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-[#052017]/90 via-[#052017]/35 to-transparent"></div>
+                  <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#052017]/80 border border-[#E5B03B]/40 text-[#F5D378] text-[10px] font-bold uppercase tracking-wider">Umroh &amp; Ibadah</span>
+                  <div class="absolute bottom-3 left-4 right-4 font-display font-bold text-base text-white leading-snug">${art.judul}</div>
+                </div>
+                <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                  <div class="space-y-1.5">
+                    <div class="text-[11px] font-mono text-paper-muted">${art.tanggal}</div>
+                    <p class="text-xs text-paper-sec leading-relaxed">${art.ringkasan}</p>
+                  </div>
+                  <div class="text-xs font-bold text-[#094A34] inline-flex items-center gap-1 group-hover:gap-2 transition-all">
+                    <span>Baca Selengkapnya</span>
+                    <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+                  </div>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+          <div class="text-center mt-8">
+            <button type="button" onclick="App.navigate('artikel')" class="btn-press h-10 px-6 rounded-full bg-[#D9AA34] hover:bg-[#E5BA4A] text-[#052017] text-xs font-bold shadow-xs ui-transition">
+              Tampilkan Lagi
             </button>
           </div>
         </div>
+      </section>
 
-        ${renderContact()}
+      <!-- 12. #konsultasi — SEAT TERUS TERISI, JAMAAH TERUS BERANGKAT (Exact Rahmah Pre-Footer Dark Banner) -->
+      <section id="konsultasi" class="bg-[#052017] text-white py-20 border-t border-white/10">
+        <div class="max-w-4xl mx-auto px-5 sm:px-6 text-center space-y-5">
+          <div class="font-mono text-xs uppercase tracking-widest text-[#E5B03B]">✦ ${BRAND.izin}</div>
+          <h2 class="font-display font-bold text-3xl sm:text-5xl text-white leading-tight">Seat Terus Terisi, Jamaah Terus Berangkat</h2>
+          <p class="text-sm sm:text-base text-white/75 max-w-xl mx-auto leading-relaxed">Pastikan rencana ibadah Anda bersama Yalla Tour &amp; Travel di Banten. Dapatkan konsultasi pemilihan kloter 2026–2027 dan estimasi biaya keluarga gratis tanpa komitmen.</p>
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <a href="${waLink('Assalamualaikum Admin Yalla Tour & Travel, saya ingin konsultasi pendaftaran umroh 2026-2027')}" target="_blank" rel="noopener" class="btn-press h-12 px-7 rounded-full bg-[#D9AA34] hover:bg-[#E5BA4A] text-[#052017] text-sm font-bold inline-flex items-center gap-2 shadow-[0_8px_24px_rgba(217,170,52,0.3)] ui-transition">
+              ${icon('wa', 'w-4 h-4')}
+              <span>Konsultasi Gratis</span>
+            </a>
+            <button type="button" onclick="App.openCatalog('Semua')" class="btn-press h-12 px-7 rounded-full bg-white/10 hover:bg-white/20 border border-white/25 text-white text-sm font-semibold ui-transition">
+              Lihat Semua Paket
+            </button>
+          </div>
+        </div>
       </section>
     `;
   }
 
-  // ---- MOMENT 1: Papan Jadwal Keberangkatan 2026–2027 (Card-Row Departure Board) ----
+  // ---- MOMENT 1: Papan Jadwal Keberangkatan 2026–2027 (Card-Row Departure Board + Filter Bulan) ----
+  let priceMonthFilter = 'Semua';
+  function setPriceMonthFilter(val) {
+    priceMonthFilter = val;
+    render();
+  }
+
   function renderPriceTable() {
-    const rows = state.packages.filter((p) => p.status !== 'arsip');
+    const allRows = state.packages
+      .filter((p) => p.status !== 'arsip')
+      .slice()
+      .sort((a, b) => (a.status === 'berangkat' ? 1 : 0) - (b.status === 'berangkat' ? 1 : 0));
+    const rows = allRows.filter((p) => {
+      if (priceMonthFilter === 'Semua') return true;
+      if (priceMonthFilter === '2026') return (p.bulan || '').startsWith('2026');
+      if (priceMonthFilter === '2027') return (p.bulan || '').startsWith('2027');
+      if (priceMonthFilter === 'Ramadhan') return (p.program || '').toLowerCase().includes('ramadhan');
+      return true;
+    });
     const formatJt = (n) => {
       if (!n) return null;
       const jt = (n / 1000000).toFixed(1).replace(/\.0$/, '').replace('.', ',');
@@ -842,6 +751,20 @@
                 <span>Tanya ketersediaan seat</span>
               </a>
             </div>
+          </div>
+
+          <!-- Month / Period Filter Tabs (Rahmah-inspired) -->
+          <div class="flex flex-wrap items-center gap-2 mb-4">
+            ${[
+              { k: 'Semua', lbl: `Semua Jadwal (${allRows.length})` },
+              { k: '2026', lbl: 'Keberangkatan 2026' },
+              { k: '2027', lbl: 'Keberangkatan 2027' },
+              { k: 'Ramadhan', lbl: 'Spesial Ramadhan' }
+            ].map((t) => `
+              <button type="button" onclick="App.setPriceMonthFilter('${t.k}')" class="h-9 px-4 rounded-full text-xs font-semibold ui-transition ${priceMonthFilter === t.k ? 'bg-[#052017] text-[#F5D378] shadow-xs' : 'bg-white text-paper-sec border hairline hover:border-brand/40'}">
+                ${t.lbl}
+              </button>
+            `).join('')}
           </div>
 
           <!-- Top Legend Bar (matching reference) -->
@@ -971,70 +894,66 @@
     `;
   }
 
-  // ---- Galeri & Dokumentasi ----
+  // ---- Galeri & Dokumentasi (Rahmah-inspired Dark Expanding Strip Accordion) ----
+  let activeAccIdx = 0;
+  function selectAccStrip(idx) {
+    activeAccIdx = idx;
+    const strips = document.querySelectorAll('#acc-gallery-wrap .acc-strip');
+    strips.forEach((el, i) => el.classList.toggle('is-open', i === idx));
+  }
+
   function renderGallery() {
     const cats = ['Semua', ...new Set(state.gallery.map((g) => g.kategori))];
     const items = galleryItems();
+    const accItems = items.slice(0, 10);
+    const safeIdx = Math.min(activeAccIdx, Math.max(0, accItems.length - 1));
     const S_ = BRAND.sosmed;
 
     return `
-      <section id="galeri" class="bg-paper-card border-y hairline py-20">
-        <div class="max-w-[1440px] mx-auto px-6 lg:px-8">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
-            <div>
-              <div class="text-xs text-paper-muted mb-2">Dokumentasi perjalanan</div>
-              <h2 class="font-display font-normal text-3xl text-paper-ink">Galeri Tanah Suci &amp; aktivitas jemaah</h2>
+      <section id="galeri" class="bg-[#052017] text-white border-y border-white/10 py-20">
+        <div class="max-w-[1380px] mx-auto px-5 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-8 space-y-2.5">
+            <div class="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-[#F5D378]">
+              <span class="material-symbols-outlined text-[15px]">photo_camera</span>
+              <span>Dokumentasi Perjalanan</span>
             </div>
-
-            <div class="flex flex-wrap gap-1.5">
-              ${cats.map((c) => `
-                <button onclick="App.setGalleryFilter('${c}')" class="h-8 px-3 rounded-lg text-xs font-medium ui-transition ${galleryFilter === c ? 'bg-brand text-white' : 'bg-paper-raised/70 text-paper-sec hover:text-paper-ink'}">${c}</button>
-              `).join('')}
-            </div>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-white">Dokumentasi Perjalanan Jemaah</h2>
+            <p class="text-xs sm:text-sm text-white/70">Klik strip lokasi atau foto di bawah untuk membuka dokumentasi Tanah Suci &amp; rombongan jemaah Yalla Tour &amp; Travel.</p>
           </div>
 
-          <!-- 2-Row Opposite-Direction Infinite Gallery Marquee + Pause Toggle -->
-          ${(() => {
-            const half = Math.max(1, Math.ceil(items.length / 2));
-            const row1 = items.slice(0, half);
-            const row2 = items.length > 1 ? items.slice(half) : items;
-            const renderCard = (g) => {
-              const idx = items.indexOf(g);
-              return `
-                <button onclick="App.openLightbox(${idx})" class="relative w-[min(80vw,320px)] h-[clamp(11.5rem,28vw,13.5rem)] rounded-xl overflow-hidden border hairline bg-paper-raised text-left shrink-0 ui-transition">
-                  <img src="${g.img}" alt="${g.caption}" loading="lazy" class="w-full h-full object-cover ${g.kategori === 'Brosur' ? 'object-top' : ''}" />
-                  <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
-                  <span class="absolute top-3 left-3 px-2 py-1 rounded-md bg-paper-card/95 text-paper-ink text-xs font-medium">${g.kategori}</span>
-                  <div class="absolute inset-x-0 bottom-0 p-4 text-xs sm:text-sm font-medium text-white leading-snug">${g.caption}</div>
-                </button>`;
-            };
-            return `
-              <div id="gal-mq-box" class="space-y-4">
-                <div class="marquee-wrap">
-                  <div class="gal-track-left">
-                    ${[0, 1].map(() => `<div class="flex items-center gap-4 pr-4 shrink-0">${row1.map(renderCard).join('')}</div>`).join('')}
+          <!-- Filter Pills -->
+          <div class="flex flex-wrap items-center justify-center gap-2 mb-8">
+            ${cats.map((c) => `
+              <button onclick="App.setGalleryFilter('${c}')" class="h-8 px-4 rounded-full text-xs font-semibold ui-transition ${galleryFilter === c ? 'bg-[#D9AA34] text-[#052319] shadow-sm' : 'bg-white/10 text-white/80 hover:bg-white/20'}">${c}</button>
+            `).join('')}
+          </div>
+
+          <!-- Expanding Horizontal Strip Accordion (Matching rahmahtravel.id 00:22) -->
+          <div id="acc-gallery-wrap" class="acc-gallery">
+            ${accItems.map((g, i) => `
+              <div onclick="App.selectAccStrip(${i})" class="acc-strip ${i === safeIdx ? 'is-open' : ''}">
+                <img src="${g.img}" alt="${g.caption}" loading="lazy" />
+                <div class="acc-strip__vert">${g.kategori} · ${g.caption.slice(0, 26)}</div>
+                <div class="acc-strip__cap">
+                  <div class="flex items-end justify-between gap-3">
+                    <div>
+                      <span class="inline-block px-2 py-0.5 rounded-full bg-[#D9AA34] text-[#052319] text-[10px] font-bold uppercase tracking-wider mb-1.5">${g.kategori}</span>
+                      <div class="font-display font-bold text-lg sm:text-xl text-white leading-snug">${g.caption}</div>
+                    </div>
+                    <button type="button" onclick="event.stopPropagation(); App.openLightbox(${i})" class="pointer-events-auto w-9 h-9 rounded-full bg-white/15 hover:bg-[#D9AA34] hover:text-[#052319] text-white backdrop-blur-md border border-white/25 flex items-center justify-center shrink-0 ui-transition" aria-label="Perbesar foto">
+                      <span class="material-symbols-outlined text-[18px]">zoom_in</span>
+                    </button>
                   </div>
                 </div>
-                <div class="marquee-wrap">
-                  <div class="gal-track-right">
-                    ${[0, 1].map(() => `<div class="flex items-center gap-4 pr-4 shrink-0">${row2.map(renderCard).join('')}</div>`).join('')}
-                  </div>
-                </div>
-                <div class="flex items-center justify-between pt-2">
-                  <label class="inline-flex items-center gap-2.5 text-xs font-medium text-paper-sec cursor-pointer select-none">
-                    <input type="checkbox" onchange="document.getElementById('gal-mq-box').classList.toggle('gal-mq-paused', this.checked)" class="accent-[#094A34] w-4 h-4 rounded cursor-pointer" />
-                    <span>Jeda animasi</span>
-                  </label>
-                  <span class="text-xs text-paper-muted">Klik foto untuk memperbesar</span>
-                </div>
-              </div>`;
-          })()}
+              </div>
+            `).join('')}
+          </div>
 
           <!-- Quiet Social Documentary Strip -->
-          <div class="mt-10 rounded-xl bg-paper-bg border hairline p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="mt-10 rounded-2xl bg-white/[0.05] border border-white/10 p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div class="space-y-1">
-              <div class="text-sm font-medium text-paper-ink">Arsip video keberangkatan kloter di <span class="font-mono">${S_.handle}</span></div>
-              <p class="text-xs text-paper-sec">Rekaman manasik, pelepasan jemaah Cilegon, dan suasana ibadah harian diperbarui melalui kanal resmi berikut.</p>
+              <div class="text-sm font-medium text-white">Arsip video keberangkatan kloter di <span class="font-mono text-[#F5D378]">${S_.handle}</span></div>
+              <p class="text-xs text-white/65">Rekaman manasik, pelepasan jemaah Cilegon, dan suasana ibadah harian diperbarui melalui kanal resmi berikut.</p>
             </div>
             <div class="flex flex-wrap gap-2 shrink-0">
               ${[
@@ -1042,7 +961,7 @@
                 { k: 'tiktok', name: 'TikTok', url: S_.tiktok },
                 { k: 'fb', name: 'Facebook', url: S_.facebook }
               ].map((s) => `
-                <a href="${s.url}" target="_blank" rel="noopener" class="btn-press h-9 px-3.5 rounded-lg bg-paper-card hover:bg-paper-raised border hairline text-xs font-medium text-paper-ink inline-flex items-center gap-2 ui-transition">
+                <a href="${s.url}" target="_blank" rel="noopener" class="btn-press h-9 px-3.5 rounded-full bg-white/10 hover:bg-[#D9AA34] hover:text-[#052319] border border-white/15 text-xs font-medium text-white inline-flex items-center gap-2 ui-transition">
                   <span class="text-paper-muted">${icon(s.k, 'w-4 h-4')}</span>
                   <span>${s.name}</span>
                 </a>`).join('')}
@@ -1191,11 +1110,16 @@
   // =========================================================================
   // 2. KATALOG / PAKET UMROH PAGE (Video Frame 00:02: Emerald Banner + 3-Col Filter)
   // =========================================================================
+  let catalogViewMode = 'kartu'; // kartu | daftar
+  let catalogSort = 'termurah';
+  let faqCategory = 'Administrasi';
+  let artikelSearch = '';
+
   function renderCatalog() {
     const programs = [...new Set(state.packages.map((p) => p.program || p.kategori))];
     const months = [...new Map(state.packages.filter((p) => p.status !== 'arsip').map((p) => [p.bulan, p.bulan_label.replace(/ \((Awal|Akhir)\)/, '')])).entries()];
 
-    const filtered = state.packages.filter((p) => {
+    let filtered = state.packages.filter((p) => {
       if (p.status === 'arsip') return false;
       if (catalogFilter.category !== 'Semua' && p.program !== catalogFilter.category && p.kategori !== catalogFilter.category) return false;
       if (catalogFilter.month !== 'Semua' && p.bulan !== catalogFilter.month) return false;
@@ -1207,79 +1131,116 @@
       }
       return true;
     });
+    if (catalogSort === 'termurah') filtered.sort((a, b) => (a.status === 'berangkat' ? 1 : 0) - (b.status === 'berangkat' ? 1 : 0) || a.harga_quad - b.harga_quad);
+    else if (catalogSort === 'termahal') filtered.sort((a, b) => (a.status === 'berangkat' ? 1 : 0) - (b.status === 'berangkat' ? 1 : 0) || b.harga_quad - a.harga_quad);
+    else filtered.sort((a, b) => (a.status === 'berangkat' ? 1 : 0) - (b.status === 'berangkat' ? 1 : 0));
 
     return `
-      <!-- Emerald Hero Banner (Matching video 00:02) -->
-      <section class="relative bg-brand text-white overflow-hidden">
-        <div class="max-w-[1440px] mx-auto px-6 lg:px-8 py-14 pb-24 grid lg:grid-cols-12 items-center gap-8">
-          <div class="lg:col-span-7 space-y-4">
-            <div class="font-mono text-xs text-brand-gold">${BRAND.izin}</div>
-            <h1 class="font-display font-bold text-3xl sm:text-5xl text-white leading-tight">
-              Hadir di Kota Cilegon, Banten untuk Ibadah Keluarga
-            </h1>
-            <p class="text-sm sm:text-base text-white/80 max-w-xl">
-              Kunjungi kantor resmi Yalla Tour &amp; Travel di Bagendung, Cilegon atau pilih jadwal keberangkatan 2026–2027 langsung di bawah ini.
-            </p>
-            <div class="flex flex-wrap gap-2 pt-1 text-xs">
-              <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/20">Kota Cilegon</span>
-              <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/20">Serang &amp; Banten</span>
-              <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/20">Konsultasi Online Nasional</span>
+      <!-- Exact Rahmah-Style Paket Umroh Header + Multi-Filter Card (Screenshot 2) -->
+      <section class="bg-[#F5F7F4] pt-24 pb-16">
+        <div class="max-w-[1160px] mx-auto px-5 sm:px-6 lg:px-8 space-y-8">
+          <div class="space-y-2">
+            <div class="text-[11px] font-mono uppercase tracking-widest text-[#094A34] font-semibold">✦ Katalog Resmi · ${BRAND.izin}</div>
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-paper-ink">Harga &amp; Paket Umroh 2026–2027</h1>
+            <p class="text-sm text-paper-sec max-w-2xl">Pilih kloter keberangkatan resmi Yalla Tour &amp; Travel dari Cilegon &amp; Banten dengan filter maskapai, program, dan bulan keberangkatan.</p>
+          </div>
+
+          <!-- White Multi-Filter Search Card (Exact Screenshot 2) -->
+          <div class="bg-white rounded-2xl border border-black/[0.07] shadow-[0_6px_26px_rgba(0,0,0,0.04)] p-5 sm:p-6 space-y-4">
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-paper-ink mb-1.5">Cari Paket</label>
+              <div class="relative">
+                <span class="material-symbols-outlined text-[18px] text-paper-muted absolute left-3.5 top-1/2 -translate-y-1/2">search</span>
+                <input
+                  type="text"
+                  value="${catalogFilter.query}"
+                  oninput="App.setFilter('query', this.value)"
+                  placeholder="Cari paket: judul, maskapai, hotel, atau bulan... (mis. Ramadhan, Saudia, Februari)"
+                  class="w-full h-11 pl-10 pr-4 rounded-xl bg-[#F5F7F4] border border-black/10 text-sm text-paper-ink focus:outline-none focus:border-[#B8861B]"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-paper-muted mb-1">Maskapai</label>
+                <select onchange="App.setFilter('price', this.value)" class="w-full h-10 px-3 rounded-xl bg-white border border-black/10 text-xs font-medium text-paper-ink focus:outline-none focus:border-[#B8861B] cursor-pointer">
+                  <option value="Semua" ${catalogFilter.price === 'Semua' ? 'selected' : ''}>Semua maskapai</option>
+                  <option value="Saudia" ${catalogFilter.price === 'Saudia' ? 'selected' : ''}>Saudia Airlines</option>
+                  <option value="Oman Air" ${catalogFilter.price === 'Oman Air' ? 'selected' : ''}>Oman Air</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-paper-muted mb-1">Program</label>
+                <select onchange="App.setFilter('category', this.value)" class="w-full h-10 px-3 rounded-xl bg-white border border-black/10 text-xs font-medium text-paper-ink focus:outline-none focus:border-[#B8861B] cursor-pointer">
+                  <option value="Semua" ${catalogFilter.category === 'Semua' ? 'selected' : ''}>Semua program</option>
+                  ${programs.map((pr) => `<option value="${pr}" ${catalogFilter.category === pr ? 'selected' : ''}>${pr}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-paper-muted mb-1">Bulan Keberangkatan</label>
+                <select onchange="App.setFilter('month', this.value)" class="w-full h-10 px-3 rounded-xl bg-white border border-black/10 text-xs font-medium text-paper-ink focus:outline-none focus:border-[#B8861B] cursor-pointer">
+                  <option value="Semua" ${catalogFilter.month === 'Semua' ? 'selected' : ''}>Semua bulan</option>
+                  ${months.map(([v, l]) => `<option value="${v}" ${catalogFilter.month === v ? 'selected' : ''}>${l}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-paper-muted mb-1">Urutkan</label>
+                <select onchange="App.setCatalogSort(this.value)" class="w-full h-10 px-3 rounded-xl bg-white border border-black/10 text-xs font-medium text-paper-ink focus:outline-none focus:border-[#B8861B] cursor-pointer">
+                  <option value="termurah" ${catalogSort === 'termurah' ? 'selected' : ''}>Termurah</option>
+                  <option value="termahal" ${catalogSort === 'termahal' ? 'selected' : ''}>Termahal</option>
+                  <option value="default" ${catalogSort === 'default' ? 'selected' : ''}>Jadwal terdekat</option>
+                </select>
+              </div>
             </div>
           </div>
-          <div class="hidden lg:block lg:col-span-5">
-            <div class="rounded-2xl overflow-hidden border border-white/15 h-60">
-              <img src="assets/galeri/makkah-masjidil-haram.jpg" alt="Paket Umroh Yalla Tour" class="w-full h-full object-cover" />
+
+          <!-- Count + View Switcher (Daftar / Kartu) -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="text-xs text-paper-sec"><strong class="text-paper-ink">${filtered.length} paket tersedia</strong> · Jadwal resmi 2026–2027</div>
+            <div class="inline-flex items-center gap-1 p-1 rounded-full bg-white border border-black/10 shadow-xs">
+              <button type="button" onclick="App.setCatalogViewMode('daftar')" class="h-8 px-3.5 rounded-full text-xs font-semibold inline-flex items-center gap-1.5 ui-transition ${catalogViewMode === 'daftar' ? 'bg-[#052017] text-[#F5D378]' : 'text-paper-sec hover:text-paper-ink'}">
+                <span class="material-symbols-outlined text-[15px]">view_list</span><span>Daftar</span>
+              </button>
+              <button type="button" onclick="App.setCatalogViewMode('kartu')" class="h-8 px-3.5 rounded-full text-xs font-semibold inline-flex items-center gap-1.5 ui-transition ${catalogViewMode === 'kartu' ? 'bg-[#052017] text-[#F5D378]' : 'text-paper-sec hover:text-paper-ink'}">
+                <span class="material-symbols-outlined text-[15px]">grid_view</span><span>Kartu</span>
+              </button>
             </div>
           </div>
-        </div>
-      </section>
 
-      <!-- Floating 3-Column Filter Bar (Matching video 00:02) -->
-      <section class="max-w-5xl mx-auto px-6 -mt-12 relative z-20">
-        <div class="bg-white rounded-2xl shadow-float border hairline p-3 grid grid-cols-1 sm:grid-cols-4 gap-3 items-center">
-          <div class="px-3 py-1.5">
-            <label class="block text-xs text-paper-muted">Keberangkatan</label>
-            <select onchange="App.setFilter('month', this.value)" class="w-full text-sm font-medium text-paper-ink bg-transparent focus:outline-none cursor-pointer mt-0.5">
-              <option value="Semua" ${catalogFilter.month === 'Semua' ? 'selected' : ''}>Semua Bulan</option>
-              ${months.map(([v, l]) => `<option value="${v}" ${catalogFilter.month === v ? 'selected' : ''}>${l}</option>`).join('')}
-            </select>
-          </div>
-          <div class="px-3 py-1.5 sm:border-l hairline">
-            <label class="block text-xs text-paper-muted">Program</label>
-            <select onchange="App.setFilter('category', this.value)" class="w-full text-sm font-medium text-paper-ink bg-transparent focus:outline-none cursor-pointer mt-0.5">
-              <option value="Semua" ${catalogFilter.category === 'Semua' ? 'selected' : ''}>Semua Program</option>
-              ${programs.map((pr) => `<option value="${pr}" ${catalogFilter.category === pr ? 'selected' : ''}>${pr}</option>`).join('')}
-            </select>
-          </div>
-          <div class="px-3 py-1.5 sm:border-l hairline">
-            <label class="block text-xs text-paper-muted">Maskapai</label>
-            <select onchange="App.setFilter('price', this.value)" class="w-full text-sm font-medium text-paper-ink bg-transparent focus:outline-none cursor-pointer mt-0.5">
-              <option value="Semua" ${catalogFilter.price === 'Semua' ? 'selected' : ''}>Semua Maskapai</option>
-              <option value="Saudia" ${catalogFilter.price === 'Saudia' ? 'selected' : ''}>Saudia</option>
-              <option value="Oman Air" ${catalogFilter.price === 'Oman Air' ? 'selected' : ''}>Oman Air</option>
-            </select>
-          </div>
-          <button onclick="App.resetFilter()" class="h-11 px-4 rounded-lg bg-brand hover:bg-brand-hover text-white text-sm font-medium ui-transition">
-            Temukan Sekarang
-          </button>
+          ${filtered.length === 0 ? `
+            <div class="bg-white rounded-2xl p-12 text-center border hairline space-y-3">
+              <p class="text-sm font-medium text-paper-ink">Tidak ada kloter yang sesuai dengan filter di atas</p>
+              <button onclick="App.resetFilter()" class="h-9 px-4 rounded-full bg-[#D9AA34] text-[#052017] text-xs font-bold">Reset Filter</button>
+            </div>
+          ` : catalogViewMode === 'daftar' ? `
+            <div class="space-y-3">
+              ${filtered.map((pkg) => `
+                <div class="bg-white rounded-2xl border border-black/[0.06] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs hover:border-[#E5B03B]/50 ui-transition">
+                  <div class="flex items-center gap-4">
+                    <img src="${pkg.gambar}" alt="${pkg.judul}" class="w-16 h-16 rounded-xl object-cover shrink-0" />
+                    <div>
+                      <div class="text-[11px] font-mono text-[#094A34] font-semibold">${pkg.bulan_label} · ${pkg.durasi} · ${pkg.maskapai}</div>
+                      <div class="font-display font-bold text-base text-paper-ink">${pkg.judul}</div>
+                      <div class="text-xs text-paper-muted">${pkg.hotel_makkah} · ${pkg.hotel_madinah}</div>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between sm:justify-end gap-4">
+                    <div class="text-right">
+                      <div class="text-[10px] text-paper-muted uppercase">Biaya Quad</div>
+                      <div class="font-mono font-bold text-base text-paper-ink tabular-nums">${S.formatRp(pkg.harga_quad)}</div>
+                    </div>
+                    <button onclick="App.openBookingModal('${pkg.id}')" class="h-9 px-4 rounded-full bg-[#D9AA34] hover:bg-[#E5BA4A] text-[#052017] text-xs font-bold ui-transition">Pilih Paket</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              ${filtered.map((pkg) => renderPackageCard(pkg)).join('')}
+            </div>
+          `}
         </div>
-      </section>
-
-      <section class="max-w-[1440px] mx-auto px-6 lg:px-8 py-14">
-        <div class="text-center mb-10">
-          <h2 class="font-display font-bold text-2xl sm:text-3xl text-brand">Program Umroh Bersama Yalla Tour &amp; Travel</h2>
-          <p class="text-sm text-paper-sec mt-1">Rasakan kenyamanan dalam menjalankan ibadah umroh bersama keluarga</p>
-        </div>
-
-        ${filtered.length === 0 ? `
-          <div class="bg-white rounded-xl p-12 text-center border hairline">
-            <p class="text-sm font-medium text-paper-ink">Tidak ada kloter yang sesuai dengan filter di atas</p>
-          </div>
-        ` : `
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            ${filtered.map((pkg) => renderPackageCard(pkg)).join('')}
-          </div>
-        `}
       </section>
     `;
   }
@@ -1290,7 +1251,7 @@
   function renderSosialPage() {
     const S_ = BRAND.sosmed;
     return `
-      <section class="bg-white border-b hairline py-14">
+      <section class="bg-[#F5F7F4] border-b hairline pt-28 pb-14">
         <div class="max-w-[1440px] mx-auto px-6 lg:px-8">
           <div class="text-xs text-paper-muted mb-10">
             <button onclick="App.navigate('home')" class="hover:text-brand">Beranda</button> / <span class="text-paper-ink font-medium">Sosial Media</span>
@@ -1369,43 +1330,63 @@
   // 2C. ARTIKEL PAGE (Video Frame 00:06: Search + Featured Card + Grid)
   // =========================================================================
   function renderArtikelPage() {
-    const feat = state.articles[0];
-    const rest = state.articles.slice(1);
+    const list = (state.articles || []).filter((a) => !artikelSearch || `${a.judul} ${a.ringkasan}`.toLowerCase().includes(artikelSearch.toLowerCase()));
     return `
-      <section class="bg-white py-14">
-        <div class="max-w-[1440px] mx-auto px-6 lg:px-8 space-y-10">
-          <div>
-            <div class="text-xs text-paper-muted mb-4">
-              <button onclick="App.navigate('home')" class="hover:text-brand">Beranda</button> / <span class="text-paper-ink font-medium">Berita &amp; Artikel</span>
+      <!-- Exact Rahmah-Style Curved Golden-Amber Wave Header (Screenshot 6) -->
+      <section class="relative bg-gradient-to-b from-[#094A34] to-[#052017] text-white pt-28 pb-24 text-center overflow-hidden">
+        <div class="max-w-3xl mx-auto px-6 space-y-4 relative z-10">
+          <span class="inline-block px-4 py-1 rounded-full bg-white/20 backdrop-blur-xs text-xs font-semibold text-white">Artikel Yalla Tour &amp; Travel</span>
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl text-white tracking-tight">Artikel Yalla Tour &amp; Travel</h1>
+          <p class="text-sm sm:text-base text-white/90 max-w-xl mx-auto leading-relaxed">
+            Kami rangkum artikel pilihan seputar persiapan jamaah, administrasi &amp; dokumen, kesehatan, dan panduan ibadah umroh dalam satu halaman yang rapi.
+          </p>
+        </div>
+        <!-- Convex White Arch Curve -->
+        <svg class="absolute bottom-0 inset-x-0 w-full h-12 sm:h-16 text-white" viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0,70 Q720,0 1440,70 L1440,70 L0,70 Z" fill="#FFFFFF"/></svg>
+      </section>
+
+      <section class="bg-white py-12">
+        <div class="max-w-[1160px] mx-auto px-5 sm:px-6 lg:px-8 space-y-8">
+          <!-- Search & Sort Bar (Exact Screenshot 6) -->
+          <div class="rounded-2xl bg-white border border-black/[0.08] shadow-[0_6px_24px_rgba(0,0,0,0.04)] p-4 grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+            <div class="md:col-span-7">
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-paper-muted mb-1">Cari Artikel</label>
+              <input value="${artikelSearch}" oninput="App.setArtikelSearch(this.value)" placeholder="Judul, kategori, atau topik (mis. paspor, ramadhan, doa)" class="w-full h-10 px-3.5 rounded-xl bg-[#F5F7F4] border border-black/10 text-xs text-paper-ink focus:outline-none focus:border-[#B8861B]" />
             </div>
-            <h1 class="font-display font-bold text-3xl sm:text-4xl text-brand">Berita &amp; Artikel</h1>
-            <p class="text-sm text-paper-sec mt-1">Panduan, tips, dan kabar terbaru seputar umroh, manasik, serta jadwal keberangkatan Yalla Tour &amp; Travel</p>
+            <div class="md:col-span-3">
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-paper-muted mb-1">Urutkan</label>
+              <select class="w-full h-10 px-3 rounded-xl bg-white border border-black/10 text-xs font-medium text-paper-ink">
+                <option>Terbaru</option>
+                <option>Terpopuler</option>
+              </select>
+            </div>
+            <div class="md:col-span-2">
+              <button type="button" onclick="App.render()" class="w-full h-10 rounded-full bg-[#094A34] hover:bg-[#0D6144] text-white text-xs font-bold ui-transition">Terapkan</button>
+            </div>
           </div>
 
-          <!-- Featured Big Horizontal Card (Matching video 00:06) -->
-          ${feat ? `
-          <article class="rounded-2xl bg-paper-bg border hairline overflow-hidden grid lg:grid-cols-12">
-            <div class="lg:col-span-5 h-64 lg:h-auto">
-              <img src="${feat.gambar}" alt="${feat.judul}" class="w-full h-full object-cover" />
-            </div>
-            <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-center space-y-3">
-              <div class="flex items-center gap-3 text-xs">
-                <span class="px-2.5 py-1 rounded-md bg-brand-tint text-brand font-medium">Panduan Utama</span>
-                <span class="font-mono text-paper-muted">${feat.tanggal}</span>
-              </div>
-              <h2 class="font-display font-bold text-2xl sm:text-3xl text-paper-ink leading-snug">${feat.judul}</h2>
-              <p class="text-sm text-paper-sec leading-relaxed">${feat.ringkasan}</p>
-            </div>
-          </article>` : ''}
+          <div class="text-xs text-paper-muted">Menampilkan <strong class="text-paper-ink">1–${list.length}</strong> dari <strong class="text-paper-ink">${list.length}</strong> artikel.</div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            ${rest.map((art) => `
-              <article class="rounded-xl bg-paper-card border hairline overflow-hidden flex flex-col">
-                <div class="h-44"><img src="${art.gambar}" alt="${art.judul}" loading="lazy" class="w-full h-full object-cover" /></div>
-                <div class="p-5 flex-1 flex flex-col gap-2">
-                  <div class="font-mono text-xs text-paper-muted">${art.tanggal}</div>
-                  <h3 class="font-display font-bold text-lg text-paper-ink leading-snug">${art.judul}</h3>
-                  <p class="text-sm text-paper-sec leading-relaxed">${art.ringkasan}</p>
+            ${list.map((art) => `
+              <article onclick="App.openArticleModal('${art.id}')" class="group cursor-pointer rounded-2xl bg-white border border-black/[0.07] overflow-hidden shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col">
+                <div class="relative h-48 bg-[#093828] overflow-hidden">
+                  <img src="${art.gambar}" alt="${art.judul}" loading="lazy" class="w-full h-full object-cover opacity-55 group-hover:scale-105 transition-transform duration-500" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-[#052017]/95 via-[#052017]/40 to-transparent"></div>
+                  <div class="absolute top-3 left-3 right-3 flex items-center justify-between">
+                    <span class="px-2.5 py-0.5 rounded-full bg-black/55 border border-white/15 text-white text-[10px] font-semibold">Umroh &amp; Ibadah</span>
+                    <span class="w-7 h-7 rounded-lg bg-white p-1 flex items-center justify-center"><img src="assets/logo-yalla-transparent.png" alt="" class="w-full h-full object-contain" /></span>
+                  </div>
+                  <div class="absolute bottom-3.5 left-4 right-4 space-y-1">
+                    <span class="inline-block px-2 py-0.5 rounded bg-[#E5B03B] text-[#052017] text-[9px] font-extrabold uppercase">Panduan Umroh</span>
+                    <h3 class="font-display font-bold text-base text-white leading-snug">${art.judul}</h3>
+                  </div>
+                </div>
+                <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+                  <div class="space-y-1.5">
+                    <div class="font-mono text-[11px] text-paper-muted">${art.tanggal}</div>
+                    <p class="text-xs text-paper-sec leading-relaxed">${art.ringkasan}</p>
+                  </div>
                 </div>
               </article>
             `).join('')}
@@ -1416,38 +1397,65 @@
   }
 
   // =========================================================================
-  // 2D. TENTANG KAMI PAGE (Video Frame 00:08)
+  // 2D. TENTANG KAMI PAGE (Exact Rahmah Screenshot 8: 2-Col Editorial + Gold-Bracket Framed Photo)
   // =========================================================================
   function renderTentangPage() {
     return `
-      <section class="bg-white py-14">
-        <div class="max-w-[1440px] mx-auto px-6 lg:px-8 space-y-14">
-          <div class="text-xs text-paper-muted">
-            <button onclick="App.navigate('home')" class="hover:text-brand">Beranda</button> / <span class="text-paper-ink font-medium">Tentang Kami</span>
-          </div>
-
-          <div class="text-center max-w-3xl mx-auto space-y-3">
-            <div class="font-mono text-xs text-brand">Tentang Kami · ${BRAND.izin}</div>
-            <h1 class="font-display font-bold text-3xl sm:text-4xl text-paper-ink leading-tight">
-              Spesialis Umroh Keluarga di Banten dengan Pelayanan Amanah
-            </h1>
-            <p class="text-base text-paper-sec leading-relaxed">
-              Yalla Tour &amp; Travel hadir untuk mendampingi keluarga di Cilegon, Serang, dan seluruh Banten menunaikan ibadah umroh dengan jadwal jelas, legalitas resmi Kemenag RI, dan bimbingan sesuai sunnah.
-            </p>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
-            <div class="p-6 rounded-xl bg-paper-bg border hairline text-center space-y-1">
-              <div class="font-mono text-2xl font-medium text-brand">SK 912015012055</div>
-              <div class="text-xs text-paper-sec">Izin Resmi PPIU Kemenag RI</div>
+      <section class="bg-[#F5F7F4] pt-28 pb-20">
+        <div class="max-w-[1160px] mx-auto px-5 sm:px-6 lg:px-8 space-y-16">
+          <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <!-- Left Copy -->
+            <div class="lg:col-span-6 space-y-5">
+              <div class="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-[#094A34] font-semibold">
+                <span class="material-symbols-outlined text-[14px]">verified</span>
+                <span>Tentang Kami</span>
+              </div>
+              <h1 class="font-display font-extrabold text-4xl sm:text-5xl text-paper-ink leading-[1.08] tracking-tight">
+                Kenali Lebih Dekat<br />
+                <span class="text-[#094A34]">Tentang Kami</span>
+              </h1>
+              <div class="space-y-3.5 text-sm text-paper-sec leading-relaxed">
+                <p>Yalla Tour &amp; Travel adalah travel umroh resmi berizin PPIU di Kota Cilegon, Banten yang hadir dengan biaya transparan, pelayanan amanah, dan bimbingan ibadah yang memudahkan keluarga dari pendaftaran hingga kembali ke tanah air.</p>
+                <p>Kami beroperasi resmi di bawah izin <strong class="text-paper-ink">${BRAND.izin}</strong> dengan kantor pelayanan langsung di <strong class="text-paper-ink">${BRAND.alamat}</strong>.</p>
+                <p>Umroh sendiri, bersama pasangan, umroh bareng keluarga besar, hingga rombongan khusus lansia: Yalla Tour &amp; Travel hadir sebagai solusi perjalanan ibadah umroh untuk seluruh masyarakat Banten.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <a href="${waLink('Assalamualaikum Admin Yalla Tour & Travel, saya ingin konsultasi tentang jadwal umroh')}" target="_blank" rel="noopener" class="btn-press h-11 px-6 rounded-full bg-gradient-to-r from-[#E5B03B] to-[#C9911A] hover:opacity-95 text-[#052017] text-xs font-extrabold inline-flex items-center gap-2 shadow-sm ui-transition">
+                  <span>Konsultasi Sekarang</span>
+                </a>
+                <button type="button" onclick="App.goSection('galeri')" class="btn-press h-11 px-6 rounded-full bg-white hover:bg-paper-raised border border-black/10 text-paper-ink text-xs font-bold ui-transition">
+                  Lihat Perjalanan Kami
+                </button>
+              </div>
             </div>
-            <div class="p-6 rounded-xl bg-paper-bg border hairline text-center space-y-1">
-              <div class="font-mono text-2xl font-medium text-brand">9 Kloter</div>
-              <div class="text-xs text-paper-sec">Jadwal Keberangkatan 2026–2027</div>
-            </div>
-            <div class="p-6 rounded-xl bg-paper-bg border hairline text-center space-y-1">
-              <div class="font-mono text-2xl font-medium text-brand">Kota Cilegon</div>
-              <div class="text-xs text-paper-sec">Kantor Pelayanan &amp; Manasik</div>
+
+            <!-- Right Framed Photo Card with Gold Corner Brackets (Exact Screenshot 8) -->
+            <div class="lg:col-span-6">
+              <div class="relative p-3">
+                <!-- Decorative Gold Corner Brackets -->
+                <span class="pointer-events-none absolute top-0 left-0 w-7 h-7 border-t-2 border-l-2 border-[#E5B03B] rounded-tl-xl"></span>
+                <span class="pointer-events-none absolute top-0 right-0 w-7 h-7 border-t-2 border-r-2 border-[#E5B03B] rounded-tr-xl"></span>
+                <span class="pointer-events-none absolute bottom-0 left-0 w-7 h-7 border-b-2 border-l-2 border-[#E5B03B] rounded-bl-xl"></span>
+                <span class="pointer-events-none absolute bottom-0 right-0 w-7 h-7 border-b-2 border-r-2 border-[#E5B03B] rounded-br-xl"></span>
+
+                <div class="relative rounded-3xl overflow-hidden bg-[#052017] border border-black/10 shadow-[0_20px_50px_rgba(0,0,0,0.14)] h-[430px]">
+                  <img src="assets/galeri/yalla-rombongan-keluarga-tanah-suci.jpg" alt="Rombongan Jemaah Yalla Tour & Travel" class="w-full h-full object-cover" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/15"></div>
+
+                  <!-- Top-Right Stat Pill -->
+                  <div class="absolute top-4 right-4 rounded-2xl bg-white/95 backdrop-blur-md px-4 py-3 shadow-lg text-left">
+                    <div class="font-display font-extrabold text-2xl text-[#094A34] leading-none">9+ Kloter</div>
+                    <div class="text-[11px] text-paper-sec mt-1 leading-tight">Jadwal resmi<br />2026–2027</div>
+                  </div>
+
+                  <!-- Bottom White Story Overlay Card -->
+                  <div class="absolute bottom-4 left-4 right-4 rounded-2xl bg-white/95 backdrop-blur-md p-5 shadow-lg space-y-1.5">
+                    <div class="text-[10px] font-mono font-bold uppercase tracking-widest text-[#094A34]">— YALLA TOUR &amp; TRAVEL</div>
+                    <div class="font-display font-bold text-lg text-paper-ink leading-snug">Sebuah Perjalanan, di Balik Setiap Perjalanan Jamaah</div>
+                    <p class="text-xs text-paper-sec">Travel umroh Banten yang bertumbuh dari amanah, pengalaman, dan komitmen melayani tamu Allah dengan lebih rapi.</p>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -1458,34 +1466,285 @@
   }
 
   // =========================================================================
-  // 2E. FAQ PAGE
+  // 2E. FAQ PAGE (Exact Rahmah Screenshot 1: Curved Golden Wave + Category Tabs + 2-Col Plus Cards)
   // =========================================================================
   function renderFaqPage() {
-    const faqs = [
-      { q: 'Apakah Yalla Tour & Travel berizin resmi Kemenag RI?', a: `Ya, kami beroperasi dengan izin resmi ${BRAND.izin} dan terdaftar dalam sistem SISKOPATUH.` },
-      { q: 'Berapa minimal DP untuk mengunci seat?', a: 'DP kunci seat mulai Rp 5.000.000 per jemaah dengan batas waktu unggah bukti DP 48 jam.' },
-      { q: 'Apakah bisa cicilan sebelum keberangkatan?', a: 'Bisa. Seluruh cicilan tercatat di Portal Jemaah dan langsung menerbitkan kuitansi PDF resmi setelah diverifikasi CS.' },
-      { q: 'Di mana lokasi kantor dan pelaksanaan manasik?', a: `Kantor kami berlokasi di ${BRAND.alamat}. Tersedia pula bimbingan manasik online via Zoom.` }
-    ];
+    const allFaqs = {
+      Administrasi: [
+        { q: 'Apakah Yalla Tour & Travel berizin resmi Kemenag RI?', a: `Ya, kami beroperasi dengan izin resmi ${BRAND.izin} dan terdaftar dalam sistem pengawasan SISKOPATUH Kementerian Agama RI.` },
+        { q: 'Berapa minimal DP untuk mengunci seat keberangkatan?', a: 'DP kunci seat mulai Rp 5.000.000 per jemaah dengan batas waktu unggah bukti DP 48 jam.' },
+        { q: 'Apakah biaya paket bisa dicicil sebelum keberangkatan?', a: 'Bisa. Seluruh cicilan tercatat rapi dan setiap pembayaran yang diverifikasi langsung menerbitkan kuitansi resmi.' },
+        { q: 'Kapan batas waktu maksimal pelunasan biaya umroh?', a: 'Pelunasan biaya umroh paling lambat H-30 sebelum tanggal keberangkatan kloter.' }
+      ],
+      Dokumen: [
+        { q: 'Apa saja dokumen utama yang wajib disiapkan?', a: 'Paspor aktif minimal 6 bulan sebelum keberangkatan, KTP, Kartu Keluarga (KK), buku nikah (suami-istri), dan pas foto latar putih.' },
+        { q: 'Apakah Yalla Tour membantu pembuatan atau perpanjangan paspor?', a: 'Ya, tim kami di Cilegon siap membantu panduan syarat dan surat rekomendasi untuk pembuatan/perpanjangan paspor di Imigrasi.' }
+      ],
+      Perlengkapan: [
+        { q: 'Perlengkapan apa saja yang sudah termasuk dalam paket?', a: 'Koper bagasi, koper kabin, tas selempang, kain ihram / mukena, syal identitas Yalla, buku panduan doa, dan air zamzam sesuai ketentuan maskapai.' },
+        { q: 'Di mana pelaksanaan manasik sebelum berangkat?', a: `Manasik dilaksanakan secara tatap muka di kantor resmi kami (${BRAND.alamat}) serta tersedia sesi online bagi jemaah luar kota.` }
+      ]
+    };
+    const items = allFaqs[faqCategory] || allFaqs.Administrasi;
+
     return `
-      <section class="bg-white py-14">
-        <div class="max-w-4xl mx-auto px-6 lg:px-8 space-y-8">
-          <div>
-            <div class="text-xs text-paper-muted mb-4">
-              <button onclick="App.navigate('home')" class="hover:text-brand">Beranda</button> / <span class="text-paper-ink font-medium">FAQ</span>
-            </div>
-            <h1 class="font-display font-bold text-3xl sm:text-4xl text-brand">Pertanyaan yang Sering Diajukan</h1>
+      <!-- Exact Rahmah-Style Curved Golden-Amber Wave Header (Screenshot 1) -->
+      <section class="relative bg-gradient-to-b from-[#094A34] to-[#052017] text-white pt-28 pb-24 text-center overflow-hidden">
+        <div class="max-w-3xl mx-auto px-6 space-y-4 relative z-10">
+          <span class="inline-block px-4 py-1 rounded-full bg-white/20 backdrop-blur-xs text-xs font-semibold text-white">Pertanyaan Umum</span>
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-white leading-tight tracking-tight">
+            Pertanyaan yang Sering Ditanyakan Oleh Para Calon Jamaah Umroh
+          </h1>
+        </div>
+        <svg class="absolute bottom-0 inset-x-0 w-full h-12 sm:h-16 text-white" viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0,70 Q720,0 1440,70 L1440,70 L0,70 Z" fill="#FFFFFF"/></svg>
+      </section>
+
+      <section class="bg-white py-12 pb-20">
+        <div class="max-w-[1060px] mx-auto px-5 sm:px-6 lg:px-8 space-y-8">
+          <!-- Category Pill Tabs -->
+          <div class="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-full bg-[#F5F1E8]">
+            ${['Administrasi', 'Dokumen', 'Perlengkapan'].map((cat) => `
+              <button type="button" onclick="App.setFaqCategory('${cat}')" class="h-9 px-5 rounded-full text-xs font-bold ui-transition ${faqCategory === cat ? 'bg-[#094A34] text-white shadow-xs' : 'text-paper-sec hover:text-paper-ink'}">
+                ${cat}
+              </button>
+            `).join('')}
           </div>
-          <div class="space-y-3">
-            ${faqs.map((f, i) => `
-              <details ${i === 0 ? 'open' : ''} class="bg-paper-bg rounded-xl border hairline px-5 py-4">
-                <summary class="text-sm font-medium text-paper-ink cursor-pointer flex items-center justify-between gap-4">
+
+          <div class="space-y-1">
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-paper-ink">${faqCategory}</h2>
+            <p class="text-xs sm:text-sm text-paper-sec">Pertanyaan umum seputar ${faqCategory.toLowerCase()} dan prosedur resmi Yalla Tour &amp; Travel.</p>
+          </div>
+
+          <!-- 2-Column Rounded FAQ Accordion Cards with Gold + Icon -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${items.map((f, i) => `
+              <details ${i === 0 ? 'open' : ''} class="group bg-[#FDFBF7] rounded-2xl border border-black/[0.07] px-5 py-4 self-start shadow-xs">
+                <summary class="text-sm font-bold text-paper-ink cursor-pointer flex items-center justify-between gap-4 list-none">
                   <span>${f.q}</span>
-                  <span class="material-symbols-outlined text-[18px] text-paper-muted shrink-0">expand_more</span>
+                  <span class="w-7 h-7 rounded-full bg-[#FDF6E3] text-[#094A34] flex items-center justify-center shrink-0 font-bold text-base group-open:rotate-45 transition-transform">+</span>
                 </summary>
-                <p class="text-sm text-paper-sec mt-3 leading-relaxed">${f.a}</p>
+                <p class="text-xs sm:text-sm text-paper-sec mt-3 pt-3 border-t hairline leading-relaxed">${f.a}</p>
               </details>
             `).join('')}
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
+  // =========================================================================
+  // 2F. KERJASAMA / PROCUREMENT PAGE (Exact Screenshot 1)
+  // =========================================================================
+  function renderKerjasamaPage() {
+    return `
+      <!-- Dark Obsidian Grid Hero with Floating Daftar Kebutuhan Card -->
+      <section class="relative bg-[#052017] text-white pt-32 pb-24 overflow-hidden" style="background-image: linear-gradient(rgba(229,176,59,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(229,176,59,0.05) 1px, transparent 1px); background-size: 48px 48px;">
+        <div class="pointer-events-none absolute right-0 top-1/4 w-[460px] h-[460px] rounded-full bg-[#E5B03B]/15 blur-3xl"></div>
+        <div class="relative z-10 max-w-[1160px] mx-auto px-5 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-[#E5B03B] font-semibold">
+              <span class="material-symbols-outlined text-[15px]">inventory_2</span>
+              <span>Procurement · Vendor Perlengkapan</span>
+            </div>
+            <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[52px] text-white leading-[1.08] tracking-tight">
+              Tawarkan Perlengkapan Jamaah Anda <span class="text-[#E5B03B]">ke Yalla Tour &amp; Travel</span>
+            </h1>
+            <p class="text-sm sm:text-base text-white/75 leading-relaxed max-w-xl">
+              Kami mencari produsen, konveksi, distributor, dan percetakan untuk perlengkapan jamaah umroh di Banten &amp; nasional — dari koper dan kain ihram sampai buku panduan doa. Kirim profil usaha dan harga penawaran Anda lewat formulir di bawah.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button type="button" onclick="document.getElementById('form-vendor').scrollIntoView({behavior:'smooth'})" class="btn-press h-11 px-6 rounded-full bg-gradient-to-r from-[#E5B03B] to-[#C9911A] text-[#052017] text-xs font-extrabold shadow-[0_8px_24px_rgba(229,176,59,0.3)] ui-transition">
+                Ajukan Penawaran
+              </button>
+              <button type="button" onclick="document.getElementById('kebutuhan-vendor').scrollIntoView({behavior:'smooth'})" class="btn-press h-11 px-6 rounded-full bg-white/5 hover:bg-white/15 border border-white/20 text-white text-xs font-semibold ui-transition">
+                Lihat Kebutuhan Kami
+              </button>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-2 text-[11px] text-white/75">
+              <span class="px-3 py-1.5 rounded-full bg-white/[0.05] border border-white/10">• Satu formulir untuk beberapa barang</span>
+              <span class="px-3 py-1.5 rounded-full bg-white/[0.05] border border-white/10">• Harga, MOQ, dan lead time</span>
+              <span class="px-3 py-1.5 rounded-full bg-white/[0.05] border border-white/10">• Ditinjau tim procurement Yalla</span>
+            </div>
+          </div>
+
+          <!-- Right Floating Daftar Kebutuhan Jamaah Card -->
+          <div class="lg:col-span-5">
+            <div class="rounded-3xl bg-[#083023]/95 border border-[#E5B03B]/30 shadow-[0_24px_60px_rgba(0,0,0,0.6)] p-6 space-y-5 lg:rotate-1">
+              <div class="flex items-center gap-3 pb-4 border-b border-white/10">
+                <span class="w-10 h-10 rounded-xl bg-[#E5B03B]/15 border border-[#E5B03B]/35 text-[#F5D378] flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]">deployed_code</span>
+                </span>
+                <div>
+                  <div class="font-display font-bold text-base text-white">Daftar Kebutuhan Jamaah</div>
+                  <div class="text-[11px] text-white/55">Perlengkapan setiap keberangkatan kloter</div>
+                </div>
+              </div>
+              <div class="space-y-3.5 text-xs">
+                ${[
+                  { k: 'Koper & Tas', v: '4 barang' },
+                  { k: 'Busana Ibadah', v: '5 barang' },
+                  { k: 'Kenyamanan Perjalanan', v: '3 barang' },
+                  { k: 'Cetakan & Buku Doa', v: '1 barang' }
+                ].map((r) => `
+                  <div class="flex items-center justify-between py-1.5 border-b border-white/[0.06]">
+                    <span class="inline-flex items-center gap-2 text-white/90"><span class="text-[#E5B03B]">✓</span>${r.k}</span>
+                    <span class="font-mono font-bold text-[#F5D378]">${r.v}</span>
+                  </div>
+                `).join('')}
+              </div>
+              <div class="text-[11px] text-white/50">Penawaran ditinjau langsung oleh tim operasional Yalla Tour Cilegon</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kebutuhan & Form Penawaran -->
+      <section id="kebutuhan-vendor" class="bg-[#F5F7F4] py-20">
+        <div class="max-w-[1060px] mx-auto px-5 sm:px-6 lg:px-8 space-y-14">
+          <div class="space-y-2">
+            <div class="text-[11px] font-mono uppercase tracking-widest text-[#094A34] font-semibold">✦ Kebutuhan Kami</div>
+            <h2 class="font-display font-extrabold text-3xl text-paper-ink">Perlengkapan yang Kami Siapkan untuk Jamaah</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            ${[
+              { n: '01', title: 'Koper & Tas', items: ['Koper bagasi 24 inch & kabin 20 inch', 'Tas paspor & selempang', 'Tas serut sandal', 'Tote bag branding Yalla Tour'] },
+              { n: '02', title: 'Busana Ibadah', items: ['Kain ihram + sabuk', 'Mukena & bergo putih', 'Baju batik seragam Yalla', 'Syal identitas rombongan'] },
+              { n: '03', title: 'Kenyamanan Perjalanan', items: ['Bantal leher perjalanan', 'Masker & hand sanitizer kit', 'Lanyard / ID Card holder'] },
+              { n: '04', title: 'Cetakan & Panduan', items: ['Buku panduan manasik & doa harian', 'Stiker koper & tag bagasi kloter'] }
+            ].map((c) => `
+              <div class="rounded-2xl bg-white border border-black/[0.07] p-6 space-y-3 shadow-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-display font-bold text-lg text-paper-ink">${c.title}</span>
+                  <span class="font-mono text-xs font-bold text-black/20">${c.n}</span>
+                </div>
+                <ul class="space-y-1.5 text-xs text-paper-sec">
+                  ${c.items.map((it) => `<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#D9AA34]"></span><span>${it}</span></li>`).join('')}
+                </ul>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Form Penawaran Vendor (Direct ke WhatsApp Resmi Yalla) -->
+          <div id="form-vendor" class="rounded-3xl bg-white border border-black/[0.08] shadow-[0_10px_34px_rgba(0,0,0,0.05)] p-6 sm:p-8 space-y-6">
+            <div>
+              <div class="text-[11px] font-mono uppercase tracking-widest text-[#094A34] font-semibold">✦ Formulir Penawaran</div>
+              <h3 class="font-display font-extrabold text-2xl text-paper-ink mt-1">Ajukan Penawaran Vendor</h3>
+            </div>
+            <form onsubmit="App.submitVendorOffer(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+              <div><label class="block font-semibold text-paper-ink mb-1">Nama Perusahaan / Usaha</label><input id="vnd-nama" required placeholder="Contoh: Konveksi Berkah Banten" class="w-full h-10 px-3.5 rounded-xl bg-[#F5F7F4] border border-black/10 text-paper-ink" /></div>
+              <div><label class="block font-semibold text-paper-ink mb-1">Nomor WhatsApp PIC</label><input id="vnd-wa" required placeholder="08xxxxxxxxxx" class="w-full h-10 px-3.5 rounded-xl bg-[#F5F7F4] border border-black/10 font-mono text-paper-ink" /></div>
+              <div><label class="block font-semibold text-paper-ink mb-1">Kategori Barang / Layanan</label><select id="vnd-kat" class="w-full h-10 px-3.5 rounded-xl bg-[#F5F7F4] border border-black/10 text-paper-ink"><option>Koper & Tas</option><option>Busana Ibadah</option><option>Kenyamanan Perjalanan</option><option>Cetakan & Buku Doa</option><option>Vendor Operasional (Tiket/Hotel/Handling)</option></select></div>
+              <div><label class="block font-semibold text-paper-ink mb-1">Estimasi Harga &amp; MOQ</label><input id="vnd-moq" required placeholder="Contoh: Rp 185.000/set · MOQ 50 pcs" class="w-full h-10 px-3.5 rounded-xl bg-[#F5F7F4] border border-black/10 text-paper-ink" /></div>
+              <div class="sm:col-span-2"><label class="block font-semibold text-paper-ink mb-1">Detail Penawaran &amp; Lokasi Workshop</label><textarea id="vnd-ket" rows="3" required placeholder="Jelaskan spesifikasi bahan, lead time produksi, dan link katalog..." class="w-full p-3.5 rounded-xl bg-[#F5F7F4] border border-black/10 text-paper-ink resize-none"></textarea></div>
+              <div class="sm:col-span-2">
+                <button type="submit" class="btn-press h-11 px-7 rounded-full bg-gradient-to-r from-[#E5B03B] to-[#C9911A] text-[#052017] text-xs font-extrabold inline-flex items-center gap-2 shadow-sm ui-transition">
+                  ${icon('wa', 'w-4 h-4')}
+                  <span>Kirim Penawaran ke Tim Yalla</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
+  function openArticleModal(artId) {
+    const art = (state.articles || []).find((a) => a.id === artId);
+    if (!art) return;
+    openModal(`
+      <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border hairline">
+        <div class="relative h-56 sm:h-64 bg-[#052017] overflow-hidden">
+          <img src="${art.gambar}" alt="${art.judul}" class="w-full h-full object-cover opacity-75" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#052017]/95 via-[#052017]/35 to-transparent"></div>
+          <button type="button" onclick="App.closeModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/50 hover:bg-black/75 text-white flex items-center justify-center ui-transition" aria-label="Tutup">
+            <span class="material-symbols-outlined text-[18px]">close</span>
+          </button>
+          <div class="absolute bottom-5 left-6 right-6 space-y-1.5">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#E5B03B] text-[#052017] text-[10px] font-extrabold uppercase">Panduan Umroh · ${art.tanggal}</span>
+            <h2 class="font-display font-bold text-xl sm:text-2xl text-white leading-snug">${art.judul}</h2>
+          </div>
+        </div>
+        <div class="p-6 sm:p-7 space-y-4 text-sm text-paper-sec leading-relaxed">
+          <p class="font-medium text-paper-ink">${art.ringkasan}</p>
+          <p>Tim pembimbing dan CS <strong>Yalla Tour &amp; Travel (${BRAND.izin})</strong> di Bagendung, Kota Cilegon siap membantu calon jemaah dan keluarga dari Banten mulai dari pengecekan paspor, persiapan berkas visa, jadwal manasik tatap muka/online, hingga kepulangan dengan tenang.</p>
+          <div class="rounded-2xl bg-[#F5F7F4] border hairline p-4 text-xs space-y-1.5">
+            <div class="font-bold text-paper-ink">Butuh panduan pribadi untuk rencana ibadah keluarga Anda?</div>
+            <div>Kantor resmi: ${BRAND.alamat} · Hotline ${BRAND.hotline}</div>
+          </div>
+          <div class="flex flex-wrap gap-2.5 pt-2">
+            <a href="${waLink('Assalamualaikum Admin Yalla, saya baru membaca artikel "' + art.judul + '" dan ingin konsultasi umroh 2026-2027')}" target="_blank" rel="noopener" class="btn-press h-10 px-5 rounded-full bg-brand hover:bg-brand-hover text-white text-xs font-bold inline-flex items-center gap-2 ui-transition">
+              ${icon('wa', 'w-4 h-4')}
+              <span>Konsultasi via WhatsApp</span>
+            </a>
+            <button type="button" onclick="App.closeModal(); App.goSection('jadwal')" class="h-10 px-5 rounded-full bg-[#F5F7F4] hover:bg-paper-raised border hairline text-paper-ink text-xs font-semibold ui-transition">
+              Lihat Jadwal 2026–2027
+            </button>
+          </div>
+        </div>
+      </div>
+    `);
+  }
+
+  function submitVendorOffer(e) {
+    e.preventDefault();
+    const nama = ($('vnd-nama')?.value || '').trim();
+    const wa = ($('vnd-wa')?.value || '').trim();
+    const kat = ($('vnd-kat')?.value || '').trim();
+    const moq = ($('vnd-moq')?.value || '').trim();
+    const ket = ($('vnd-ket')?.value || '').trim();
+    const msg = `Assalamualaikum Tim Procurement Yalla Tour & Travel,\n\nSaya mengajukan penawaran vendor:\n• Usaha: ${nama}\n• WA PIC: ${wa}\n• Kategori: ${kat}\n• Harga & MOQ: ${moq}\n• Keterangan: ${ket}`;
+    window.open(waLink(msg), '_blank', 'noopener');
+    toast('Membuka WhatsApp dengan draf penawaran vendor Anda');
+  }
+
+  // =========================================================================
+  // 2G. YALLA MILES & ALUMNI PAGE (Gold 3D Card from Video 01:36)
+  // =========================================================================
+  function renderMilesPage() {
+    return `
+      <section class="relative bg-[#052017] text-white pt-32 pb-24 overflow-hidden">
+        <div class="pointer-events-none absolute right-0 top-16 w-[420px] h-[420px] rounded-full bg-[#E5B03B]/20 blur-3xl"></div>
+        <div class="relative z-10 max-w-[1160px] mx-auto px-5 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-6 space-y-5">
+            <div class="text-[11px] font-mono uppercase tracking-widest text-[#E5B03B] font-semibold">✦ Khusus Alumni &amp; Mitra Yalla Tour</div>
+            <h1 class="font-display font-extrabold text-4xl sm:text-5xl text-white leading-[1.08]">
+              Ajak. Dapat.<br /><span class="text-[#E5B03B]">Berangkat Lagi.</span>
+            </h1>
+            <p class="text-sm sm:text-base text-white/75 leading-relaxed">
+              Program Yalla Miles khusus untuk alumni jemaah dan mitra syiar di Banten. Ajak keluarga atau kerabat menunaikan umroh bersama Yalla Tour &amp; Travel, pilih hadiahnya: <strong class="text-white">Komisi Tunai</strong> atau <strong class="text-white">Tabungan Miles Umroh</strong>.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <a href="${waLink('Assalamualaikum Admin Yalla, saya ingin mendaftar program Yalla Miles & Kemitraan Alumni')}" target="_blank" rel="noopener" class="btn-press h-11 px-6 rounded-full bg-gradient-to-r from-[#E5B03B] to-[#C9911A] text-[#052017] text-xs font-extrabold inline-flex items-center gap-2">
+                <span>Daftar Mitra / Alumni</span>
+                <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </a>
+              <button type="button" onclick="App.goSection('jadwal')" class="btn-press h-11 px-6 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-semibold">
+                Lihat Jadwal 2026–2027
+              </button>
+            </div>
+          </div>
+
+          <!-- Right 3D Gold Member Card -->
+          <div class="lg:col-span-6 flex justify-center">
+            <div class="w-full max-w-md rounded-3xl bg-gradient-to-br from-[#F3C862] via-[#C9911A] to-[#7A530C] p-6 sm:p-7 text-[#052017] shadow-[0_24px_60px_rgba(229,176,59,0.28)] border border-white/30 space-y-8">
+              <div class="flex items-center justify-between">
+                <div class="font-display font-extrabold text-lg">Yalla Miles</div>
+                <span class="px-2.5 py-1 rounded-full bg-[#052017]/15 text-[10px] font-mono font-bold uppercase">ALUMNI RESMI</span>
+              </div>
+              <div class="font-mono text-lg tracking-[0.22em] font-bold opacity-85">•••• •••• •••• 2027</div>
+              <div class="flex items-end justify-between">
+                <div>
+                  <div class="text-[10px] uppercase opacity-70">Pemegang Kartu</div>
+                  <div class="font-display font-bold text-base">Keluarga Alumni Banten</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-[10px] uppercase opacity-70">Komisi / Pax</div>
+                  <div class="font-mono font-bold text-sm">Rp 1.000.000</div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -3341,6 +3600,124 @@
     targets.forEach((el) => scrollRevealObserver.observe(el));
   }
 
+  let alumniSlideIdx = 0;
+  function navAlumniSlide(dir) {
+    const rev = ensureReviewsState();
+    const total = rev.items.length || 1;
+    alumniSlideIdx = (alumniSlideIdx + dir + total) % total;
+    render();
+  }
+
+  function renderAlumniShowcase() {
+    const rev = ensureReviewsState();
+    const items = rev.items;
+    const total = items.length;
+    const idx = Math.min(alumniSlideIdx, Math.max(0, total - 1));
+    const cur = items[idx] || items[0];
+    const storyPhotos = [
+      'assets/galeri/yalla-rombongan-keluarga-tanah-suci.jpg',
+      'assets/galeri/yalla-keberangkatan-bandara.jpg',
+      'assets/galeri/yalla-ihram-pelataran-kabah.jpg',
+      'assets/galeri/yalla-doa-haru-kesyukuran.jpg'
+    ];
+    const activePhoto = cur.avatar || storyPhotos[idx % storyPhotos.length];
+
+    return `
+      <section id="ulasan" class="bg-[#F5F7F4] py-20 border-b hairline">
+        <div class="max-w-[1160px] mx-auto px-5 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-12 space-y-2">
+            <div class="text-[11px] font-mono uppercase tracking-widest text-[#094A34] font-semibold">✦ Testimoni Jamaah</div>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-paper-ink">Pengalaman Nyata dari Alumni Umroh</h2>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <!-- Left: Vertical Story / Reels Portrait Card (Matching rahmahtravel.id 00:17–00:21) -->
+            <div class="lg:col-span-5">
+              <div class="relative h-[430px] sm:h-[480px] rounded-3xl overflow-hidden bg-[#052017] border border-black/10 shadow-[0_16px_40px_rgba(0,0,0,0.12)]">
+                <img src="${activePhoto}" alt="Testimoni ${cur.nama}" class="w-full h-full object-cover object-center transition-all duration-500" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-black/35"></div>
+                <div class="absolute top-4 left-4 right-4 flex items-center justify-between">
+                  <span class="px-3 py-1 rounded-full bg-black/50 backdrop-blur-md border border-white/15 text-[11px] font-mono text-[#F5D378]">@yalla.tourtravel</span>
+                  <span class="px-2.5 py-1 rounded-full bg-[#D9AA34] text-[#052017] text-[10px] font-bold uppercase">Alumni Resmi</span>
+                </div>
+                <div class="absolute bottom-5 left-5 right-5 space-y-3">
+                  <div class="text-white">
+                    <div class="font-display font-bold text-lg leading-tight">${cur.nama}</div>
+                    <div class="text-xs text-white/75">${cur.asal}</div>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    ${items.map((_, i) => `
+                      <button type="button" onclick="App.navAlumniSlide(${i - idx})" aria-label="Testimoni ${i + 1}" class="h-1.5 rounded-full transition-all ${i === idx ? 'w-7 bg-[#E5B03B]' : 'w-2 bg-white/40 hover:bg-white/70'}"></button>
+                    `).join('')}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: "Apa Kata Mereka?" Carousel Card + Instagram Link Pill -->
+            <div class="lg:col-span-7 flex flex-col justify-between gap-4">
+              <div class="flex-1 rounded-3xl bg-white border border-black/[0.06] p-7 sm:p-8 shadow-[0_10px_32px_rgba(0,0,0,0.05)] flex flex-col justify-between gap-6">
+                <div class="space-y-4">
+                  <div class="flex items-start justify-between gap-4">
+                    <div>
+                      <h3 class="font-display font-bold text-2xl text-paper-ink">Apa Kata Mereka?</h3>
+                      <p class="text-xs text-paper-sec mt-1">Cerita nyata dari keluarga jemaah Banten &amp; Cilegon yang telah menunaikan ibadah bersama Yalla Tour &amp; Travel.</p>
+                    </div>
+                  </div>
+
+                  <!-- Carousel Arrows & Counter -->
+                  <div class="flex items-center gap-3 pt-1">
+                    <button type="button" onclick="App.navAlumniSlide(-1)" class="w-9 h-9 rounded-full border border-black/10 hover:border-[#B8861B] hover:bg-[#FDF6E3] text-paper-ink flex items-center justify-center ui-transition" aria-label="Sebelumnya">
+                      <span class="material-symbols-outlined text-[18px]">chevron_left</span>
+                    </button>
+                    <span class="font-mono text-xs font-semibold text-paper-sec tabular-nums">${idx + 1} / ${total}</span>
+                    <button type="button" onclick="App.navAlumniSlide(1)" class="w-9 h-9 rounded-full border border-black/10 hover:border-[#B8861B] hover:bg-[#FDF6E3] text-paper-ink flex items-center justify-center ui-transition" aria-label="Berikutnya">
+                      <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+                    </button>
+                  </div>
+
+                  <!-- Quote Text -->
+                  <div class="pt-2">
+                    <div class="text-3xl font-display text-[#E5B03B] leading-none mb-2">“</div>
+                    <p class="text-sm sm:text-base text-paper-ink leading-relaxed">${cur.teks}</p>
+                  </div>
+                </div>
+
+                <!-- Author Footer -->
+                <div class="pt-4 border-t hairline flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <img src="${activePhoto}" alt="${cur.nama}" class="w-11 h-11 rounded-full object-cover ring-2 ring-[#FDF6E3]" />
+                    <div>
+                      <div class="text-sm font-bold text-paper-ink">${cur.nama}</div>
+                      <div class="text-xs text-paper-muted">${cur.asal}</div>
+                    </div>
+                  </div>
+                  <span class="rt__stars" aria-label="5 dari 5 bintang">${renderStarsSvg(cur.rating || 5)}</span>
+                </div>
+              </div>
+
+              <!-- Bottom Instagram CTA Pill Card (Exact video 00:21) -->
+              <a href="${BRAND.sosmed.instagram}" target="_blank" rel="noopener" class="group rounded-2xl bg-white hover:bg-[#FDF6E3] border border-black/[0.06] hover:border-[#E5B03B]/45 px-5 py-4 shadow-xs flex items-center justify-between gap-4 ui-transition">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white flex items-center justify-center shrink-0">
+                    <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                  </div>
+                  <div>
+                    <div class="text-xs sm:text-sm font-bold text-paper-ink">Lihat semua testimoni</div>
+                    <div class="text-[11px] text-paper-muted">Cerita jemaah lainnya di Instagram ${BRAND.sosmed.handle}</div>
+                  </div>
+                </div>
+                <span class="w-9 h-9 rounded-full bg-[#FDF6E3] text-[#094A34] group-hover:bg-[#D9AA34] group-hover:text-[#052017] flex items-center justify-center shrink-0 ui-transition">
+                  <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
   const STAR_PATH = '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>';
   let showReviewForm = false;
 
@@ -3537,6 +3914,8 @@
     artikel: 'Panduan & Artikel Persiapan Umroh | Yalla Tour & Travel',
     tentang: 'Tentang Kami & Legalitas Kemenag RI | Yalla Tour & Travel Cilegon',
     faq: 'FAQ Layanan & Syarat Umroh Banten | Yalla Tour & Travel',
+    kerjasama: 'Kerjasama & Procurement Vendor Perlengkapan | Yalla Tour & Travel',
+    miles: 'Yalla Miles & Program Alumni Umroh | Yalla Tour & Travel',
     portal: 'Portal Jemaah | Yalla Tour & Travel',
     agen: 'Dashboard Agen | Yalla Tour & Travel',
     ops: 'Panel Operasional & Admin | Yalla Tour & Travel'
@@ -3552,6 +3931,8 @@
     else if (currentView === 'artikel') root.innerHTML = renderArtikelPage();
     else if (currentView === 'tentang') root.innerHTML = renderTentangPage();
     else if (currentView === 'faq') root.innerHTML = renderFaqPage();
+    else if (currentView === 'kerjasama') root.innerHTML = renderKerjasamaPage();
+    else if (currentView === 'miles') root.innerHTML = renderMilesPage();
     else if (currentView === 'portal') root.innerHTML = renderJemaahPortal();
     else if (currentView === 'agen') root.innerHTML = renderAgenDashboard();
     else if (currentView === 'ops') root.innerHTML = renderOpsDashboard();
@@ -3559,9 +3940,131 @@
     initScrollReveal(root);
   }
 
+  function toggleDarkDrawer(open) {
+    const el = $('dark-drawer');
+    if (!el) return;
+    el.classList.toggle('hidden', !open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+
+  function drawerGo(view) {
+    toggleDarkDrawer(false);
+    if (view === 'catalog') openCatalog('Semua');
+    else navigate(view);
+  }
+
+  function drawerSection(id) {
+    toggleDarkDrawer(false);
+    goSection(id);
+  }
+
+  let userPausedMusic = false;
+  function syncMusicUI(playing) {
+    nasheedPlaying = playing;
+    const eq = $('nasheed-eq');
+    const lbl = $('nasheed-lbl');
+    if (eq) eq.classList.toggle('is-playing', playing);
+    if (lbl) lbl.textContent = playing ? 'Bersenja Gurau' : 'Musik';
+  }
+
+  function getBgAudio() {
+    const el = $('bg-music-el');
+    if (el && !el.dataset.bound) {
+      el.dataset.bound = '1';
+      el.volume = 0.6;
+      el.addEventListener('play', () => syncMusicUI(true));
+      el.addEventListener('pause', () => syncMusicUI(false));
+    }
+    return el;
+  }
+
+  function toggleNasheed() {
+    const el = getBgAudio();
+    if (!el) return;
+    if (el.paused || el.muted) {
+      userPausedMusic = false;
+      el.muted = false;
+      el.play().then(() => syncMusicUI(true)).catch(() => {});
+    } else {
+      userPausedMusic = true;
+      el.pause();
+      syncMusicUI(false);
+    }
+  }
+
+  function initInstantAutoplayMusic() {
+    const el = getBgAudio();
+    if (!el) return;
+    // Pre-warm muted playback so decoder is already running at 0ms latency
+    el.muted = false;
+    el.play().then(() => {
+      syncMusicUI(true);
+    }).catch(() => {
+      // Browser autoplay policy requires 1 user gesture before unmuted audio:
+      // Keep audio running muted in background so unmuting on first tap is 0ms instant!
+      el.muted = true;
+      el.play().catch(() => {});
+      syncMusicUI(false);
+      const unlock = () => {
+        if (userPausedMusic) return;
+        el.muted = false;
+        el.play().then(() => syncMusicUI(true)).catch(() => {});
+        ['pointerdown', 'mousedown', 'touchstart', 'click', 'keydown'].forEach((ev) => window.removeEventListener(ev, unlock, true));
+      };
+      ['pointerdown', 'mousedown', 'touchstart', 'click', 'keydown'].forEach((ev) => window.addEventListener(ev, unlock, { capture: true, passive: true }));
+    });
+  }
+
+  const FOMO_ITEMS = [
+    { nama: 'Keluarga H. Rahmat (Cilegon)', pkg: 'Umroh Keluarga 9H · Saudia', harga: 'Rp 32.500.000' },
+    { nama: 'Ibu Hj. Siti Khadijah (Serang)', pkg: 'Umroh Ramadhan 12H · Saudia', harga: 'Rp 33.900.000' },
+    { nama: 'Bapak H. Hendra & Istri (Cilegon)', pkg: 'Umroh Akhir Tahun 14H · Saudia', harga: 'Rp 35.000.000' },
+    { nama: 'Keluarga Ust. Fajar (Tangerang)', pkg: 'Umroh Keluarga 9H · Oman Air', harga: 'Rp 32.500.000' }
+  ];
+  let fomoIndex = 0;
+
+  function dismissFomo() {
+    fomoDismissed = true;
+    const pop = $('fomo-popup');
+    if (pop) pop.classList.add('is-hidden');
+  }
+
+  function startFomoLoop() {
+    const showNext = () => {
+      if (fomoDismissed || currentView !== 'home') return;
+      const pop = $('fomo-popup');
+      if (!pop) return;
+      const item = FOMO_ITEMS[fomoIndex % FOMO_ITEMS.length];
+      fomoIndex += 1;
+      if ($('fomo-name')) $('fomo-name').textContent = item.nama;
+      if ($('fomo-pkg')) $('fomo-pkg').textContent = item.pkg;
+      if ($('fomo-price')) $('fomo-price').textContent = item.harga;
+      pop.classList.remove('is-hidden');
+      setTimeout(() => {
+        if (pop) pop.classList.add('is-hidden');
+      }, 6500);
+    };
+    setTimeout(showNext, 4500);
+    setInterval(showNext, 18000);
+  }
+
   global.App = {
     navigate,
     mobileNavGo,
+    toggleDarkDrawer,
+    drawerGo,
+    drawerSection,
+    toggleNasheed,
+    dismissFomo,
+    selectAccStrip,
+    setPriceMonthFilter,
+    navAlumniSlide,
+    setCatalogViewMode: (m) => { catalogViewMode = m; render(); },
+    setCatalogSort: (s) => { catalogSort = s; render(); },
+    setFaqCategory: (c) => { faqCategory = c; render(); },
+    setArtikelSearch: (q) => { artikelSearch = q; render(); },
+    openArticleModal,
+    submitVendorOffer,
     goSection,
     setGalleryFilter: (c) => { galleryFilter = c; render(); },
     openLightbox,
@@ -3636,4 +4139,6 @@
     currentView = 'ops';
   }
   render();
+  initInstantAutoplayMusic();
+  startFomoLoop();
 })(window);
