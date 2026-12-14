@@ -1081,7 +1081,7 @@
 
           <div class="lg:col-span-6 min-h-[320px] bg-paper-raised border-t lg:border-t-0 lg:border-l hairline">
             <iframe title="Peta Kantor Yalla Tour & Travel Cilegon" class="w-full h-full min-h-[320px] border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-              src="https://maps.google.com/maps?q=${encodeURIComponent('Bagendung, Cilegon, Banten 42419')}&z=15&output=embed"></iframe>
+              src="https://maps.google.com/maps?cid=7125118595003536711&z=17&ie=UTF8&iwloc=B&output=embed"></iframe>
           </div>
         </div>
       </section>

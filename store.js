@@ -14,7 +14,7 @@
     hotline: '0857-1620-1997',
     wa: '6285716201997',
     alamat: 'Link. Curug Sekolah, RT.02/RW.01, Bagendung, Kec. Cilegon, Kota Cilegon, Banten 42419',
-    maps: 'https://www.google.com/maps/search/?api=1&query=Link.+Curug+Sekolah+Bagendung+Cilegon+Banten+42419',
+    maps: 'https://maps.app.goo.gl/wuKxFHHCYYi6fQ4G9?g_st=ac',
     sosmed: {
       instagram: 'https://www.instagram.com/yalla.tourtravel/',
       tiktok: 'https://www.tiktok.com/@yalla.tourtravel',
@@ -318,7 +318,7 @@
       hotline: '0857-1620-1997',
       wa: '6285716201997',
       alamat: 'Link. Curug Sekolah, RT.02/RW.01, Bagendung, Kec. Cilegon, Kota Cilegon, Banten 42419',
-      maps: 'https://www.google.com/maps/search/?api=1&query=Link.+Curug+Sekolah+Bagendung+Cilegon+Banten+42419',
+      maps: 'https://maps.app.goo.gl/wuKxFHHCYYi6fQ4G9?g_st=ac',
       sosmed: {
         instagram: 'https://www.instagram.com/yalla.tourtravel/',
         tiktok: 'https://www.tiktok.com/@yalla.tourtravel',
