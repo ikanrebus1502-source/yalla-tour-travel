@@ -651,23 +651,25 @@
       ${renderPriceTable()}
 
       <!-- 11. #faq — SEBELUM ANDA MENDAFTAR -->
-      <section id="faq" class="max-w-[1440px] mx-auto px-6 lg:px-8 pb-20">
-        <div class="grid lg:grid-cols-12 gap-10">
-          <div class="lg:col-span-4 space-y-3">
-            <div class="text-xs text-brand font-medium">Pertanyaan umum</div>
-            <h2 class="font-display font-normal text-3xl sm:text-4xl text-paper-ink">FAQ layanan umroh Cilegon &amp; Banten.</h2>
-            <p class="text-sm text-paper-sec leading-relaxed">Masih ada pertanyaan lain mengenai jadwal keluarga atau rombongan? Hubungi Admin kami kapan saja.</p>
-          </div>
-          <div class="lg:col-span-8 space-y-2">
-            ${faqs.map((f, i) => `
-              <details ${i === 0 ? 'open' : ''} class="bg-paper-card rounded-xl border hairline px-5 py-4">
-                <summary class="text-sm font-medium text-paper-ink cursor-pointer flex items-center justify-between gap-4">
-                  <span>${f.q}</span>
-                  <span class="material-symbols-outlined text-[18px] text-paper-muted shrink-0">expand_more</span>
-                </summary>
-                <p class="text-sm text-paper-sec mt-3 leading-relaxed">${f.a}</p>
-              </details>
-            `).join('')}
+      <section id="faq" class="bg-[#052017] py-20">
+        <div class="max-w-[1440px] mx-auto px-6 lg:px-8">
+          <div class="grid lg:grid-cols-12 gap-10">
+            <div class="lg:col-span-4 space-y-3">
+              <div class="text-xs text-[#E5B03B] font-semibold tracking-wide">Pertanyaan umum</div>
+              <h2 class="font-display font-semibold text-3xl sm:text-4xl text-white leading-tight">FAQ layanan umroh Cilegon &amp; Banten</h2>
+              <p class="text-sm text-[#D2E2DA] leading-relaxed">Masih ada pertanyaan lain mengenai jadwal keluarga atau rombongan? Hubungi Admin kami kapan saja.</p>
+            </div>
+            <div class="lg:col-span-8 space-y-2.5">
+              ${faqs.map((f, i) => `
+                <details ${i === 0 ? 'open' : ''} class="bg-white rounded-xl border border-white/10 px-5 py-4 shadow-sm">
+                  <summary class="text-sm font-semibold text-[#0B2E1E] cursor-pointer flex items-center justify-between gap-4">
+                    <span>${f.q}</span>
+                    <span class="material-symbols-outlined text-[18px] text-[#4A5D54] shrink-0">expand_more</span>
+                  </summary>
+                  <p class="text-sm text-[#3F5249] mt-3 leading-relaxed">${f.a}</p>
+                </details>
+              `).join('')}
+            </div>
           </div>
         </div>
       </section>
@@ -755,15 +757,15 @@
     };
 
     return `
-      <section id="jadwal" class="bg-paper-raised/55 border-y hairline py-20">
+      <section id="jadwal" class="bg-[#F5F7F4] border-y border-black/[0.08] py-20">
         <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-6">
             <div>
-              <div class="inline-flex items-center gap-2 font-mono text-xs text-paper-muted mb-2">
+              <div class="inline-flex items-center gap-2 font-mono text-xs text-[#4A5D54] font-medium mb-2">
                 ${statusDot('ok')}
                 <span>Jadwal resmi brosur · ${BRAND.izin}</span>
               </div>
-              <h2 class="font-display font-normal text-3xl sm:text-4xl text-paper-ink">Biaya &amp; jadwal keberangkatan umroh 2026–2027</h2>
+              <h2 class="font-display font-semibold text-3xl sm:text-4xl text-[#0B2E1E] leading-tight">Biaya &amp; jadwal keberangkatan umroh 2026–2027</h2>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <a href="assets/jadwal-2026-2027.jpg" download="Jadwal-Umroh-Yalla-2026-2027.jpg" class="btn-press h-9 px-3.5 rounded-full bg-paper-card hover:bg-white border hairline text-xs font-medium text-paper-ink inline-flex items-center gap-2 ui-transition">
@@ -910,8 +912,8 @@
             }).join('')}
           </div>
 
-          <p class="text-xs text-paper-muted mt-4">
-            Biaya per jemaah sekamar berempat (Quad) sesuai brosur resmi dan sewaktu-waktu dapat menyesuaikan kebijakan maskapai atau hotel. Klik nama program untuk rincian itinerary atau langsung klik <strong>Pilih paket</strong>.
+          <p class="text-xs text-[#4A5D54] mt-4 leading-relaxed">
+            Biaya per jemaah sekamar berempat (Quad) sesuai brosur resmi dan sewaktu-waktu dapat menyesuaikan kebijakan maskapai atau hotel. Klik nama program untuk rincian itinerary atau langsung klik <strong class="text-[#0B2E1E]">Pilih paket</strong>.
           </p>
         </div>
       </section>
