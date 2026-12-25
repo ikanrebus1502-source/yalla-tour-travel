@@ -2,9 +2,10 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "echo skip-install",
-  "buildCommand": "R=$(pwd); while [ ! -f \"$R/store.js\" ] && [ \"$R\" != / ]; do R=$(dirname \"$R\"); done; echo ROOT=$R; rm -rf dist && mkdir -p dist && cp -R \"$R/index.html\" \"$R/app.js\" \"$R/store.js\" \"$R/robots.txt\" \"$R/sitemap.xml\" \"$R/assets\" dist/",
+  "buildCommand": "R=$(pwd); while [ ! -f \"$R/store.js\" ] && [ \"$R\" != / ]; do R=$(dirname \"$R\"); done; echo ROOT=$R; rm -rf dist && mkdir -p dist && for item in index.html 404.html CNAME app.js store.js robots.txt sitemap.xml assets paket-umroh galeri artikel tentang-kami faq yalla-miles kerjasama; do [ -e \"$R/$item\" ] && cp -R \"$R/$item\" dist/; done",
   "outputDirectory": "dist",
   "cleanUrls": true,
+  "trailingSlash": true,
   "headers": [
     {
       "source": "/(.*)",
@@ -13,6 +14,20 @@
         { "key": "X-Frame-Options", "value": "DENY" },
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
         { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+      ]
+    },
+    {
+      "source": "/sitemap.xml",
+      "headers": [
+        { "key": "Content-Type", "value": "application/xml; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    },
+    {
+      "source": "/robots.txt",
+      "headers": [
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
       ]
     },
     {

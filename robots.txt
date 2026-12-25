@@ -4,4 +4,4 @@ Disallow: /admin/
 Disallow: /ops/
 Disallow: /api/
 
-Sitemap: https://yalla-tour-travel.vercel.app/sitemap.xml
+Sitemap: https://yallatourtrevel.my.id/sitemap.xml

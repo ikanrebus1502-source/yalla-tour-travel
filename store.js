@@ -10,6 +10,7 @@
   const BRAND = {
     nama: 'Yalla Tour & Travel',
     tagline: 'Umrohnya Orang Banten',
+    domain: 'https://yallatourtrevel.my.id',
     izin: 'PPIU PT.DPW : SK 912015012055',
     hotline: '0857-1620-1997',
     wa: '6285716201997',
@@ -272,10 +273,62 @@
       { id: 'gy-9', kategori: 'Makkah', caption: 'Momen Bahagia Jemaah Keluarga Yalla di Tanah Suci', img: 'assets/galeri/yalla-momen-bahagia-tanah-suci.jpg' }
     ],
     articles: [
-      { id: 'art-1', tanggal: '04 Des 2026', judul: 'Checklist Dokumen Sebelum Berangkat Umroh', ringkasan: 'Paspor minimal berlaku 6 bulan, KTP, KK, pas foto latar putih, dan buku vaksin meningitis — siapkan sejak awal agar visa lancar.', gambar: 'assets/galeri/ibadah-tilawah.jpg' },
-      { id: 'art-2', tanggal: '29 Nov 2026', judul: 'Memilih Program: Keluarga, Ramadhan, atau Akhir Tahun?', ringkasan: 'Bandingkan durasi 9, 12, 14, dan 17 hari agar sesuai jadwal cuti, liburan sekolah anak, dan target ibadah keluarga.', gambar: 'assets/galeri/makkah-abraj-al-bait.jpg' },
-      { id: 'art-3', tanggal: '21 Nov 2026', judul: 'Keutamaan Umroh di Bulan Ramadhan', ringkasan: 'Umroh di bulan Ramadhan pahalanya setara haji. Simak persiapan fisik dan ruhani agar ibadah lebih khusyuk.', gambar: 'assets/galeri/makkah-thawaf.jpg' },
-      { id: 'art-4', tanggal: '15 Nov 2026', judul: 'Doa-doa Pendek yang Perlu Dihafal Sebelum Umroh', ringkasan: 'Talbiyah, doa memasuki Masjidil Haram, doa di antara Rukun Yamani dan Hajar Aswad — latih bersama keluarga sejak di rumah.', gambar: 'assets/galeri/ibadah-mushaf.jpg' }
+      {
+        id: 'art-1',
+        slug: 'checklist-dokumen-umroh',
+        tanggal: '04 Des 2026',
+        isoDate: '2026-12-04',
+        judul: 'Checklist Dokumen Sebelum Berangkat Umroh',
+        ringkasan: 'Paspor minimal berlaku 6 bulan, KTP, KK, pas foto latar putih, dan buku vaksin meningitis — siapkan sejak awal agar visa lancar.',
+        gambar: 'assets/galeri/ibadah-tilawah.jpg',
+        isi: [
+          'Persiapan dokumen administrasi merupakan langkah paling krusial agar proses penerbitan visa umroh berjalan tepat waktu tanpa kendala menjelang jadwal keberangkatan kloter.',
+          'Pastikan paspor Anda memiliki masa berlaku minimal 6 (enam) bulan dihitung dari tanggal rencana keberangkatan serta memuat nama lengkap yang jelas sesuai KTP dan Kartu Keluarga (KK). Bagi calon jemaah di Cilegon, Serang, Pandeglang, Lebak, maupun Tangerang yang belum memiliki paspor atau masa berlakunya hampir habis, tim CS Yalla Tour & Travel siap menerbitkan surat rekomendasi resmi PPIU untuk pengurusan di Kantor Imigrasi.',
+          'Selain paspor, siapkan scan atau foto jelas KTP, Kartu Keluarga, buku nikah bagi pasangan suami-istri, akta kelahiran bagi anak yang berangkat bersama orang tua, pas foto terbaru berlatar belakang putih (fokus wajah 80%), serta sertifikat vaksinasi sesuai ketentuan kesehatan penerbangan internasional terbaru.'
+        ]
+      },
+      {
+        id: 'art-2',
+        slug: 'memilih-program-umroh',
+        tanggal: '29 Nov 2026',
+        isoDate: '2026-11-29',
+        judul: 'Memilih Program: Keluarga, Ramadhan, atau Akhir Tahun?',
+        ringkasan: 'Bandingkan durasi 9, 12, 14, dan 17 hari agar sesuai jadwal cuti, liburan sekolah anak, dan target ibadah keluarga.',
+        gambar: 'assets/galeri/makkah-abraj-al-bait.jpg',
+        isi: [
+          'Setiap keluarga memiliki kebutuhan waktu dan ritme ibadah yang berbeda. Memilih durasi serta musim keberangkatan yang tepat akan membuat perjalanan ke Tanah Suci terasa jauh lebih tenang bagi orang tua, lansia, maupun anak-anak.',
+          'Program Umroh Keluarga 9 Hari (mulai Rp 32,5 juta bersama Saudia atau Oman Air) sangat ideal bagi pekerja dan keluarga yang menginginkan jadwal ringkas namun tetap khusyuk di Madinah dan Makkah. Sementara itu, Umroh Akhir Tahun 14 Hari (Rp 35 juta) cocok memanfaatkan momen libur panjang sekolah dan cuti akhir tahun dengan waktu iktikaf yang lebih leluasa.',
+          'Bagi jemaah yang merindukan suasana buka puasa, tarawih, dan qiyamullail di Masjidil Haram serta Masjid Nabawi, tersedia pilihan Umroh Ramadhan 12 Hari (Rp 33,9 juta) dan Umroh Akhir Ramadhan 17 Hari (Rp 38,5 juta) untuk mengejar kemuliaan sepuluh malam terakhir.'
+        ]
+      },
+      {
+        id: 'art-3',
+        slug: 'keutamaan-umroh-ramadhan',
+        tanggal: '21 Nov 2026',
+        isoDate: '2026-11-21',
+        judul: 'Keutamaan Umroh di Bulan Ramadhan',
+        ringkasan: 'Umroh di bulan Ramadhan pahalanya setara haji. Simak persiapan fisik dan ruhani agar ibadah lebih khusyuk.',
+        gambar: 'assets/galeri/makkah-thawaf.jpg',
+        isi: [
+          'Dalam hadits shahih riwayat Bukhari dan Muslim disebutkan bahwa menunaikan ibadah umroh di bulan suci Ramadhan memiliki keutamaan pahala yang setara dengan berhaji bersama Rasulullah ﷺ (meskipun tidak menggugurkan kewajiban haji fardhu).',
+          'Karena tingginya antusiasme umat Islam dari seluruh dunia pada bulan Ramadhan, kepadatan pelataran Masjidil Haram dan Masjid Nabawi meningkat signifikan. Oleh sebab itu, persiapan stamina fisik dengan rutin berjalan kaki 30–45 menit setiap hari sejak 1–2 bulan sebelum keberangkatan sangat dianjurkan.',
+          'Selain fisik, jaga pola hidrasi saat berbuka hingga sahur, ikuti bimbingan manasik bersama muthawif Yalla Tour & Travel, dan kunci kuota seat lebih awal (cukup dengan DP mulai Rp 5 juta) mengingat tiket maskapai Saudia Airlines untuk musim Ramadhan selalu cepat penuh.'
+        ]
+      },
+      {
+        id: 'art-4',
+        slug: 'doa-pendek-sebelum-umroh',
+        tanggal: '15 Nov 2026',
+        isoDate: '2026-11-15',
+        judul: 'Doa-doa Pendek yang Perlu Dihafal Sebelum Umroh',
+        ringkasan: 'Talbiyah, doa memasuki Masjidil Haram, doa di antara Rukun Yamani dan Hajar Aswad — latih bersama keluarga sejak di rumah.',
+        gambar: 'assets/galeri/ibadah-mushaf.jpg',
+        isi: [
+          'Menghafal dan memahami arti doa-doa inti sebelum berangkat membantu hati lebih hadir saat menatap Ka’bah untuk pertama kalinya, tanpa terlalu sibuk membolak-balik lembaran buku di tengah keramaian thawaf.',
+          'Mulailah dari bacaan niat ihram umroh saat di miqat (seperti Bir Ali), kalimat Talbiyah ("Labbaikallahumma labbaik..."), doa memasuki masjid dan doa ketika melihat Ka’bah, serta doa sapu jagat ("Rabbana atina fid-dunya hasanah...") yang disunnahkan dibaca di antara Rukun Yamani dan Hajar Aswad pada setiap putaran thawaf.',
+          'Jangan khawatir bila belum hafal seluruh doa panjang: dalam pelaksanaan ibadah di Tanah Suci, seluruh jemaah Yalla Tour & Travel dibekali buku panduan doa saku serta dibimbing langsung langkah demi langkah oleh muthawif berpengalaman.'
+        ]
+      }
     ]
   };
 
@@ -294,6 +347,12 @@
       if (raw) {
         const parsed = JSON.parse(raw);
         const merged = Object.assign(JSON.parse(JSON.stringify(INITIAL_STATE)), parsed);
+        if (Array.isArray(merged.articles)) {
+          merged.articles = merged.articles.map((art) => {
+            const def = INITIAL_STATE.articles.find((d) => d.id === art.id);
+            return def ? Object.assign({}, def, art, { slug: art.slug || def.slug, isi: art.isi || def.isi }) : art;
+          });
+        }
         syncBrand(merged);
         return merged;
       }

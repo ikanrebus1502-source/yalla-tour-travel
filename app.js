@@ -8,7 +8,8 @@
   S.captureReferral();
 
   let state = S.loadState();
-  let currentView = 'home'; // home | catalog | portal | agen | ops
+  let currentView = 'home'; // home | catalog | sosial | artikel | artikel-detail | tentang | faq | miles | kerjasama | portal | agen | ops
+  let activeArticleSlug = null;
   let catalogFilter = { category: 'Semua', month: 'Semua', price: 'Semua', query: '' };
   let portalTab = 'progres'; // progres | pembayaran | dokumen | manasik | profil
   let opsTab = 'pembayaran'; // paket | galeri | pengaturan | pembayaran | dokumen | kloter | payout | users
@@ -19,6 +20,48 @@
   let fomoDismissed = false;
   let lightboxIndex = 0;
   let selectedBookingId = state.bookings[0] ? state.bookings[0].id : null;
+
+  const SITE_ORIGIN = (BRAND && BRAND.domain) || 'https://yallatourtrevel.my.id';
+  const BASE_PATH = (typeof window !== 'undefined' && window.location.hostname.endsWith('github.io') && window.location.pathname.startsWith('/yalla-tour-travel'))
+    ? '/yalla-tour-travel'
+    : '';
+
+  const VIEW_PATHS = {
+    home: '/',
+    catalog: '/paket-umroh/',
+    sosial: '/galeri/',
+    artikel: '/artikel/',
+    tentang: '/tentang-kami/',
+    faq: '/faq/',
+    miles: '/yalla-miles/',
+    kerjasama: '/kerjasama/'
+  };
+
+  const VIEW_DESCRIPTIONS = {
+    home: 'Travel umroh resmi Kemenag RI di Cilegon & Banten (PPIU PT.DPW : SK 912015012055). Paket Umroh Keluarga, Akhir Tahun & Ramadhan 2026–2027 mulai Rp 32,5 juta bersama Saudia & Oman Air.',
+    catalog: 'Daftar harga & jadwal paket umroh 2026–2027 resmi Kemenag RI dari Cilegon & Banten. 9 kloter Umroh Keluarga, Ramadhan, dan Akhir Tahun mulai Rp 32,5 juta (DP Rp 5 juta).',
+    sosial: 'Galeri foto keberangkatan, manasik, dan dokumentasi asli rombongan jemaah umroh Yalla Tour & Travel (Umrohnya Orang Banten) di Makkah, Madinah, dan Thaif.',
+    artikel: 'Kumpulan panduan persiapan ibadah umroh, syarat paspor & dokumen visa, tips umroh Ramadhan, serta doa-doa manasik bersama Yalla Tour & Travel Cilegon.',
+    tentang: 'Profil resmi & izin Kemenag RI Yalla Tour & Travel (PPIU PT.DPW : SK 912015012055). Kantor layanan langsung di Bagendung, Kota Cilegon, Banten.',
+    faq: 'Pertanyaan umum seputar izin PPIU Kemenag, DP kunci seat Rp 5 juta, cicilan umroh bertahap, pengurusan paspor di Cilegon, jadwal manasik, dan perlengkapan.',
+    miles: 'Program Yalla Miles & kemitraan alumni jemaah umroh Banten. Ajak keluarga atau kerabat berangkat umroh, dapatkan komisi tunai atau tabungan miles.',
+    kerjasama: 'Informasi kerjasama B2B dan procurement vendor perlengkapan jemaah umroh (koper, kain ihram, batik, percetakan buku doa, dan operasional) Yalla Tour & Travel.'
+  };
+
+  function routeHref(view, slug) {
+    if (view === 'artikel-detail' && slug) return `${BASE_PATH}/artikel/${slug}/`;
+    const p = VIEW_PATHS[view];
+    if (!p) return `${BASE_PATH}/`;
+    return p === '/' ? `${BASE_PATH}/` : `${BASE_PATH}${p}`;
+  }
+
+  function isPlainLeftClick(e) {
+    if (!e) return true;
+    if (e.defaultPrevented) return false;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return false;
+    if (typeof e.button === 'number' && e.button !== 0) return false;
+    return true;
+  }
 
   const $ = (id) => document.getElementById(id);
 
@@ -154,13 +197,14 @@
     }
 
     let activeBtn = null;
+    const navView = currentView === 'artikel-detail' ? 'artikel' : currentView;
     document.querySelectorAll('#desktop-nav [data-nav]').forEach((btn) => {
-      const active = btn.dataset.nav === currentView;
+      const active = btn.dataset.nav === navView;
       if (active) activeBtn = btn;
       btn.setAttribute('aria-current', active ? 'page' : 'false');
       btn.className = active
-        ? 'h-9 px-3 rounded-full text-[#F5D378] font-semibold ui-transition'
-        : 'h-9 px-3 rounded-full text-white/80 hover:text-[#F5D378] ui-transition';
+        ? 'h-9 px-3 rounded-full text-[#F5D378] font-semibold ui-transition inline-flex items-center gap-1'
+        : 'h-9 px-3 rounded-full text-white/80 hover:text-[#F5D378] ui-transition inline-flex items-center gap-1';
       if (!btn.dataset.pillBound) {
         btn.dataset.pillBound = '1';
         btn.addEventListener('mouseenter', () => moveNavPill(btn));
@@ -275,7 +319,7 @@
     const mnav = $('mobile-bottom-nav');
     if (!mnav) return;
     const v = forceView || currentView;
-    const viewMap = { home: 0, catalog: 1, sosial: 2, artikel: 3, tentang: 4, faq: 4, miles: 1, kerjasama: 4 };
+    const viewMap = { home: 0, catalog: 1, sosial: 2, artikel: 3, 'artikel-detail': 3, tentang: 4, faq: 4, miles: 1, kerjasama: 4 };
     const idx = viewMap[v] !== undefined ? viewMap[v] : 0;
 
     let targetBtn = null;
@@ -303,32 +347,64 @@
     }
   }
 
-  function mobileNavGo(target) {
+  function syncBrowserUrl(replace = false) {
+    if (typeof window === 'undefined' || window.location.protocol === 'file:') return;
+    if (currentView === 'portal' || currentView === 'agen' || currentView === 'ops') return;
+    const targetPath = routeHref(currentView, activeArticleSlug);
+    const search = window.location.search || '';
+    const nextUrl = `${targetPath}${search}`;
+    const curUrl = `${window.location.pathname}${window.location.search}`;
+    if (curUrl !== nextUrl) {
+      try {
+        if (replace) window.history.replaceState({ view: currentView, slug: activeArticleSlug }, '', nextUrl);
+        else window.history.pushState({ view: currentView, slug: activeArticleSlug }, '', nextUrl);
+      } catch (e) {}
+    }
+  }
+
+  function mobileNavGo(target, e) {
+    if (e && !isPlainLeftClick(e)) return true;
+    if (e) e.preventDefault();
     const mm = $('mobile-menu');
     if (mm) mm.classList.add('hidden');
     // 0ms instant GPU glide on the exact millisecond of tap!
     updateMobileBottomNav(target);
     if (target === currentView) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
+      return false;
     }
     TopProgress.start();
+    activeArticleSlug = null;
     if (target === 'catalog') {
       catalogFilter = { category: 'Semua', month: 'Semua', price: 'Semua', query: '' };
       currentView = 'catalog';
     } else {
       currentView = target;
     }
+    syncBrowserUrl(false);
     requestAnimationFrame(() => {
       window.scrollTo({ top: 0, behavior: 'instant' });
       render(false);
       TopProgress.done();
     });
+    return false;
   }
 
   function navigate(view) {
-    if (view === currentView) return;
-    smoothSwap(() => { currentView = view; }, true);
+    if (view === currentView && view !== 'artikel-detail') return;
+    if (view !== 'artikel-detail') activeArticleSlug = null;
+    smoothSwap(() => {
+      currentView = view;
+      syncBrowserUrl(false);
+    }, true);
+  }
+
+  function navLink(e, view) {
+    if (!isPlainLeftClick(e)) return true;
+    if (e) e.preventDefault();
+    if (view === 'catalog') openCatalog('Semua');
+    else navigate(view);
+    return false;
   }
 
   function switchRole(role) {
@@ -367,18 +443,23 @@
     navigate('catalog');
   }
 
-  function goSection(id) {
+  function goSection(id, e) {
+    if (e && !isPlainLeftClick(e)) return true;
+    if (e) e.preventDefault();
     const doScroll = () => {
       const el = document.getElementById(id);
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
     if (currentView !== 'home') {
+      activeArticleSlug = null;
       currentView = 'home';
+      syncBrowserUrl(false);
       render();
       setTimeout(doScroll, 60);
     } else {
       doScroll();
     }
+    return false;
   }
 
   function galleryItems() {
@@ -410,14 +491,14 @@
       <!-- 1. HERO — Full-Screen Real Video Background (Yalla Tour & Travel) -->
       <section id="hero" class="relative overflow-hidden bg-[#052017]">
         <div class="relative min-h-[92vh] sm:min-h-[90vh] flex items-center pt-28 pb-44 sm:pb-24">
-          <!-- Real Autoplay Looping Hero Video -->
+          <!-- Real Autoplay Looping Hero Video (preload="metadata" protects mobile LCP) -->
           <div class="absolute inset-0 overflow-hidden bg-[#052017]">
             <video
               autoplay
               muted
               loop
               playsinline
-              preload="auto"
+              preload="metadata"
               poster="assets/galeri/hero-masjidil-haram.jpg"
               class="w-full h-full object-cover object-center"
             >
@@ -683,12 +764,12 @@
           </div>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             ${(state.articles || []).slice(0, 3).map((art) => `
-              <article onclick="App.openArticleModal('${art.id}')" class="group cursor-pointer rounded-2xl bg-white border border-black/[0.06] overflow-hidden shadow-[0_4px_18px_rgba(0,0,0,0.04)] hover:shadow-[0_14px_32px_rgba(0,0,0,0.09)] hover:-translate-y-1 transition-all duration-300 flex flex-col">
+              <a href="${routeHref('artikel-detail', art.slug || art.id)}" onclick="return App.openArticle(event, '${art.id}')" class="group cursor-pointer rounded-2xl bg-white border border-black/[0.06] overflow-hidden shadow-[0_4px_18px_rgba(0,0,0,0.04)] hover:shadow-[0_14px_32px_rgba(0,0,0,0.09)] hover:-translate-y-1 transition-all duration-300 flex flex-col">
                 <div class="relative h-44 bg-[#052017] overflow-hidden">
                   <img src="${art.gambar}" alt="${art.judul}" loading="lazy" class="w-full h-full object-cover opacity-75 group-hover:scale-105 transition-transform duration-500" />
                   <div class="absolute inset-0 bg-gradient-to-t from-[#052017]/90 via-[#052017]/35 to-transparent"></div>
                   <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#052017]/80 border border-[#E5B03B]/40 text-[#F5D378] text-[10px] font-bold uppercase tracking-wider">Umroh &amp; Ibadah</span>
-                  <div class="absolute bottom-3 left-4 right-4 font-display font-bold text-base text-white leading-snug">${art.judul}</div>
+                  <h3 class="absolute bottom-3 left-4 right-4 font-display font-bold text-base text-white leading-snug">${art.judul}</h3>
                 </div>
                 <div class="p-5 flex-1 flex flex-col justify-between gap-4">
                   <div class="space-y-1.5">
@@ -700,13 +781,13 @@
                     <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
                   </div>
                 </div>
-              </article>
+              </a>
             `).join('')}
           </div>
           <div class="text-center mt-8">
-            <button type="button" onclick="App.navigate('artikel')" class="btn-press h-10 px-6 rounded-full bg-[#D9AA34] hover:bg-[#E5BA4A] text-[#052017] text-xs font-bold shadow-xs ui-transition">
+            <a href="${routeHref('artikel')}" onclick="return App.navLink(event, 'artikel')" class="btn-press h-10 px-6 rounded-full bg-[#D9AA34] hover:bg-[#E5BA4A] text-[#052017] text-xs font-bold shadow-xs ui-transition inline-flex items-center justify-center">
               Tampilkan Lagi
-            </button>
+            </a>
           </div>
         </div>
       </section>
@@ -722,9 +803,9 @@
               ${icon('wa', 'w-4 h-4')}
               <span>Konsultasi Gratis</span>
             </a>
-            <button type="button" onclick="App.openCatalog('Semua')" class="btn-press h-12 px-7 rounded-full bg-white/10 hover:bg-white/20 border border-white/25 text-white text-sm font-semibold ui-transition">
+            <a href="${routeHref('catalog')}" onclick="return App.navLink(event, 'catalog')" class="btn-press h-12 px-7 rounded-full bg-white/10 hover:bg-white/20 border border-white/25 text-white text-sm font-semibold ui-transition inline-flex items-center justify-center">
               Lihat Semua Paket
-            </button>
+            </a>
           </div>
         </div>
       </section>
@@ -1395,7 +1476,7 @@
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             ${list.map((art) => `
-              <article onclick="App.openArticleModal('${art.id}')" class="group cursor-pointer rounded-2xl bg-white border border-black/[0.07] overflow-hidden shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col">
+              <a href="${routeHref('artikel-detail', art.slug || art.id)}" onclick="return App.openArticle(event, '${art.id}')" class="group cursor-pointer rounded-2xl bg-white border border-black/[0.07] overflow-hidden shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col">
                 <div class="relative h-48 bg-[#093828] overflow-hidden">
                   <img src="${art.gambar}" alt="${art.judul}" loading="lazy" class="w-full h-full object-cover opacity-55 group-hover:scale-105 transition-transform duration-500" />
                   <div class="absolute inset-0 bg-gradient-to-t from-[#052017]/95 via-[#052017]/40 to-transparent"></div>
@@ -1405,7 +1486,7 @@
                   </div>
                   <div class="absolute bottom-3.5 left-4 right-4 space-y-1">
                     <span class="inline-block px-2 py-0.5 rounded bg-[#E5B03B] text-[#052017] text-[9px] font-extrabold uppercase">Panduan Umroh</span>
-                    <h3 class="font-display font-bold text-base text-white leading-snug">${art.judul}</h3>
+                    <h2 class="font-display font-bold text-base text-white leading-snug">${art.judul}</h2>
                   </div>
                 </div>
                 <div class="p-5 flex-1 flex flex-col justify-between gap-3">
@@ -1413,8 +1494,12 @@
                     <div class="font-mono text-[11px] text-paper-muted">${art.tanggal}</div>
                     <p class="text-xs text-paper-sec leading-relaxed">${art.ringkasan}</p>
                   </div>
+                  <div class="text-xs font-bold text-[#094A34] inline-flex items-center gap-1">
+                    <span>Baca Panduan</span>
+                    <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+                  </div>
                 </div>
-              </article>
+              </a>
             `).join('')}
           </div>
         </div>
@@ -1676,41 +1761,99 @@
     `;
   }
 
+  function findArticle(idOrSlug) {
+    if (!idOrSlug) return null;
+    return (state.articles || []).find((a) => a.id === idOrSlug || a.slug === idOrSlug) || null;
+  }
+
+  function openArticle(e, idOrSlug) {
+    if (e && !isPlainLeftClick(e)) return true;
+    if (e) e.preventDefault();
+    const art = findArticle(idOrSlug);
+    if (!art) return false;
+    const nextSlug = art.slug || art.id;
+    smoothSwap(() => {
+      activeArticleSlug = nextSlug;
+      currentView = 'artikel-detail';
+      syncBrowserUrl(false);
+    }, true);
+    return false;
+  }
+
   function openArticleModal(artId) {
-    const art = (state.articles || []).find((a) => a.id === artId);
-    if (!art) return;
-    openModal(`
-      <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border hairline">
-        <div class="relative h-56 sm:h-64 bg-[#052017] overflow-hidden">
-          <img src="${art.gambar}" alt="${art.judul}" class="w-full h-full object-cover opacity-75" />
-          <div class="absolute inset-0 bg-gradient-to-t from-[#052017]/95 via-[#052017]/35 to-transparent"></div>
-          <button type="button" onclick="App.closeModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/50 hover:bg-black/75 text-white flex items-center justify-center ui-transition" aria-label="Tutup">
-            <span class="material-symbols-outlined text-[18px]">close</span>
-          </button>
-          <div class="absolute bottom-5 left-6 right-6 space-y-1.5">
-            <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#E5B03B] text-[#052017] text-[10px] font-extrabold uppercase">Panduan Umroh · ${art.tanggal}</span>
-            <h2 class="font-display font-bold text-xl sm:text-2xl text-white leading-snug">${art.judul}</h2>
-          </div>
+    return openArticle(null, artId);
+  }
+
+  function renderArtikelDetailPage() {
+    const art = findArticle(activeArticleSlug) || (state.articles || [])[0];
+    if (!art) return renderArtikelPage();
+    const others = (state.articles || []).filter((a) => a.id !== art.id);
+    const paragraphs = Array.isArray(art.isi) && art.isi.length > 0
+      ? art.isi
+      : [
+          art.ringkasan,
+          `Tim pembimbing dan CS Yalla Tour & Travel (${BRAND.izin}) di Bagendung, Kota Cilegon siap membantu calon jemaah dan keluarga dari Banten mulai dari pengecekan paspor, persiapan berkas visa, jadwal manasik tatap muka/online, hingga kepulangan dengan tenang.`
+        ];
+
+    return `
+      <section class="relative bg-gradient-to-b from-[#094A34] to-[#052017] text-white pt-28 pb-16 overflow-hidden">
+        <div class="max-w-3xl mx-auto px-5 sm:px-6 space-y-4 relative z-10">
+          <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-xs text-white/75">
+            <a href="${routeHref('home')}" onclick="return App.navLink(event, 'home')" class="hover:text-[#F5D378]">Beranda</a>
+            <span>/</span>
+            <a href="${routeHref('artikel')}" onclick="return App.navLink(event, 'artikel')" class="hover:text-[#F5D378]">Artikel Panduan</a>
+            <span>/</span>
+            <span class="text-[#F5D378] font-medium truncate">${art.judul}</span>
+          </nav>
+          <span class="inline-block px-3 py-1 rounded-full bg-[#E5B03B] text-[#052017] text-[11px] font-extrabold uppercase">Panduan Umroh · ${art.tanggal}</span>
+          <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white leading-tight tracking-tight">${art.judul}</h1>
+          <p class="text-sm sm:text-base text-white/85 leading-relaxed">${art.ringkasan}</p>
         </div>
-        <div class="p-6 sm:p-7 space-y-4 text-sm text-paper-sec leading-relaxed">
-          <p class="font-medium text-paper-ink">${art.ringkasan}</p>
-          <p>Tim pembimbing dan CS <strong>Yalla Tour &amp; Travel (${BRAND.izin})</strong> di Bagendung, Kota Cilegon siap membantu calon jemaah dan keluarga dari Banten mulai dari pengecekan paspor, persiapan berkas visa, jadwal manasik tatap muka/online, hingga kepulangan dengan tenang.</p>
-          <div class="rounded-2xl bg-[#F5F7F4] border hairline p-4 text-xs space-y-1.5">
-            <div class="font-bold text-paper-ink">Butuh panduan pribadi untuk rencana ibadah keluarga Anda?</div>
-            <div>Kantor resmi: ${BRAND.alamat} · Hotline ${BRAND.hotline}</div>
+      </section>
+
+      <article class="bg-white py-12 pb-20">
+        <div class="max-w-3xl mx-auto px-5 sm:px-6 space-y-8">
+          <div class="rounded-3xl overflow-hidden bg-[#052017] border hairline shadow-md h-64 sm:h-80">
+            <img src="${art.gambar}" alt="${art.judul}" class="w-full h-full object-cover" />
           </div>
-          <div class="flex flex-wrap gap-2.5 pt-2">
-            <a href="${waLink('Assalamualaikum Admin Yalla, saya baru membaca artikel "' + art.judul + '" dan ingin konsultasi umroh 2026-2027')}" target="_blank" rel="noopener" class="btn-press h-10 px-5 rounded-full bg-brand hover:bg-brand-hover text-white text-xs font-bold inline-flex items-center gap-2 ui-transition">
-              ${icon('wa', 'w-4 h-4')}
-              <span>Konsultasi via WhatsApp</span>
-            </a>
-            <button type="button" onclick="App.closeModal(); App.goSection('jadwal')" class="h-10 px-5 rounded-full bg-[#F5F7F4] hover:bg-paper-raised border hairline text-paper-ink text-xs font-semibold ui-transition">
-              Lihat Jadwal 2026–2027
-            </button>
+
+          <div class="space-y-4 text-sm sm:text-base text-paper-sec leading-relaxed">
+            ${paragraphs.map((p) => `<p>${p}</p>`).join('')}
           </div>
+
+          <div class="rounded-3xl bg-[#F5F7F4] border border-[#E5B03B]/35 p-6 sm:p-7 space-y-4">
+            <div class="space-y-1">
+              <div class="text-[11px] font-mono font-bold uppercase tracking-widest text-[#094A34]">✦ ${BRAND.izin}</div>
+              <h2 class="font-display font-bold text-xl text-paper-ink">Konsultasi Persiapan Umroh Keluarga di Banten</h2>
+              <p class="text-xs sm:text-sm text-paper-sec">Kantor resmi Yalla Tour &amp; Travel: ${BRAND.alamat} · Hotline/WhatsApp ${BRAND.hotline}.</p>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <a href="${waLink('Assalamualaikum Admin Yalla, saya baru membaca panduan "' + art.judul + '" dan ingin konsultasi jadwal umroh 2026-2027')}" target="_blank" rel="noopener" class="btn-press h-11 px-6 rounded-full bg-brand hover:bg-brand-hover text-white text-xs font-bold inline-flex items-center gap-2 ui-transition">
+                ${icon('wa', 'w-4 h-4')}
+                <span>Konsultasi via WhatsApp</span>
+              </a>
+              <a href="${routeHref('catalog')}" onclick="return App.navLink(event, 'catalog')" class="btn-press h-11 px-6 rounded-full bg-white hover:bg-paper-raised border hairline text-paper-ink text-xs font-bold inline-flex items-center gap-2 ui-transition">
+                <span>Lihat Paket &amp; Jadwal 2026–2027</span>
+              </a>
+            </div>
+          </div>
+
+          ${others.length ? `
+            <div class="pt-6 border-t hairline space-y-4">
+              <h2 class="font-display font-bold text-lg text-paper-ink">Panduan Umroh Lainnya</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                ${others.map((o) => `
+                  <a href="${routeHref('artikel-detail', o.slug || o.id)}" onclick="return App.openArticle(event, '${o.id}')" class="rounded-2xl bg-[#F5F7F4] hover:bg-paper-raised border hairline p-4 space-y-1.5 ui-transition block">
+                    <div class="text-[10px] font-mono text-paper-muted">${o.tanggal}</div>
+                    <div class="font-display font-bold text-sm text-paper-ink leading-snug">${o.judul}</div>
+                  </a>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
         </div>
-      </div>
-    `);
+      </article>
+    `;
   }
 
   function submitVendorOffer(e) {
@@ -3936,25 +4079,56 @@
   const VIEW_TITLES = {
     home: 'Travel Umroh Cilegon & Banten Resmi 2026–2027 | Yalla Tour & Travel',
     catalog: 'Paket & Biaya Umroh 2026–2027 Cilegon Banten | Yalla Tour & Travel',
-    sosial: 'Sosial Media & Dokumentasi Jemaah | Yalla Tour & Travel',
-    artikel: 'Panduan & Artikel Persiapan Umroh | Yalla Tour & Travel',
-    tentang: 'Tentang Kami & Legalitas Kemenag RI | Yalla Tour & Travel Cilegon',
-    faq: 'FAQ Layanan & Syarat Umroh Banten | Yalla Tour & Travel',
-    kerjasama: 'Kerjasama & Procurement Vendor Perlengkapan | Yalla Tour & Travel',
-    miles: 'Yalla Miles & Program Alumni Umroh | Yalla Tour & Travel',
+    sosial: 'Galeri & Dokumentasi Jemaah Umroh Banten | Yalla Tour & Travel',
+    artikel: 'Panduan & Artikel Persiapan Umroh Banten | Yalla Tour & Travel',
+    tentang: 'Tentang Kami & Legalitas PPIU Kemenag RI | Yalla Tour & Travel Cilegon',
+    faq: 'FAQ Layanan, Cicilan & Syarat Umroh Banten | Yalla Tour & Travel',
+    kerjasama: 'Kerjasama & Procurement Vendor Perlengkapan Umroh | Yalla Tour & Travel',
+    miles: 'Yalla Miles & Program Komisi Alumni Umroh | Yalla Tour & Travel',
     portal: 'Portal Jemaah | Yalla Tour & Travel',
     agen: 'Dashboard Agen | Yalla Tour & Travel',
     ops: 'Panel Operasional & Admin | Yalla Tour & Travel'
   };
 
+  function updateSeoHead() {
+    let title = VIEW_TITLES[currentView] || VIEW_TITLES.home;
+    let desc = VIEW_DESCRIPTIONS[currentView] || VIEW_DESCRIPTIONS.home;
+    let canonPath = VIEW_PATHS[currentView] || '/';
+
+    if (currentView === 'artikel-detail') {
+      const art = findArticle(activeArticleSlug);
+      if (art) {
+        title = `${art.judul} | Panduan Umroh Yalla Tour & Travel`;
+        desc = art.ringkasan;
+        canonPath = `/artikel/${art.slug || art.id}/`;
+      } else {
+        canonPath = '/artikel/';
+      }
+    }
+
+    document.title = title;
+    const canonicalUrl = `${SITE_ORIGIN}${canonPath}`;
+    const canonEl = document.querySelector('link[rel="canonical"]');
+    if (canonEl) canonEl.setAttribute('href', canonicalUrl);
+    const ogUrlEl = document.querySelector('meta[property="og:url"]');
+    if (ogUrlEl) ogUrlEl.setAttribute('content', canonicalUrl);
+    const ogTitleEl = document.querySelector('meta[property="og:title"]');
+    if (ogTitleEl) ogTitleEl.setAttribute('content', title);
+    const descEl = document.querySelector('meta[name="description"]');
+    if (descEl && desc) descEl.setAttribute('content', desc);
+    const ogDescEl = document.querySelector('meta[property="og:description"]');
+    if (ogDescEl && desc) ogDescEl.setAttribute('content', desc);
+  }
+
   function render(animate = false, panelOnly = false) {
     updateNavbar();
-    if (VIEW_TITLES[currentView]) document.title = VIEW_TITLES[currentView];
+    updateSeoHead();
     const root = $('app-root');
     if (currentView === 'home') root.innerHTML = renderHome();
     else if (currentView === 'catalog') root.innerHTML = renderCatalog();
     else if (currentView === 'sosial') root.innerHTML = renderSosialPage();
     else if (currentView === 'artikel') root.innerHTML = renderArtikelPage();
+    else if (currentView === 'artikel-detail') root.innerHTML = renderArtikelDetailPage();
     else if (currentView === 'tentang') root.innerHTML = renderTentangPage();
     else if (currentView === 'faq') root.innerHTML = renderFaqPage();
     else if (currentView === 'kerjasama') root.innerHTML = renderKerjasamaPage();
@@ -3973,15 +4147,21 @@
     document.body.style.overflow = open ? 'hidden' : '';
   }
 
-  function drawerGo(view) {
+  function drawerGo(view, e) {
+    if (e && !isPlainLeftClick(e)) return true;
+    if (e) e.preventDefault();
     toggleDarkDrawer(false);
     if (view === 'catalog') openCatalog('Semua');
     else navigate(view);
+    return false;
   }
 
-  function drawerSection(id) {
+  function drawerSection(id, e) {
+    if (e && !isPlainLeftClick(e)) return true;
+    if (e) e.preventDefault();
     toggleDarkDrawer(false);
     goSection(id);
+    return false;
   }
 
   let userPausedMusic = false;
@@ -4009,6 +4189,7 @@
     if (!el) return;
     if (el.paused || el.muted) {
       userPausedMusic = false;
+      if (el.preload === 'none') el.preload = 'auto';
       el.muted = false;
       el.play().then(() => syncMusicUI(true)).catch(() => {});
     } else {
@@ -4018,27 +4199,44 @@
     }
   }
 
+  function isSearchCrawler() {
+    if (typeof navigator === 'undefined') return false;
+    return /bot|crawl|spider|slurp|lighthouse|headless|pagespeed|inspect/i.test(navigator.userAgent || '');
+  }
+
   function initInstantAutoplayMusic() {
+    if (isSearchCrawler()) return;
     const el = getBgAudio();
     if (!el) return;
-    // Pre-warm muted playback so decoder is already running at 0ms latency
-    el.muted = false;
-    el.play().then(() => {
-      syncMusicUI(true);
-    }).catch(() => {
-      // Browser autoplay policy requires 1 user gesture before unmuted audio:
-      // Keep audio running muted in background so unmuting on first tap is 0ms instant!
-      el.muted = true;
-      el.play().catch(() => {});
-      syncMusicUI(false);
-      const unlock = () => {
-        if (userPausedMusic) return;
-        el.muted = false;
-        el.play().then(() => syncMusicUI(true)).catch(() => {});
-        ['pointerdown', 'mousedown', 'touchstart', 'click', 'keydown'].forEach((ev) => window.removeEventListener(ev, unlock, true));
-      };
-      ['pointerdown', 'mousedown', 'touchstart', 'click', 'keydown'].forEach((ev) => window.addEventListener(ev, unlock, { capture: true, passive: true }));
-    });
+
+    const unlock = () => {
+      if (userPausedMusic) return;
+      if (el.preload === 'none') el.preload = 'auto';
+      el.muted = false;
+      el.play().then(() => syncMusicUI(true)).catch(() => {});
+      ['pointerdown', 'mousedown', 'touchstart', 'click', 'keydown'].forEach((ev) => window.removeEventListener(ev, unlock, true));
+    };
+    ['pointerdown', 'mousedown', 'touchstart', 'click', 'keydown'].forEach((ev) => window.addEventListener(ev, unlock, { capture: true, passive: true }));
+
+    // Defer 2.2 MB MP3 network fetch until after initial LCP/page load so Core Web Vitals stay fast
+    const warmAudio = () => {
+      if (userPausedMusic) return;
+      el.preload = 'auto';
+      el.muted = false;
+      el.play().then(() => {
+        syncMusicUI(true);
+      }).catch(() => {
+        el.muted = true;
+        el.play().catch(() => {});
+        syncMusicUI(false);
+      });
+    };
+
+    if (document.readyState === 'complete') {
+      setTimeout(warmAudio, 1200);
+    } else {
+      window.addEventListener('load', () => setTimeout(warmAudio, 1200), { once: true });
+    }
   }
 
   const FOMO_ITEMS = [
@@ -4076,6 +4274,8 @@
 
   global.App = {
     navigate,
+    navLink,
+    routeHref,
     mobileNavGo,
     toggleDarkDrawer,
     drawerGo,
@@ -4089,6 +4289,7 @@
     setCatalogSort: (s) => { catalogSort = s; render(); },
     setFaqCategory: (c) => { faqCategory = c; render(); },
     setArtikelSearch: (q) => { artikelSearch = q; render(); },
+    openArticle,
     openArticleModal,
     submitVendorOffer,
     goSection,
@@ -4151,6 +4352,58 @@
     render
   };
 
+  function resolveRouteFromLocation() {
+    if (window.location.hash === '#admin') {
+      state.currentRole = 'admin';
+      currentView = 'ops';
+      activeArticleSlug = null;
+      return;
+    }
+    let path = window.location.pathname || '/';
+    if (BASE_PATH && path.startsWith(BASE_PATH)) {
+      path = path.slice(BASE_PATH.length) || '/';
+    }
+    path = path.replace(/index\.html$/i, '');
+    if (!path.startsWith('/')) path = '/' + path;
+    const clean = path.length > 1 ? path.replace(/\/+$/, '') : '/';
+
+    if (clean === '/paket-umroh') {
+      currentView = 'catalog';
+      activeArticleSlug = null;
+    } else if (clean === '/galeri') {
+      currentView = 'sosial';
+      activeArticleSlug = null;
+    } else if (clean === '/artikel') {
+      currentView = 'artikel';
+      activeArticleSlug = null;
+    } else if (clean.startsWith('/artikel/')) {
+      const slug = clean.slice('/artikel/'.length).split('/')[0];
+      const art = findArticle(slug);
+      if (art) {
+        currentView = 'artikel-detail';
+        activeArticleSlug = art.slug || art.id;
+      } else {
+        currentView = 'artikel';
+        activeArticleSlug = null;
+      }
+    } else if (clean === '/tentang-kami') {
+      currentView = 'tentang';
+      activeArticleSlug = null;
+    } else if (clean === '/faq') {
+      currentView = 'faq';
+      activeArticleSlug = null;
+    } else if (clean === '/yalla-miles') {
+      currentView = 'miles';
+      activeArticleSlug = null;
+    } else if (clean === '/kerjasama') {
+      currentView = 'kerjasama';
+      activeArticleSlug = null;
+    } else {
+      currentView = 'home';
+      activeArticleSlug = null;
+    }
+  }
+
   function handleAdminHash() {
     if (window.location.hash === '#admin') {
       state.currentRole = 'admin';
@@ -4159,11 +4412,12 @@
     }
   }
   window.addEventListener('hashchange', handleAdminHash);
+  window.addEventListener('popstate', () => {
+    resolveRouteFromLocation();
+    render(false);
+  });
 
-  if (window.location.hash === '#admin') {
-    state.currentRole = 'admin';
-    currentView = 'ops';
-  }
+  resolveRouteFromLocation();
   render();
   initInstantAutoplayMusic();
   startFomoLoop();
